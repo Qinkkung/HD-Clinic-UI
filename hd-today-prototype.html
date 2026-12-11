@@ -538,6 +538,10 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 #rtEdit:hover{background:var(--olive-100);border-color:var(--olive-700)}#rtEdit:focus-visible{outline:2px solid var(--olive-700);outline-offset:2px}#rtEdit .ic{width:18px;height:18px}
 #rtEdit .rtc{color:var(--muted);font-weight:500}#rtEdit .rtp{display:inline-flex;align-items:center;gap:6px;padding-left:10px;margin-left:4px;border-left:1px solid var(--line)}
 /*rtl85 มือถือ: ปุ่มแก้เวลารอบชิดซ้าย*/@media(max-width:767px){#rtEdit{margin-left:0;margin-right:auto}}
+/*safe88*/.svst{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;color:var(--muted);min-height:44px}.svst .ic{width:16px;height:16px}.svst.ok{color:#2E6B4A}.svst.err{color:#A33A2B;font-weight:600}.svst.ing{color:var(--olive-700)}
+#dDone[aria-busy=true]{opacity:.6;pointer-events:none}
+@media(max-width:480px){.svst span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.svst.err span{white-space:normal;max-width:180px}}
+/*tap88 ปุ่ม "ขาด…" ในแถบเตือน: พื้นที่กดอย่างน้อย 44px บนจอสัมผัส*/@media(max-width:1023px){.jl button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -733,7 +737,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
       <button class="btn icon" type="button" id="dMoreBtn" aria-label="เพิ่มเติม" aria-expanded="false"><svg class="ic"><use href="#i-more"/></svg></button>
       <div class="menu up" id="dMoreMenu" hidden><button type="button" class="danger" id="dRemove"><svg class="ic"><use href="#i-trash"/></svg>เอาออกจากที่นั่ง</button></div>
     </div>
-    <span class="grow"></span>
+    <span class="svst idle" id="saveSt" role="status" aria-live="polite"></span><span class="grow"></span>
     <button class="btn primary" type="button" id="dDone"><svg class="ic"><use href="#i-check"/></svg>เสร็จ</button>
   </div>
 </aside>
@@ -778,7 +782,11 @@ const plain=n=>n.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,
 
 /* ===== บันทึกการฟอก: น้ำหนัก ยืนยันสิทธิ์ ล็อตยา (ต้นแบบ: เก็บในเครื่องนี้) ===== */
 const RK='hdRec';let REC;try{REC=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){REC=null}if(!REC||REC.v!==1)REC={v:1,r:{}};
-const saveRec=()=>{try{localStorage.setItem(RK,JSON.stringify(REC))}catch(e){toast('บันทึกในเครื่องไม่สำเร็จ',true)}};
+/*safe88 สถานะการบันทึก: กำลังบันทึก / บันทึกแล้ว / บันทึกไม่สำเร็จ*/
+let svT=0;function saveSt(k){const el=document.getElementById('saveSt');if(!el)return;clearTimeout(svT);const t=new Date(),hh=`${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+  const M={ing:['i-clock','กำลังบันทึก…'],ok:['i-check','บันทึกแล้ว '+hh],err:['i-warn','บันทึกไม่สำเร็จ · ข้อมูลล่าสุดยังไม่ถูกเก็บ'],idle:['i-check','บันทึกอัตโนมัติทุกครั้งที่กรอก']};
+  const [ic,tx]=M[k]||M.idle;el.className='svst '+k;el.innerHTML=`<svg class="ic"><use href="#${ic}"/></svg><span>${tx}</span>`}
+const saveRec=()=>{saveSt('ing');try{localStorage.setItem(RK,JSON.stringify(REC));svT=setTimeout(()=>saveSt('ok'),350)}catch(e){saveSt('err');toast('บันทึกไม่สำเร็จ ข้อมูลล่าสุดยังไม่ถูกเก็บ ลองอีกครั้ง',true)}};
 const iso=s=>{const d=s2d(s);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const isoTh=i=>{const[y,m,d]=i.split('-').map(Number);return `${d} ${MONS[m-1]} ${y+543}`};
 const rKey=x=>iso(D.day)+'|'+PTS[x.p].hn;
@@ -1473,13 +1481,13 @@ function admUi(){if(!cur)return;const r=recOf(cur),adg=$('#bW .adg');const adm=!
     if(u!=null)h+=u>=0?`<span>น้ำหนักลดลง <b>${u.toFixed(1)}</b> กก.</span>`:`<span class="bad">น้ำหนักหลังฟอกมากกว่าก่อนฟอก <b>${(-u).toFixed(1)}</b> กก.</span>`;
     else h+='<span>ใส่น้ำหนักหลังฟอก แล้วจะคำนวณน้ำหนักที่ลดลงให้</span>';sm.innerHTML=h;sm.hidden=false}else sm.hidden=true}
 window.admUi=admUi;
-$('#bAdm').addEventListener('click',()=>{if(!cur)return;const r=recOf(cur),o={adm:true};
+$('#bAdm').addEventListener('click',()=>{if(!cur)return;const r=recOf(cur),o={adm:true};if(r.adm){$('#wPre').focus();toast(`รับเข้าฟอกไปแล้ว${r.tS?' เวลา '+r.tS+' น.':''} · แก้เวลาได้ที่ช่องเวลา`,true);return}
   if(isToday()&&!r.adm)o.tS=nowHm();
   if(!r.acc){const pv=prevRec(cur);if(pv&&pv.acc)o.acc=pv.acc}
   if(o.tS){const a=t2m(o.tS);if(!r.dis)o.tE=hm((a+240)%1440)}
   recSet(cur,o);fillHd();fillRec&&fillRec();admUi();render();$('#wPre').focus();
   if(typeof toast==='function')toast(o.tS?`รับเข้าฟอก ${o.tS} น.`:'รับเข้าฟอกแล้ว')});
-$('#bDis').addEventListener('click',()=>{if(!cur)return;const r=recOf(cur),o={dis:true};
+$('#bDis').addEventListener('click',()=>{if(!cur)return;const r=recOf(cur),o={dis:true};if(r.dis){$('#wPost').focus();toast(`จำหน่ายไปแล้ว${r.tE?' เวลา '+r.tE+' น.':''} · แก้ได้ที่ช่องด้านล่าง`,true);return}
   const a=t2m(r.tS);if(a!=null&&!r.dis)o.tE=hm((a+240)%1440);
   recSet(cur,o);fillHd();admUi();render();$('#wPost').focus()});
 ['tS','tE','wPre','wPost','bpPost'].forEach(id=>$('#'+id).addEventListener('input',()=>setTimeout(admUi,0)));
@@ -1507,7 +1515,7 @@ function openDx(i){ed=i;const L=rows(),e=i>=0?L[i]:{d:0,q:1,rt:(recOf(cur).route
   $('#dxT').lastChild.textContent=i>=0?'แก้ยา':'บวกยา';{const none=$('#dxD').options.length<2;$('#dxD').disabled=none;$('#dxOk').disabled=none;if(none){$('#dxE').textContent='ยาในรายการใส่ครบแล้ว เพิ่มยาตัวใหม่ได้ที่หน้าสต็อก (เพิ่มยา/วัสดุใหม่)';}}$('#dxOk').textContent=i>=0?'บันทึก':'เพิ่ม';$('#dxE').hidden=$('#dxD').options.length>1;lotFor(e);
   $('#dxDlg').showModal();setTimeout(()=>$('#dxD').focus(),30)}
 $('#dxAdd').addEventListener('click',()=>openDx(-1));
-$('#dxB').addEventListener('click',e=>{const d=e.target.closest('[data-dxdel]');if(d){e.stopPropagation();const L=rows();L.splice(+d.dataset.dxdel,1);saveRows(L);return}
+$('#dxB').addEventListener('click',e=>{const d=e.target.closest('[data-dxdel]');if(d){e.stopPropagation();const L=rows(),i=+d.dataset.dxdel,e0=L[i];if(!e0)return;const nm=DRUGS[e0.d]||'ยานี้';const go=()=>{const L2=rows();L2.splice(i,1);saveRows(L2);toast(`ลบ ${nm} ออกแล้ว`)};if(window.hdConfirm)hdConfirm(`ลบ ${nm} ออกจากรายการ?`,`<p>โดส ${qfmt(+e0.q)} · ${e0.rt||'IV'} · ${e0.n||1} ครั้ง${e0.lot?' · ล็อต '+esc(e0.lot):''}</p><p>ถ้าลบแล้วต้องเพิ่มใหม่ด้วยปุ่ม "บวกยา"</p>`,'ลบยา').then(ok=>{if(ok)go()});else go();return}
   const tr=e.target.closest('[data-dxi]');if(tr)openDx(+tr.dataset.dxi)});
 $('#dxB').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('[data-dxi]');if(tr)openDx(+tr.dataset.dxi)}});
 $('#dxDlg').addEventListener('click',e=>{const b=e.target.closest('[data-dq],[data-dn]');if(b){if(b.dataset.dq){q=Math.max(.5,Math.min(10,q+ +b.dataset.dq));$('#dxQ').textContent=qfmt(q)}else{n=Math.max(1,Math.min(9,n+ +b.dataset.dn));$('#dxN').textContent=n}}
@@ -1542,5 +1550,8 @@ $('#rtF').addEventListener('submit',e=>{e.preventDefault();$$('#rtL input').forE
   try{localStorage.setItem('hdHours',JSON.stringify(H))}catch(err){toast('บันทึกในเครื่องไม่ได้',true);return}
   RT=timesFor(D.day);dlg.close();render();toast(`บันทึกเวลารอบแล้ว · ${all?'ทุกวันที่เปิด':'เฉพาะวัน'+WDN[wd]}`)});
 })();</script>
+<script>/*safe88 กันกดเสร็จซ้ำ + สถานะตอนเปิดหน้ากรอก*/(()=>{const b=document.getElementById('dDone');if(!b)return;let busy=false;
+b.addEventListener('click',e=>{if(busy){e.stopImmediatePropagation();e.preventDefault();return}busy=true;b.setAttribute('aria-busy','true');setTimeout(()=>{busy=false;b.removeAttribute('aria-busy')},900)},true);
+const dr=document.getElementById('drawer');if(dr)new MutationObserver(()=>{if(dr.classList.contains('on'))saveSt('idle')}).observe(dr,{attributes:true,attributeFilter:['class']});saveSt('idle')})();</script>
 </body>
 </html>
