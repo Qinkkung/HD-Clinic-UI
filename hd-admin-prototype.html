@@ -862,6 +862,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 /*grp71*/.rtab tr.gs>*{border-top:2px solid #DCE4EC!important}
 /*tap90 พื้นที่กดอย่างน้อย 44px บนจอสัมผัส (คงขนาดไอคอนเดิม)*/@media(max-width:1023px){.pback{width:44px!important;height:44px!important;min-width:44px!important}.wbtn.wout{min-height:44px!important}.whoc{min-width:44px!important;min-height:44px!important;justify-content:center}.fold{position:relative!important}.fold::after{content:'';position:absolute;inset:-6px}}
 /*tap91 เมนูแท็บเล็ต ปุ่มคำอธิบายกราฟ 44px และกันจอเลื่อนข้าง*/@media(max-width:1023px){html{overflow-x:clip}.mlinks a{height:44px}.lgb{min-height:44px;padding:2px 8px!important}}
+/*fix101*/.dfr{width:calc(100% + 20px)!important;margin:-2px -10px 0!important;min-height:0!important;max-width:none}.rost>.lvkey{display:flex!important;width:auto!important}
 </style>
 </head>
 <body>
@@ -1424,7 +1425,7 @@ async function setPwFor(u,role){role=role||'admin';
 
 /* ---------- อื่น ๆ ---------- */
 /* ---------- ค่าตอบแทนแพทย์: ใช้หน้าคำนวณเดียวกับรายงาน ฝังไว้ในแอดมิน ---------- */
-function renderDf(){const p=$('#pane-df');if(!p.querySelector('iframe'))p.innerHTML=`<iframe class="dfr" src="hd-report-prototype.html?embed=1#df" title="ค่าตอบแทนแพทย์"></iframe>`}
+function renderDf(){const p=$('#pane-df');if(!p.querySelector('iframe'))p.innerHTML=`<iframe class="dfr" scrolling="no" src="hd-report-prototype.html?embed=1#df" title="ค่าตอบแทนแพทย์"></iframe>`}
 window.addEventListener('message',e=>{const f=$('#pane-df iframe');if(f&&e.source===f.contentWindow&&e.data&&e.data.hdH)f.style.height=e.data.hdH+'px'});
 /* ---------- แพ็คเกจ (ร่าง ยังไม่ผูกกับการเก็บเงินจริง) ---------- */
 const PKG0={freeYears:2,freeCases:30000,start:DATA.RANGE[0],tiers:[
