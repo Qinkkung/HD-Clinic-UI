@@ -703,6 +703,7 @@ table.vt td.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow
 .tpg .tpg-n button[aria-current=page]{background:var(--olive-50,#EEF4FA);border-color:var(--olive,#2E74B5);color:var(--olive-700,#1E4F7E)}
 @media(max-width:600px){.tpg .tpg-n{display:none}.tpg .tpg-t{width:100%;margin:0;text-align:center}.tpg .btn{flex:1}}
 /*stm99*/.irow.go{cursor:pointer;border-radius:10px}.irow.go:hover{background:var(--olive-50)}.irow.go:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}.irow .stc{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.irow .gofix{display:inline-flex;align-items:center;gap:2px;font-size:.875rem;font-weight:600;color:var(--olive-700);white-space:nowrap}.irow .gofix .ic{width:16px;height:16px}@media(max-width:767px){.irow .stc{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;margin-top:-4px}.irow .stc .st{margin:0!important}}
+/*rt100 หัวตารางสิทธิ์ 2 ชั้น: คน | ครั้ง*/.rt thead th.sg{text-align:center!important;border-bottom:1px solid var(--line)}.rt thead tr.sub th{font-size:.8125rem;font-weight:600;color:var(--muted);padding-top:4px!important;padding-bottom:6px!important}.rt th.sc:not(.sg),.rt td.sc{text-align:right!important}.rt td.sc+td.sc,.rt tr.sub th.sc+th.sc{padding-left:6px}.rt td.sc:nth-of-type(odd){}
 </style>
 </head>
 <body>
@@ -789,10 +790,10 @@ table.vt td.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow
     <section class="card"><h2><svg class="ic"><use href="#i-info"/></svg>ตัวเลขในหน้านี้นับอย่างไร</h2><dl class="how">
       <dt>ครั้งฟอก</dt><dd>นับจากบันทึกการฟอก 1 รายการ = 1 ครั้ง</dd>
       <dt>คนไข้</dt><dd>นับคนที่มาฟอกอย่างน้อย 1 ครั้งในช่วงนั้น คนเดียวกันมาหลายครั้งนับเป็น 1 คน ยอดทั้งปีจึงไม่เท่ากับผลรวมของแต่ละเดือน</dd>
-      <dt>คน / ครั้ง แยกสิทธิ์</dt><dd>จำนวนครั้งนับตามสิทธิ์ที่บันทึกในครั้งนั้น ส่วนจำนวนคนนับ 1 คนต่อเดือน ตามสิทธิ์ที่คนนั้นใช้บ่อยที่สุดในเดือน</dd>
+      <dt>ปกส. / ขรก. / เงินสด</dt><dd>แยกตามสิทธิ์ แต่ละสิทธิ์มี 2 ช่อง: <b>คน</b> คือจำนวนคนไข้ที่ใช้สิทธิ์นั้นในเดือน (คนที่ใช้หลายสิทธิ์นับในสิทธิ์ที่ใช้บ่อยที่สุด) <b>ครั้ง</b> คือจำนวนครั้งฟอกที่เบิกด้วยสิทธิ์นั้น เช่น ปกส. คน 23 ครั้ง 87 = คนไข้ ปกส. 23 คน มาฟอกรวม 87 ครั้ง</dd>
       <dt>ฉีด EPO</dt><dd>นับครั้งฟอกที่มีบันทึกยา ไม่ได้นับจำนวนเข็มหรือจำนวนหน่วยยา</dd>
       <dt>วันที่มีฟอก</dt><dd>นับวันที่มีบันทึกการฟอกอย่างน้อย 1 ครั้ง วันที่ไม่มีคนไข้ไม่ถูกนับ</dd>
-      <dt>เฉลี่ยต่อวัน</dt><dd>ครั้งฟอกทั้งปี ÷ วันที่มีฟอก</dd></dl></section>
+      <dt>เฉลี่ยต่อวัน</dt><dd>ครั้งฟอก ÷ วันที่มีฟอก ของเดือนนั้น (แถวรวมใช้ทั้งปี)</dd></dl></section>
     </div>
     <div class="pane" id="pane-stm" hidden>
       <div id="stmSub"></div>
@@ -933,7 +934,7 @@ function render(){
   if(!act.length){$('#table').innerHTML='<div class="empty">ยังไม่มีการฟอกในปีนี้</div>';return}
   const cell=(a,b)=>`<b>${a}</b><small> / ${b}</small>`;
   const yp={};SK.forEach(k=>yp[k]=0);
-  $('#table').innerHTML=`<table class="rt"><thead><tr><th>เดือน</th><th>ครั้งฟอก</th><th>คนไข้</th>${used.map(k=>`<th class="sc">${SCH[k]}<small>คน / ครั้ง</small></th>`).join('')}<th class="ep">วันที่มีฟอก</th><th class="ep">ฉีด EPO</th><th class="go"></th></tr></thead><tbody>${act.slice().reverse().map(s=>`<tr tabindex="0" data-m="${s.m}"><td><b>${MONF[s.m]}</b><div class="mixm">${used.filter(k=>s.pts[k]).map(k=>`<span class="badge s-${k}">${SCH[k]} ${s.pts[k]}</span>`).join('')}</div></td><td><b>${fmt(s.n)}</b></td><td>${s.pt}</td>${used.map(k=>`<td class="sc">${s.ses[k]?cell(s.pts[k],s.ses[k]):'<small>–</small>'}</td>`).join('')}<td class="ep">${s.days}</td><td class="ep">${fmt(s.epo)}</td><td class="go">${ic('right')}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวมทั้งปี</td><td>${fmt(n)}</td><td>${pt}</td>${used.map(k=>`<td class="sc">${fmt(ses[k])}<small> ครั้ง</small></td>`).join('')}<td class="ep">${fmt(days)}</td><td class="ep">${fmt(epo)}</td><td class="go"></td></tr></tfoot></table>`;
+  $('#table').innerHTML=`<table class="rt"><thead><tr><th rowspan="2">เดือน</th><th rowspan="2">ครั้งฟอก</th><th rowspan="2">คนไข้</th>${used.map(k=>`<th class="sc sg" colspan="2">${SCH[k]}</th>`).join('')}<th class="ep" rowspan="2">วันที่มีฟอก</th><th class="ep" rowspan="2">เฉลี่ยต่อวัน</th><th class="ep" rowspan="2">ฉีด EPO</th><th class="go" rowspan="2"></th></tr><tr class="sub">${used.map(k=>`<th class="sc">คน</th><th class="sc">ครั้ง</th>`).join('')}</tr></thead><tbody>${act.slice().reverse().map(s=>`<tr tabindex="0" data-m="${s.m}"><td><b>${MONF[s.m]}</b><div class="mixm">${used.filter(k=>s.pts[k]).map(k=>`<span class="badge s-${k}">${SCH[k]} ${s.pts[k]}</span>`).join('')}</div></td><td><b>${fmt(s.n)}</b></td><td>${s.pt}</td>${used.map(k=>s.ses[k]?`<td class="sc">${s.pts[k]||'<small>–</small>'}</td><td class="sc">${fmt(s.ses[k])}</td>`:'<td class="sc"><small>–</small></td><td class="sc"><small>–</small></td>').join('')}<td class="ep">${s.days}</td><td class="ep">${s.days?(s.n/s.days).toFixed(1):'–'}</td><td class="ep">${fmt(s.epo)}</td><td class="go">${ic('right')}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวมทั้งปี</td><td>${fmt(n)}</td><td>${pt}</td>${used.map(k=>`<td class="sc"></td><td class="sc">${fmt(ses[k])}</td>`).join('')}<td class="ep">${fmt(days)}</td><td class="ep">${days?(n/days).toFixed(1):'–'}</td><td class="ep">${fmt(epo)}</td><td class="go"></td></tr></tfoot></table>`;
 }
 $('#months').addEventListener('click',e=>{const b=e.target.closest('.mo');if(b&&!b.disabled)openMonth(+$('#year').value,+b.dataset.m)});
 $('#table').addEventListener('click',e=>{const r=e.target.closest('tr[data-m]');if(r)openMonth(+$('#year').value,+r.dataset.m)});
