@@ -965,6 +965,14 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 /*po77 การ์ดแถวเดียวกันสูงเท่ากัน*/@media(min-width:768px){#pane-po{align-items:stretch!important}#pane-po>.card{align-self:stretch!important;height:auto!important}}
 /*tap90 พื้นที่กดอย่างน้อย 44px บนจอสัมผัส (คงขนาดไอคอนเดิม)*/@media(max-width:1023px){.pback{width:44px!important;height:44px!important;min-width:44px!important}.wbtn.wout{min-height:44px!important}.whoc{min-width:44px!important;min-height:44px!important;justify-content:center}.fold{position:relative!important}.fold::after{content:'';position:absolute;inset:-6px}}
 /*tap91 เมนูแท็บเล็ต ปุ่มคำอธิบายกราฟ 44px และกันจอเลื่อนข้าง*/@media(max-width:1023px){html{overflow-x:clip}.mlinks a{height:44px}.lgb{min-height:44px;padding:2px 8px!important}}
+/*cc93 สีประจำรายการ*/
+.fchip[data-ch]{gap:8px}
+.fchip[data-ch] .csw{width:12px;height:12px;border-radius:3px;background:var(--cc);flex:none}
+.fchip[data-ch][aria-pressed="true"]{background:var(--cc);border-color:var(--cc);color:#fff}
+.fchip[data-ch][aria-pressed="true"] .csw{background:#fff;box-shadow:inset 0 0 0 3px var(--cc),0 0 0 1px #fff}
+.bcols .bc i{background:var(--bc,var(--olive-600))!important;opacity:1!important}
+.bkey{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink,#1F2933)}
+.bkey i{width:12px;height:12px;border-radius:3px;flex:none}
 </style>
 </head>
 <body>
@@ -1362,6 +1370,9 @@ function render(){
 
 /* ---------- ภาพรวม ---------- */
 let chartId=null;
+/*cc93 สีประจำรายการในกราฟใช้ไปรายวัน (ชิปกับแท่งสีเดียวกัน)*/
+const CPAL=['#2464A0','#1F7A72','#9A5B0C','#6A4FA3','#A3405A','#4F5D6B'];
+const CC=id=>CPAL[Math.max(0,ST.items.findIndex(i=>i.id===id))%CPAL.length];
 const qOn=(it,d)=>{const x=DATA.SES[d];let q=x?(it.kind==='drug'?((x[1][it.drugId]||0)+xq(it,d)):(it.per||0)*x[0]):0;ST.mv.forEach(m=>{if(m.item===it.id&&m.t==='out'&&m.date===d)q+=m.q});return r2(q)};
 const lvOf=(v,a)=>{const n=a.filter(x=>x>0),lo=Math.min(...n),hi=Math.max(...n);return v>0?(hi===lo?3:Math.min(4,Math.floor((v-lo)/(hi-lo)*4.999))):0};
 function renderDash(){
@@ -1395,11 +1406,11 @@ function renderDash(){
   <section class="card"><h2>${ic('warn')}แจ้งเตือนด่วน <span class="note">${A.length?A.length+' เรื่อง':''}</span></h2>
     ${A.length?`<ul class="alist">${A.slice(0,8).map(a=>`<li><button type="button" data-go="${a.it.id}"><em class="al ${LV[a.lv][0]}">${LV[a.lv][1]}</em><span><b>${esc(a.it.name)}</b><small>${a.txt}</small></span><svg class="ic"><use href="#i-right"/></svg></button></li>`).join('')}</ul>${A.length>8?`<p class="muted">และอีก ${A.length-8} เรื่อง ดูได้ที่แท็บคงเหลือ</p>`:''}`:`<p class="okmsg">${ic('check')}ไม่มีเรื่องด่วน ของพอใช้และยังไม่มีล็อตใกล้หมดอายุ</p>`}</section>
   <section class="card"><h2>${ic('chart')}ใช้ไปรายวัน <span class="note">30 วันถึง ${dNice(last)}</span></h2>
-    ${ch.length?`<div class="fchips" role="group" aria-label="เลือกรายการ">${ch.map(x=>`<button type="button" class="fchip" data-ch="${x.it.id}" aria-pressed="${x.it.id===chartId}">${esc(x.it.name)}</button>`).join('')}</div>
+    ${ch.length?`<div class="fchips" role="group" aria-label="เลือกรายการ">${ch.map(x=>`<button type="button" class="fchip" data-ch="${x.it.id}" style="--cc:${CC(x.it.id)}" aria-pressed="${x.it.id===chartId}"><i class="csw" aria-hidden="true"></i>${esc(x.it.name)}</button>`).join('')}</div>
     <div class="bch" role="img" aria-label="${esc(ci.name)} ใช้ไป ${fmt(tot)} ${esc(ci.unit)} ใน 30 วัน"><div class="bya"><span>${fmt(top)}</span><span>${fmt(top/2)}</span><span>0</span></div>
-      <div class="bcols">${avg?`<div class="bavg" style="bottom:${avg/top*100}%"></div>`:''}${days.map((d,k)=>`<div class="bc" title="${dNice(d)} · ${fmt(ser[k])} ${esc(ci.unit)}"><i style="height:${ser[k]/top*100}%" data-lv="${lvOf(ser[k],ser)}"></i></div>`).join('')}</div></div>
+      <div class="bcols" style="--bc:${CC(chartId)}">${avg?`<div class="bavg" style="bottom:${avg/top*100}%"></div>`:''}${days.map((d,k)=>`<div class="bc" title="${dNice(d)} · ${fmt(ser[k])} ${esc(ci.unit)}"><i style="height:${ser[k]/top*100}%" data-lv="${lvOf(ser[k],ser)}"></i></div>`).join('')}</div></div>
     <div class="bxa"><span>${dNice(days[0])}</span><span>${dNice(days[15])}</span><span>${dNice(last)}</span></div>
-    <p class="bsum">รวม <b>${fmt(tot)}</b> ${esc(ci.unit)}${avg?` · <span class="bavgk"><i></i>เฉลี่ย <b>${fmt(avg)}</b>/วัน</span>`:''} · ใช้ ${act} วัน${ci.kind==='drug'?' · นับจากยาที่ฉีดในการฟอกและการตัดยอด':''}</p>`:`<p class="muted">ยังไม่มีการใช้</p>`}</section>
+    <p class="bsum"><span class="bkey"><i style="background:${CC(chartId)}"></i>${esc(ci.name)}</span> · รวม <b>${fmt(tot)}</b> ${esc(ci.unit)}${avg?` · <span class="bavgk"><i></i>เฉลี่ย <b>${fmt(avg)}</b>/วัน</span>`:''} · ใช้ ${act} วัน${ci.kind==='drug'?' · นับจากยาที่ฉีดในการฟอกและการตัดยอด':''}</p>`:`<p class="muted">ยังไม่มีการใช้</p>`}</section>
   <div class="sdgrid"><div class="sdcol">
   <section class="card"><h2>${ic('box')}คงเหลือเทียบจุดสั่งซื้อ</h2>
     ${lv.length?`<ul class="lvl">${lv.map(({it,c,s})=>{const sc=Math.max(c.bal,it.min*2,1);return `<li><button type="button" data-go="${it.id}"><span class="nm">${esc(it.name)}</span><b class="${c.bal<=0?'bad':s.low?'warnt':''}">${fmt(c.bal)} <small>${esc(it.unit)}</small></b><span class="lb${c.bal<=0?' out':s.low?' low':' ok'}"><i style="width:${Math.max(0,c.bal)/sc*100}%"></i><em style="left:${it.min/sc*100}%"></em></span></button></li>`}).join('')}</ul><p class="muted lnote"><span class="mk"></span>เส้นขีด = จุดสั่งซื้อ</p>`:'<p class="muted">ยังไม่ได้ตั้งยอดยกมา</p>'}</section>
