@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ดูแบบอุปกรณ์ · ต้นแบบ</title>
+<title>ดูแบบอุปกรณ์</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,8 +45,8 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   <span class="grow"></span>
   <a class="btn primary" id="back" href="hd-today-prototype.html"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>กลับมุมมองคอม</a>
 </div>
-<div class="stage" id="stage"><div class="dev" id="dev"><iframe id="fr" title="หน้าจอจำลอง"></iframe></div></div>
-<p class="note">จำลองขนาดหน้าจอเพื่อดูการจัดวาง ใช้งานได้จริงทุกปุ่ม ข้อมูลยังเก็บในเครื่องนี้เหมือนเดิม</p>
+<div class="stage" id="stage"><div class="dev" id="dev"><iframe id="fr" title="หน้าจอ"></iframe></div></div>
+<p class="note">ดูการจัดวางตามขนาดหน้าจอ ใช้งานได้ทุกปุ่ม</p>
 <script>
 const P=new URLSearchParams(location.search),SIZES={ipad:[820,1180],phone:[390,844]};
 let d=SIZES[P.get('d')]?P.get('d'):'phone',land=false;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ตั้งค่า · ต้นแบบ</title>
+<title>ตั้งค่า</title>
 <script src="hd-demo-seed.js"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
@@ -676,7 +676,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
     <section class="pane" id="pane-docs" hidden>
       <section class="card"><h2><svg class="ic"><use href="#i-steth"/></svg>แพทย์ <span class="note" id="docN"></span><button class="btn" type="button" id="docAdd"><svg class="ic"><use href="#i-plus"/></svg><span class="newtxt">เพิ่มแพทย์</span></button></h2><div id="docList"></div></section>
       <section class="card"><h2><svg class="ic"><use href="#i-pill"/></svg>ยา EPO <span class="note" id="drugN"></span><a class="btn" href="hd-stock-prototype.html#bal" id="drugAdd"><span>เพิ่ม/แก้ที่สต็อก ›</span></a></h2><div id="drugList"></div></section>
-      <p class="pnote"><svg class="ic"><use href="#i-lock"/></svg>ต้นแบบนี้ไม่เก็บเลขบัตรประชาชนและอัตรา DF ของแพทย์ · แพทย์และยาที่มีประวัติการใช้ ลบไม่ได้ ให้ตั้งเป็น “ไม่ใช้งาน” แทน</p>
+      <p class="pnote"><svg class="ic"><use href="#i-lock"/></svg>ระบบไม่เก็บเลขบัตรประชาชนและอัตรา DF ของแพทย์ · แพทย์และยาที่มีประวัติการใช้ ลบไม่ได้ ให้ตั้งเป็น “ไม่ใช้งาน” แทน</p>
     </section>
 
     <section class="pane" id="pane-backup" hidden>
@@ -687,7 +687,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
       <div class="bk">
         <section class="card"><h2><svg class="ic"><use href="#i-dl"/></svg>ดาวน์โหลดการตั้งค่า</h2>
           <p>ไฟล์ .xlsx มีข้อมูลหน่วย (A–S) แพทย์ และยา ใช้กู้คืนในหน้านี้ได้ เก็บสำเนาไว้นอกเครื่องด้วย เช่น แฟลชไดรฟ์</p>
-          <div class="warnbox"><svg class="ic"><use href="#i-info"/></svg><span>ต้นแบบยังไม่มีเวชระเบียนครบทุกช่อง ไฟล์นี้จึงใช้แทน Backup ของโปรแกรมเดิมไม่ได้</span></div>
+          <div class="warnbox"><svg class="ic"><use href="#i-info"/></svg><span>ไฟล์นี้เก็บเฉพาะการตั้งค่า ใช้แทน Backup ของโปรแกรมเดิมไม่ได้</span></div>
           <button class="btn primary" type="button" id="dlSettings"><svg class="ic"><use href="#i-dl"/></svg>ดาวน์โหลด (.xlsx)</button>
         </section>
         <section class="card"><h2><svg class="ic"><use href="#i-restore"/></svg>กู้คืนจากไฟล์</h2>
@@ -702,7 +702,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
         <p class="pnote" style="margin-top:10px"><svg class="ic"><use href="#i-warn"/></svg>ไฟล์มีชื่อและ HN ของคนไข้ ส่งต่อเฉพาะช่องทางของโรงพยาบาลเท่านั้น</p>
       </section>
       <section class="card" id="resetCard" hidden><h2><svg class="ic"><use href="#i-restore"/></svg>ล้างการแก้ไขในเครื่องนี้</h2>
-        <p style="margin:0 0 10px;color:var(--ink-2)">กลับไปใช้ข้อมูลตั้งต้นที่มากับไฟล์ต้นแบบ การแก้ไขทั้งหมดในเครื่องนี้จะหายไป</p>
+        <p style="margin:0 0 10px;color:var(--ink-2)">กลับไปใช้ข้อมูลตั้งต้นของระบบ การแก้ไขทั้งหมดในเครื่องนี้จะหายไป</p>
         <button class="btn danger" type="button" id="resetLocal">ล้างการแก้ไข</button>
       </section>
     </section>
@@ -833,7 +833,7 @@ function renderTopic(){
       b=head+`<div class="items">${LI.map(([[n,pairs],i],o)=>{const checks=pairs.map((p,j)=>T[j]==='check'?`<label class="chip"><input type="checkbox" data-lc="${i}-${j}" ${p[1]==='✓'?'checked':''}>${esc(p[0])}</label>`:'').join('');
         return `<div class="item ed"><h4><span style="display:flex;gap:8px;align-items:center"><span class="n">${o+1}</span>รายการที่ ${o+1}</span><button type="button" class="xbtn" data-ldel="${i}" aria-label="ลบรายการที่ ${o+1}" title="${delArm===i?'กดอีกครั้งเพื่อลบ':'ลบรายการ'}" ${delArm===i?'style="background:var(--bad-bg);color:var(--bad-ink)"':''}>${ic(delArm===i?'trash':'x')}</button></h4><div class="flds">${pairs.map(([k,v],j)=>{const ty=T[j],id=`l${i}-${j}`;
           if(ty==='check')return '';
-          if(ty==='hidden')return `<div class="f" style="font-size:.875rem;color:var(--ink-2)">${esc(k)}<br><span class="hid">${ic('lock')}${v?'ซ่อนไว้ ไม่แก้ในต้นแบบ':'ไม่เก็บในต้นแบบ'}</span></div>`;
+          if(ty==='hidden')return `<div class="f" style="font-size:.875rem;color:var(--ink-2)">${esc(k)}<br><span class="hid">${ic('lock')}${v?'ซ่อนไว้':'ไม่เก็บ'}</span></div>`;
           if(ty==='yn')return `<div class="f" style="font-size:.875rem;color:var(--ink-2)">${esc(k)}<div class="chips" style="margin-top:4px">${['มี','ไม่มี'].map(o=>`<label class="chip"><input type="radio" name="${id}" data-li="${i}-${j}" value="${o}" ${v===o?'checked':''}>${o}</label>`).join('')}</div></div>`;
           if(ty==='date')return `<label class="f">${esc(k)}<input class="uin" type="date" data-li="${i}-${j}" data-date value="${beToIso(v)}"></label>`;
           return `<label class="f">${esc(k)}${j===0?' *':''}<input class="uin" data-li="${i}-${j}" value="${esc(v)}" ${inv(id)} autocomplete="off">${ferr(id)}</label>`}).join('')}${checks?`<div class="chk">${checks}</div>`:''}</div></div>`}).join('')}<button type="button" class="additem" data-ladd>${ic('plus')}เพิ่มรายการ</button></div>`;
@@ -1067,7 +1067,7 @@ function bindMenu(btn,menu){btn.addEventListener('click',e=>{e.stopPropagation()
 function closeMenus(){$$('.menu').forEach(m=>m.hidden=true);$$('.menuwrap>[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 bindMenu($('#keysBtn'),$('#keysMenu'));
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
-document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ต้นแบบ: ส่วนนี้ยังไม่ได้ทำ',true)}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ส่วนนี้ยังไม่เปิดใช้',true)}});
 document.addEventListener('keydown',e=>{
   const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName),unit=!$('#pane-unit').hidden;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(editing)save(false);else if(DE)$('#dSave')?.click();else if(RE)$('#gSave')?.click();return}
@@ -1078,7 +1078,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('beforeunload',e=>{if(dirty()||formDirty()){e.preventDefault();e.returnValue=''}});
 let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
-$('#protoBadge').textContent='ต้นแบบ · เก็บในเบราว์เซอร์เครื่องนี้';
+$('#protoBadge').textContent='เก็บในเครื่องนี้';
 route();render();renderDocs();renderBackup();
 
 </script>

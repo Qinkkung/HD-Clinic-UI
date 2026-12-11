@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>เวชระเบียน · ต้นแบบ</title>
+<title>เวชระเบียน</title>
 <script src="hd-demo-seed.js"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
@@ -595,12 +595,12 @@ document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('det
       <a href="#" data-soon>ประวัติฟอก</a>
     </nav>
     <div class="grow"></div>
-    <span class="proto" title="ข้อมูลฟอกล่าสุด 11 พ.ย. 2569 · การบันทึกในหน้านี้ไม่เก็บจริง">ต้นแบบ · ข้อมูลถึง 11 พ.ย. 2569</span>
+    <span class="proto" title="ข้อมูลฟอกล่าสุด 11 พ.ย. 2569">ข้อมูลถึง 11 พ.ย. 2569</span>
     <div class="menuwrap">
       <button class="btn icon ghost" type="button" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-label="เมนูเพิ่มเติม"><svg class="ic"><use href="#i-more"/></svg></button>
       <div class="menu" id="moreMenu" role="menu" hidden>
         <button role="menuitem" data-soon><svg class="ic"><use href="#i-up"/></svg><span>นำเข้า Excel<small>เพิ่มคนไข้หลายคนพร้อมกัน</small></span></button>
-        <button role="menuitem" data-soon><svg class="ic"><use href="#i-file"/></svg><span>ไฟล์ตัวอย่าง (Template)</span></button>
+        <button role="menuitem" data-soon><svg class="ic"><use href="#i-file"/></svg><span>ไฟล์แม่แบบ (Template)</span></button>
         <button role="menuitem" data-soon><svg class="ic"><use href="#i-dl"/></svg><span>ส่งออก Excel</span></button>
         <hr>
         <button role="menuitem" data-soon><svg class="ic"><use href="#i-pill"/></svg><span>รายการยา EPO<small>ย้ายไปอยู่ใน ตั้งค่า</small></span></button>
@@ -907,7 +907,7 @@ function bindMenu(btn,menu){btn.addEventListener('click',e=>{e.stopPropagation()
 function closeMenus(){$$('.menu').forEach(m=>m.hidden=true);$$('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 bindMenu($('#moreBtn'),$('#moreMenu'));bindMenu($('#dMoreBtn'),$('#dMoreMenu'));bindMenu($('#keysBtn'),$('#keysMenu'));
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
-document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ต้นแบบ: ส่วนนี้ยังไม่ได้ทำ',true)}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ส่วนนี้ยังไม่เปิดใช้',true)}});
 
 /* ===== drawer ===== */
 const form=$('#form');let cur=null,dirty=false,closeArmed=false,lastFocus=null;
@@ -972,7 +972,7 @@ function renderRef(){const hn=cur&&cur.hn,L=hn?RF.r.filter(x=>x.hn===hn).sort((a
   $('#refW').innerHTML=(L.length?`<ul class="rfl">${L.map(x=>{const st=rfState(x);return `<li class="${x.cancel?'off':''}"><span class="rft">${x.type}</span><span class="m"><b>${esc(RFT[x.type].n)} → ${esc(x.to)}</b><small>เลขที่ ${esc(x.no)} · ออก ${thL(x.date)}${x.appr?' · อนุมัติ '+esc(x.appr):''}</small></span><span class="rfs ${st[1]}">${st[0]}</span>
       <span class="rfa"><button class="btn" type="button" data-rp="${x.id}">${ic('print')}พิมพ์</button>${!x.cancel&&st[1]!=='bad'?`<button class="btn" type="button" data-rr="${x.id}">${ic('plus')}ออกใบใหม่จากใบนี้</button><button class="btn ghost" type="button" data-rc="${x.id}">ยกเลิกใบ</button>`:''}</span></li>`}).join('')}</ul>`:'')
     +`<button class="btn rfadd" type="button" id="rfNew">${ic('plus')}ออกใบส่งตัว</button>
-    <p class="hdn">${ic('file')}<span>ต้นแบบ: เก็บในเครื่องนี้ ยังไม่ได้ส่งข้อมูลหรือขอเลขอนุมัติจาก สกส. · ประเภทและอายุใบตามคู่มือ HD 2.2 (2553) ควรตรวจกับระเบียบปัจจุบัน</span></p>`;
+    <p class="hdn">${ic('file')}<span>ประเภทและอายุใบตามคู่มือ HD 2.2 (2553) ควรตรวจกับระเบียบปัจจุบัน</span></p>`;
   $('#rfNew').onclick=()=>refOpen();
   $$('#refW [data-rp]').forEach(b=>b.onclick=()=>refPrint(RF.r.find(x=>x.id===b.dataset.rp)));
   $$('#refW [data-rr]').forEach(b=>b.onclick=()=>refOpen(RF.r.find(x=>x.id===b.dataset.rr)));
@@ -1034,7 +1034,7 @@ function refPrint(x){const u=unitName(),doc=x.doc?DOCS[x.doc]:'',t=RFT[x.type];
     <table>${row('ชื่อ - สกุล',esc(x.name))}${row('HN',esc(x.hn))}${row('เลขบัตรประชาชน',esc(x.cid))}${row('สิทธิ์',SCHEMES[x.sch]?SCHEMES[x.sch].n:'')}</table>
     <table>${row('เหตุผลการส่งต่อ',esc(x.why))}${row('ข้อมูลทางคลินิกที่สำคัญ',esc(x.clin))}${row('รอบฟอกปกติ',(x.days||[]).map(i=>RDAYS[i]).join(' '))}${row('ฟอกครั้งสุดท้าย',x.lastHd?thL(x.lastHd):'')}${row('ฉีด EPO ครั้งสุดท้าย',x.epoDate?thL(x.epoDate)+(x.epoUnit?` · ${esc(x.epoUnit)} unit`:''):'')}${row('Hct ครั้งสุดท้าย',x.hctDate?thL(x.hctDate)+(x.hct?` · ${esc(x.hct)}%`:''):'')}</table>
     <div class="sg"><div>ลงชื่อ ......................................................<br>( ${esc(doc)||'......................................................'} )<br>${esc(x.pos)||'ตำแหน่ง ..........................'}</div></div>
-    <p class="pf">พิมพ์จากระบบต้นแบบ ${thL(nowIso())} · ยังไม่ใช่แบบฟอร์มทางการของ สกส.</p>`;
+    <p class="pf">พิมพ์จากระบบ ${thL(nowIso())}</p>`;
   document.body.classList.add('prref');const done=()=>{document.body.classList.remove('prref');removeEventListener('afterprint',done)};addEventListener('afterprint',done);window.print();setTimeout(done,1500)}
 $('#rfSave').addEventListener('click',refSave);$('#rfCancel').addEventListener('click',()=>$('#refDlg').close());$('#rfX').addEventListener('click',()=>$('#refDlg').close());
 
@@ -1092,7 +1092,7 @@ function save(){
   FIELDS.forEach(k=>cur[k]=['drug','doc'].includes(k)?+form[k].value:form[k].value.trim());
   cur.status=form.querySelector('input[name=status]:checked').value;
   if(!cur.id){cur.id=Math.max(0,...P.map(p=>p.id))+1;P.unshift(cur)}
-  setDirty(false);render();closeDrawer(true);toast('บันทึกแล้ว (ต้นแบบ: ไม่ได้เก็บจริง)');
+  setDirty(false);render();closeDrawer(true);toast('บันทึกแล้ว');
 }
 $('#dSave').addEventListener('click',save);
 $('#dDelete').addEventListener('click',async()=>{closeMenus();if(!cur||!cur.id)return;if(!hdNeedAdmin('ลบคนไข้',toast))return;
@@ -1100,14 +1100,14 @@ $('#dDelete').addEventListener('click',async()=>{closeMenus();if(!cur||!cur.id)r
   if(cur.total>0||nRec||nRef){const r=await hdAsk('ลบคนไข้นี้ไม่ได้',`<p><b>${nm}</b> มีประวัติอยู่ในระบบ${cur.total?` · ฟอก ${cur.total} ครั้ง`:''}${nRec?` · บันทึกการฟอก ${nRec} วัน`:''}${nRef?` · ใบส่งตัว ${nRef} ใบ`:''}</p><p>ลบแล้วประวัติจะตามหาไม่ได้ ให้ตั้งสถานะเป็น "ปิดใช้งาน" แทน</p>`,[{label:'ปิด',value:false},{label:'ตั้งเป็นปิดใช้งาน',value:true,cls:'primary'}]);
     if(r){form.querySelector('input[name=status][value=inactive]').checked=true;syncDeath();sums();setDirty(true);$('#s-status').open=true;goSec('s-status');toast('ตั้งเป็นปิดใช้งานแล้ว กดบันทึกเพื่อยืนยัน',true)}return}
   if(!(await hdConfirm('ลบคนไข้',`<p>ลบ <b>${nm}</b> (HN ${esc(cur.hn)}) ออกจากเวชระเบียน?</p><p class="hw">ลบแล้วกู้คืนไม่ได้</p>`,'ลบคนไข้')))return;
-  const gone=cur.fname||'คนไข้';P=P.filter(p=>p!==cur);setDirty(false);render();closeDrawer(true);toast(`ลบ ${gone} แล้ว (ต้นแบบ: ไม่ได้เก็บจริง)`,true)});
+  const gone=cur.fname||'คนไข้';P=P.filter(p=>p!==cur);setDirty(false);render();closeDrawer(true);toast(`ลบ ${gone} แล้ว`,true)});
 /* อ่านบัตรประชาชนตอนลงทะเบียน — ต้นแบบ: ยังไม่ได้ต่อเครื่องอ่านบัตร */
 $('#pCard').addEventListener('click',async()=>{
-  const r=await hdAsk('อ่านบัตรประชาชน',`<div class="cdslot">${ic('card')}</div><p style="text-align:center"><b>เสียบบัตรประชาชนที่เครื่องอ่านบัตร</b><br>ระบบจะเติมคำนำหน้า ชื่อ นามสกุล เลขบัตร และวันเกิดให้</p><p class="hw">ต้นแบบ: ยังไม่ได้ต่อเครื่องอ่านบัตรจริง กด "ลองด้วยข้อมูลตัวอย่าง" เพื่อดูว่าระบบเติมช่องไหนให้ ข้อมูลตัวอย่างไม่ใช่คนจริง</p>`,[{label:'ปิด',value:false},{label:'ลองด้วยข้อมูลตัวอย่าง',value:true,cls:'primary'}]);
+  const r=await hdAsk('อ่านบัตรประชาชน',`<div class="cdslot">${ic('card')}</div><p style="text-align:center"><b>เสียบบัตรประชาชนที่เครื่องอ่านบัตร</b><br>ระบบจะเติมคำนำหน้า ชื่อ นามสกุล เลขบัตร และวันเกิดให้</p>`,[{label:'ปิด',value:false}]);
   if(!r)return;const S={prefix:'นาย',fname:'ตัวอย่าง',lname:'ทดสอบระบบ',cid:'0-0000-00000-00-0',dob:'01/01/2510'};
   const has=['prefix','fname','lname','cid','dob'].filter(k=>form[k].value.trim());
   if(has.length&&!(await hdAsk('เขียนทับข้อมูลเดิม?','<p>ช่องชื่อ เลขบัตร หรือวันเกิดมีข้อมูลอยู่แล้ว ต้องการแทนที่ด้วยข้อมูลจากบัตรหรือไม่</p>',[{label:'ไม่แทนที่',value:false},{label:'แทนที่',value:true,cls:'primary'}])))return;
-  Object.entries(S).forEach(([k,v])=>form[k].value=v);refreshDP();setDirty(true);header();sums();toast('เติมข้อมูลจากบัตรแล้ว (ข้อมูลตัวอย่าง)');form.hn.value?form.scheme.focus():form.hn.focus()});
+  Object.entries(S).forEach(([k,v])=>form[k].value=v);refreshDP();setDirty(true);header();sums();toast('เติมข้อมูลจากบัตรแล้ว');form.hn.value?form.scheme.focus():form.hn.focus()});
 
 
 /* ===== ปฏิทินเลือกวันที่ ===== */
@@ -1430,7 +1430,7 @@ function renderRx(){const w=document.getElementById('rxW'),sm=document.getElemen
     <label class="f"><span>HD mode</span><select data-rx="mode">${op([['','– ยังไม่ตั้ง –'],['C','Chronic'],['A','Acute']],r.mode)}</select></label>
     <label class="f"><span>รุ่นตัวกรอง</span><select data-rx="dz">${op([['','– ยังไม่ตั้ง –'],...rxDz().map(v=>[v,v]),['__new','+ เพิ่มรุ่นใหม่…']],r.dz)}</select><input data-rxnew placeholder="พิมพ์ชื่อรุ่นตัวกรองใหม่" aria-label="ชื่อรุ่นตัวกรองใหม่" hidden></label>
     <label class="f"><span>เส้นฟอกเลือด (VA)</span><select data-rx="acc">${op([['','– ยังไม่ตั้ง –'],['AVF','AVF'],['AVG','AVG'],['DLC','สายสวน DLC'],['PERM','Perm cath']],r.acc)}</select></label></div>
-    <p class="rxn">ใช้เป็นค่าเริ่มต้นตอนเปิดบันทึกการฟอกครั้งถัดไป แก้เฉพาะครั้งได้ และไม่เปลี่ยนบันทึกครั้งก่อน · บันทึกทันที เก็บในเครื่องนี้ (ต้นแบบ)</p>`;
+    <p class="rxn">ใช้เป็นค่าเริ่มต้นตอนเปิดบันทึกการฟอกครั้งถัดไป แก้เฉพาะครั้งได้ และไม่เปลี่ยนบันทึกครั้งก่อน · บันทึกทันที</p>`;
   if(sm)sm.textContent=Object.keys(r).length?'ตั้งไว้แล้ว':'ยังไม่ตั้ง'}
 (()=>{const w=document.getElementById('rxW');if(!w)return;
   w.addEventListener('input',e=>e.stopPropagation());

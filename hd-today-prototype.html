@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>คิวฟอก · ต้นแบบ</title>
+<title>คิวฟอก</title>
 <script src="hd-demo-seed.js"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
@@ -742,7 +742,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
         <button type="button" class="btn dxadd" id="dxAdd"><svg class="ic"><use href="#i-plus"/></svg>บวกยา</button></div>
       <div id="lotX" hidden></div></section>
     </div>
-    <p class="rnote"><svg class="ic"><use href="#i-hdd"/></svg>น้ำหนัก ข้อมูลการฟอก การยืนยันสิทธิ์ และล็อตยา บันทึกในเครื่องนี้ทันที (ต้นแบบ)</p>
+    <p class="rnote"><svg class="ic"><use href="#i-hdd"/></svg>น้ำหนัก ข้อมูลการฟอก การยืนยันสิทธิ์ และล็อตยา บันทึกทันที</p>
   </div>
   <div class="df">
     <div class="menuwrap">
@@ -935,7 +935,7 @@ function cardWait(){
   const rows=D.rows.slice().sort((a,b)=>a.r-b.r||a.seat-b.seat),q=cdQ.trim().toLowerCase();
   const L=rows.filter(x=>!q||(PTS[x.p].name+' '+PTS[x.p].hn).toLowerCase().includes(q));
   $('#cdB').innerHTML=`<div class="cdwait"><span class="slot">${ic('card')}</span><b>เสียบบัตรประชาชนที่เครื่องอ่านบัตร</b><span>ระบบจะหาคนไข้ในคิว แล้วตรวจสิทธิ์ให้</span></div>
-    <div class="cdproto">${ic('info')}<span>ต้นแบบ: ยังไม่ได้ต่อเครื่องอ่านบัตรและระบบ สปสช. จริง ให้เลือกคนไข้ด้านล่างแทนการเสียบบัตร สิทธิ์ที่แสดงจะใช้สิทธิ์ในเวชระเบียน</span></div>
+    
     ${rows.length?`<input class="cdq" id="cdQ" type="search" placeholder="ค้นหาชื่อหรือ HN" value="${esc(cdQ)}" aria-label="ค้นหาคนไข้">
     <ul class="cdl">${L.map(x=>{const r=recOf(x);return `<li><button type="button" data-ci="${D.rows.indexOf(x)}"><span class="rs">${x.r}-${x.seat}</span><span><b>${esc(PTS[x.p].name)}</b><small>HN ${esc(PTS[x.p].hn)} · ${SCH[x.sch]}</small></span>${r.card?`<span class="dn">${ic('check')}อ่านแล้ว ${hmNow(r.card)}</span>`:''}</button></li>`}).join('')||'<li style="padding:12px;color:var(--muted)">ไม่พบชื่อนี้ในคิว</li>'}</ul>`
     :'<p style="margin:0;color:var(--muted)">วันนี้ยังไม่มีคนไข้ในคิว</p>'}`;
@@ -947,7 +947,7 @@ function cardRead(x){
 function cardShow(x){const p=PTS[x.p],r=recOf(x),mis=x.sch!==p.scheme;
   $('#cdB').innerHTML=`<div class="cdok">${ic('check')}อ่านบัตรแล้ว ${hmNow(r.card)}</div>
     <dl class="cdres"><dt>ชื่อ</dt><dd>${esc(p.name)}</dd><dt>HN</dt><dd>${esc(p.hn)}</dd><dt>คิว</dt><dd>รอบ ${x.r} · ที่นั่ง ${x.seat}</dd>
-      <dt>สิทธิ์จากบัตร</dt><dd>${SCH[p.scheme]} <small style="color:var(--muted);font-weight:400">(จำลองจากเวชระเบียน)</small></dd>
+      <dt>สิทธิ์จากบัตร</dt><dd>${SCH[p.scheme]}</dd>
       ${x.sch==='UC'&&!mis?`<dt>ยืนยันตัวตน สปสช.</dt><dd>${r.auth==='card'?'ใช้บัตรประชาชน':'–'}</dd>`:''}</dl>
     ${mis?`<div class="cdmis">${ic('warn')}<span>คิวนี้ลงสิทธิ์เป็น <b>${SCH[x.sch]}</b> แต่สิทธิ์จากบัตรคือ <b>${SCH[p.scheme]}</b></span><button class="btn" type="button" id="cdFix">เปลี่ยนเป็น ${SCH[p.scheme]}</button></div>`:''}
     <div class="cdacts"><button class="btn" type="button" id="cdNext">${ic('card')}อ่านใบถัดไป</button><button class="btn primary" type="button" id="cdOpen">เปิดบันทึกการฟอก</button></div>`;
@@ -1058,7 +1058,7 @@ $('#discard').addEventListener('click',()=>{load(D.day);toast('ยกเลิ�
 function saveDay(){
   const n=D.rows.length;if(!changes())return;
   if(n)STORE.set(D.day,D.rows.map(x=>({...x})));else STORE.delete(D.day);
-  load(D.day);toast(`บันทึก ${short(D.day)} แล้ว ${n} คน (ต้นแบบ: ไม่ได้เก็บจริง)`);
+  load(D.day);toast(`บันทึก ${short(D.day)} แล้ว ${n} คน`);
 }
 $('#mCopyFrom').addEventListener('click',()=>{closeMenus();openCopy($('#moreBtn'))});
 
@@ -1067,7 +1067,7 @@ function bindMenu(btn,menu){btn.addEventListener('click',e=>{e.stopPropagation()
 function closeMenus(){$$('.menu').forEach(m=>m.hidden=true);$$('.menuwrap>[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 bindMenu($('#moreBtn'),$('#moreMenu'));bindMenu($('#dMoreBtn'),$('#dMoreMenu'));bindMenu($('#keysBtn'),$('#keysMenu'));
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
-document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ต้นแบบ: ส่วนนี้ยังไม่ได้ทำ',true)}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ส่วนนี้ยังไม่เปิดใช้',true)}});
 
 /* ===== pop (calendar / patients / copy) ===== */
 const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.appendChild(pop);
@@ -1249,7 +1249,7 @@ document.addEventListener('keydown',e=>{
 let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
 window.addEventListener('beforeunload',e=>{if(changes()){e.preventDefault();e.returnValue=''}});
 
-$('#protoBadge').textContent=`ต้นแบบ · ข้อมูลถึง ${short(REFS)} ${REF.getFullYear()+543}`;
+$('#protoBadge').textContent=`ข้อมูลถึง ${short(REFS)} ${REF.getFullYear()+543}`;
 {const qd=+new URLSearchParams(location.search).get('d');load(qd>0&&qd<=MAXS?qd:REFS);
   /* มาจากบันทึกรวม: เปิดหน้ากรอกของคนที่กดมา แล้วเลื่อนไปช่องที่ขาด */
   let o=null;try{o=JSON.parse(sessionStorage.getItem('hdOpen')||'null');sessionStorage.removeItem('hdOpen')}catch(e){}

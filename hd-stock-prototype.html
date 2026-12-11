@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>สต็อก · ต้นแบบ</title>
+<title>สต็อก</title>
 <script src="hd-demo-seed.js"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
@@ -973,6 +973,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 .bcols .bc i{background:var(--bc,var(--olive-600))!important;opacity:1!important}
 .bkey{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink,#1F2933)}
 .bkey i{width:12px;height:12px;border-radius:3px;flex:none}
+/*clean95*/[data-demo],.ln .dm,#scDemo{display:none!important}
 </style>
 </head>
 <body>
@@ -1036,7 +1037,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
     <h1>สต็อก</h1>
     <nav class="seg" aria-label="หน้าย่อย"><a href="#dash" data-pane="dash">ภาพรวม</a><a href="#bal" data-pane="bal">ยาและวัสดุ</a><a href="#po" data-pane="po">สั่งซื้อ</a><a href="#hist" data-pane="hist">ประวัติเคลื่อนไหว</a></nav>
     <span class="grow"></span>
-    <span class="hid">ต้นแบบ · เก็บในเครื่องนี้</span><span id="who" data-noin></span>
+    <span class="hid">เก็บในเครื่องนี้</span><span id="who" data-noin></span>
   </header>
   <main>
     <nav class="seg mseg" aria-label="หน้าย่อย"><a href="#dash" data-pane="dash">ภาพรวม</a><a href="#bal" data-pane="bal">ยาและวัสดุ</a><a href="#po" data-pane="po">สั่งซื้อ</a><a href="#hist" data-pane="hist">ประวัติเคลื่อนไหว</a></nav>
@@ -1133,8 +1134,7 @@ function renderLogin(){
       <label class="f">รหัสผ่าน<span class="pwrow"><input id="lgPass" type="password" autocomplete="current-password"><button type="button" class="btn icon ghost" id="lgEye" aria-label="แสดงรหัสผ่าน" aria-pressed="false">${ic('eye')}</button></span></label>
       <p class="hint" id="lgHint" aria-live="polite"></p><p class="ferr" id="lgErr" hidden></p>
       <button class="btn primary wide" type="submit" id="lgGo">เข้าสู่ระบบ</button></form>`
-    :`<p class="warnbox">${ic('info')}<span>ยังไม่มีบัญชีผู้ใช้ <a href="hd-admin-prototype.html#users">เพิ่มที่หน้าแอดมิน › ผู้ใช้</a></span></p>`}
-    <p class="pnote">${ic('info')}ต้นแบบ: ระบบล็อกนี้ทำงานในเบราว์เซอร์เท่านั้น ยังไม่ใช่ระบบความปลอดภัยจริง</p></section>`;
+    :`<p class="warnbox">${ic('info')}<span>ยังไม่มีบัญชีผู้ใช้ <a href="hd-admin-prototype.html#users">เพิ่มที่หน้าแอดมิน › ผู้ใช้</a></span></p>`}</section>`;
   if(!n)return;
   const p=$('#lgPass');
   $('#lgEye').onclick=e=>{const on=p.type==='password';p.type=on?'text':'password';e.currentTarget.setAttribute('aria-pressed',on)};
@@ -1282,7 +1282,7 @@ function renderPo(){
       <small>สั่งแล้ว ${ps.length} ใบ${lastP?` · ล่าสุด ${dNice(lastP)}`:''}${ps.length?` · รวม ${baht(ps.reduce((a,p)=>a+poTotal(p),0))} บาท`:''}${its.length?` · ประจำ: ${its.map(i=>esc(i.name)).join(', ')}`:''}</small>${s.note?`<small>${esc(s.note)}</small>`:''}</div>
       <button class="btn sm ghost" type="button" data-adm data-se="${s.id}">${ic('edit')}แก้</button></div>`}).join('')}</div>`:'<p class="muted">ยังไม่มีข้อมูลบริษัท เพิ่มก่อนสร้างใบสั่งซื้อ</p>'}
     <div class="acts" style="margin-top:10px"><button class="btn" type="button" data-adm id="supNew">${ic('plus')}เพิ่มบริษัท</button></div></section>
-  <p class="pnote">${ic('info')}ต้นแบบ: ใบสั่งซื้อเก็บในเครื่องนี้ ยังไม่ส่งถึงบริษัทจริง ใช้พิมพ์หรือบันทึกเป็น PDF แล้วส่งเอง</p>`;
+  <p class="pnote">${ic('info')}ใบสั่งซื้อพิมพ์หรือบันทึกเป็น PDF แล้วส่งให้บริษัท</p>`;
   $('#poNew').onclick=()=>poDlg(S);$('#supNew').onclick=()=>supDlg();
   $$('#pane-po [data-se]').forEach(b=>b.onclick=()=>supDlg(supBy(b.dataset.se)));
   $$('#pane-po [data-pp]').forEach(b=>b.onclick=()=>poPrint(ST.po.find(p=>p.id===b.dataset.pp)));
@@ -1349,7 +1349,7 @@ function poPrint(p){const s=supBy(p.sup)||{name:''},tot=poTotal(p);
     ${p.lines.map((l,i)=>{const it=itemBy(l.item)||{name:'',unit:''};return `<tr><td>${i+1}</td><td>${esc(it.name)}${it.generic?` (${esc(it.generic)})`:''}</td><td class="n">${fmt(l.q)}</td><td>${esc(it.unit)}</td><td class="n">${l.cost!=null?baht(l.cost):''}</td><td class="n">${l.cost!=null?baht(l.cost*l.q):''}</td></tr>`}).join('')}
     </tbody>${tot?`<tfoot><tr><td colspan="5" class="n"><b>รวม</b></td><td class="n"><b>${baht(tot)}</b></td></tr></tfoot>`:''}</table>
     <div class="sig"><div>ผู้สั่งซื้อ${p.by?` (${esc(p.by)})`:''}</div><div>ผู้อนุมัติ</div></div>
-    <p style="margin-top:24px;font-size:9pt;color:#555">ต้นแบบ · พิมพ์จากระบบสต็อก</p>`;
+    <p style="margin-top:24px;font-size:9pt;color:#555">พิมพ์จากระบบสต็อก</p>`;
   document.body.classList.add('printing');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('printing'),300)},50)}
 
 /* ---------- เส้นทาง ---------- */
@@ -1519,7 +1519,7 @@ async function scanDlg(){
   if(!ST.items.length)return toast('ยังไม่มีรายการ กด "เพิ่มยา/วัสดุใหม่" ก่อน',1);
   const cam='BarcodeDetector' in window&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
   let act=null,stream=null,timer=null,dto=null,kb=null;const memo={};
-  const body=`<div class="scbox" id="scBox" hidden><video id="scV" playsinline muted></video><div class="scfake" id="scFake" hidden><svg viewBox="0 0 320 240" aria-hidden="true"><g transform="rotate(-5 160 120)"><rect x="58" y="38" width="204" height="164" rx="8" fill="#F4F6F8"/><rect x="58" y="38" width="204" height="40" rx="8" fill="#2E74B5"/><rect x="58" y="66" width="204" height="12" fill="#2E74B5"/><text x="74" y="64" fill="#fff" font-size="15" font-weight="700" font-family="Sarabun,sans-serif">ยาตัวอย่าง 4000 IU</text><rect x="74" y="92" width="92" height="7" rx="3" fill="#C9D3DD"/><rect x="74" y="105" width="64" height="7" rx="3" fill="#C9D3DD"/><g transform="translate(106 128)" fill="#1F2933"><rect x="0" y="0" width="2" height="46"/><rect x="4" y="0" width="1" height="46"/><rect x="7" y="0" width="3" height="46"/><rect x="12" y="0" width="1" height="46"/><rect x="15" y="0" width="2" height="46"/><rect x="19" y="0" width="1" height="46"/><rect x="22" y="0" width="1" height="46"/><rect x="25" y="0" width="3" height="46"/><rect x="30" y="0" width="2" height="46"/><rect x="34" y="0" width="1" height="46"/><rect x="37" y="0" width="1" height="46"/><rect x="40" y="0" width="3" height="46"/><rect x="45" y="0" width="2" height="46"/><rect x="49" y="0" width="1" height="46"/><rect x="52" y="0" width="2" height="46"/><rect x="56" y="0" width="1" height="46"/><rect x="59" y="0" width="3" height="46"/><rect x="64" y="0" width="1" height="46"/><rect x="67" y="0" width="2" height="46"/><rect x="71" y="0" width="1" height="46"/><rect x="74" y="0" width="1" height="46"/><rect x="77" y="0" width="3" height="46"/><rect x="82" y="0" width="2" height="46"/><rect x="86" y="0" width="1" height="46"/><rect x="89" y="0" width="2" height="46"/><rect x="93" y="0" width="1" height="46"/><rect x="96" y="0" width="3" height="46"/><rect x="101" y="0" width="2" height="46"/><rect x="105" y="0" width="1" height="46"/><rect x="108" y="0" width="2" height="46"/></g><text x="160" y="190" text-anchor="middle" fill="#1F2933" font-size="9" font-family="ui-monospace,Menlo,monospace">LOT DEMO1  EXP 2027</text></g></svg></div><div class="scaim"><i></i><i></i><i></i><i></i><b class="scline"></b></div><span class="scdemo">ตัวอย่าง</span><p class="schint" id="scHint">เล็งบาร์โค้ดให้อยู่ในกรอบ</p><button class="scx2" type="button" id="scOff" aria-label="ปิดกล้อง">${ic('x')}</button></div>
+  const body=`<div class="scbox" id="scBox" hidden><video id="scV" playsinline muted></video><div class="scfake" id="scFake" hidden><svg viewBox="0 0 320 240" aria-hidden="true"><g transform="rotate(-5 160 120)"><rect x="58" y="38" width="204" height="164" rx="8" fill="#F4F6F8"/><rect x="58" y="38" width="204" height="40" rx="8" fill="#2E74B5"/><rect x="58" y="66" width="204" height="12" fill="#2E74B5"/><text x="74" y="64" fill="#fff" font-size="15" font-weight="700" font-family="Sarabun,sans-serif">ESA 4000 IU</text><rect x="74" y="92" width="92" height="7" rx="3" fill="#C9D3DD"/><rect x="74" y="105" width="64" height="7" rx="3" fill="#C9D3DD"/><g transform="translate(106 128)" fill="#1F2933"><rect x="0" y="0" width="2" height="46"/><rect x="4" y="0" width="1" height="46"/><rect x="7" y="0" width="3" height="46"/><rect x="12" y="0" width="1" height="46"/><rect x="15" y="0" width="2" height="46"/><rect x="19" y="0" width="1" height="46"/><rect x="22" y="0" width="1" height="46"/><rect x="25" y="0" width="3" height="46"/><rect x="30" y="0" width="2" height="46"/><rect x="34" y="0" width="1" height="46"/><rect x="37" y="0" width="1" height="46"/><rect x="40" y="0" width="3" height="46"/><rect x="45" y="0" width="2" height="46"/><rect x="49" y="0" width="1" height="46"/><rect x="52" y="0" width="2" height="46"/><rect x="56" y="0" width="1" height="46"/><rect x="59" y="0" width="3" height="46"/><rect x="64" y="0" width="1" height="46"/><rect x="67" y="0" width="2" height="46"/><rect x="71" y="0" width="1" height="46"/><rect x="74" y="0" width="1" height="46"/><rect x="77" y="0" width="3" height="46"/><rect x="82" y="0" width="2" height="46"/><rect x="86" y="0" width="1" height="46"/><rect x="89" y="0" width="2" height="46"/><rect x="93" y="0" width="1" height="46"/><rect x="96" y="0" width="3" height="46"/><rect x="101" y="0" width="2" height="46"/><rect x="105" y="0" width="1" height="46"/><rect x="108" y="0" width="2" height="46"/></g><text x="160" y="190" text-anchor="middle" fill="#1F2933" font-size="9" font-family="ui-monospace,Menlo,monospace">LOT A2601  EXP 2027</text></g></svg></div><div class="scaim"><i></i><i></i><i></i><i></i><b class="scline"></b></div><p class="schint" id="scHint">เล็งบาร์โค้ดให้อยู่ในกรอบ</p><button class="scx2" type="button" id="scOff" aria-label="ปิดกล้อง">${ic('x')}</button></div>
     <div class="scready" id="scReady"><span class="scri">${ic('scan')}</span><span><b id="scRt">พร้อมสแกน</b><small id="scRs">ยิงเครื่องสแกนที่กล่องยาได้เลย ไม่ต้องคลิกหรือพิมพ์อะไร</small></span></div>
     <details class="scman"><summary>พิมพ์รหัสเอง (ถ้าสแกนไม่ติด)</summary><input id="scIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์รหัสแล้วกด Enter"></details>
     <div class="acts">${cam?`<button class="btn" type="button" id="scCam">${ic('scan')}เปิดกล้องสแกน</button>`:''}<button class="btn ghost sm" type="button" id="scDemo">${ic('eye')}ดูตัวอย่างหน้ากล้อง</button></div>

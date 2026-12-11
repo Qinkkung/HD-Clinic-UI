@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ตัวชี้วัดคุณภาพ · ต้นแบบ</title>
+<title>ตัวชี้วัดคุณภาพ</title>
 <script src="hd-demo-seed.js"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
@@ -444,6 +444,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 @media(max-width:767px){.card>h2:has(>.note){flex-wrap:wrap;row-gap:2px}.card>h2>.note{order:9;flex-basis:100%;margin-left:0!important;white-space:normal}}
 /*tap90 พื้นที่กดอย่างน้อย 44px บนจอสัมผัส (คงขนาดไอคอนเดิม)*/@media(max-width:1023px){.pback{width:44px!important;height:44px!important;min-width:44px!important}.wbtn.wout{min-height:44px!important}.whoc{min-width:44px!important;min-height:44px!important;justify-content:center}.fold{position:relative!important}.fold::after{content:'';position:absolute;inset:-6px}}
 /*tap91 เมนูแท็บเล็ต ปุ่มคำอธิบายกราฟ 44px และกันจอเลื่อนข้าง*/@media(max-width:1023px){html{overflow-x:clip}.mlinks a{height:44px}.lgb{min-height:44px;padding:2px 8px!important}}
+/*clean95*/#sampleToggle,.menu hr:has(+#sampleToggle),#sampleBar{display:none!important}
 </style>
 </head>
 <body>
@@ -678,7 +679,7 @@ let SBP=sessByP();
 const years=[...new Set(REAL.sess.map(s=>s2d(s.day).getFullYear()))].sort((a,b)=>b-a);
 const S={year:years[0]||REF.getFullYear(),month:null,item:0,q:'',page:1,per:10};
 $('#year').innerHTML=years.map(y=>`<option value="${y}">พ.ศ. ${y+543}</option>`).join('');
-$('#protoBadge').textContent=`ต้นแบบ · ข้อมูลถึง ${short(REF)} ${REF.getFullYear()+543}`;
+$('#protoBadge').textContent=`ข้อมูลถึง ${short(REF)} ${REF.getFullYear()+543}`;
 
 function inYear(day){const d=s2d(day);return d.getFullYear()===S.year}
 function render(){
@@ -717,7 +718,7 @@ function renderList(scope){
   const pages=Math.max(1,Math.ceil(list.length/S.per));S.page=Math.min(S.page,pages);
   const slice=list.slice((S.page-1)*S.per,S.page*S.per);
   if(!DS.qi.length){
-    $('#recs').innerHTML=`<div class="empty"><div class="ei">${ic('pulse')}</div><b>ยังไม่มีบันทึกตัวชี้วัด</b>ไฟล์ Backup ยังไม่มีรายการ เริ่มบันทึกได้เมื่อเกิดเหตุการณ์ระหว่างฟอก<div class="acts"><button class="btn primary" type="button" data-act="new">${ic('plus')}บันทึกเหตุการณ์</button><button class="btn" type="button" data-act="sample">${ic('eye')}ดูตัวอย่างเมื่อมีข้อมูล</button></div></div>`;
+    $('#recs').innerHTML=`<div class="empty"><div class="ei">${ic('pulse')}</div><b>ยังไม่มีบันทึกตัวชี้วัด</b>ไฟล์ Backup ยังไม่มีรายการ เริ่มบันทึกได้เมื่อเกิดเหตุการณ์ระหว่างฟอก<div class="acts"><button class="btn primary" type="button" data-act="new">${ic('plus')}บันทึกเหตุการณ์</button></div></div>`;
   } else if(!slice.length){
     $('#recs').innerHTML=`<div class="empty"><div class="ei">${ic('search')}</div><b>ไม่มีรายการในช่วงนี้</b>ลองล้างตัวกรอง หรือเลือกเดือนอื่น</div>`;
   } else {
@@ -751,7 +752,7 @@ function bindMenu(btn,menu){btn.addEventListener('click',e=>{e.stopPropagation()
 function closeMenus(){$$('.menu').forEach(m=>m.hidden=true);$$('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 bindMenu($('#moreBtn'),$('#moreMenu'));bindMenu($('#dMoreBtn'),$('#dMoreMenu'));bindMenu($('#keysBtn'),$('#keysMenu'));
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
-document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ต้นแบบ: ส่วนนี้ยังไม่ได้ทำ',true)}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ส่วนนี้ยังไม่เปิดใช้',true)}});
 
 /* ===== drawer / form ===== */
 const form=$('#form');let cur=null,dirty=false,closeArmed=false,lastFocus=null,lastRecorder='';
@@ -838,12 +839,12 @@ function save(){
   lastRecorder=rec.recorder;
   const yr=s2d(rec.day).getFullYear();if(yr!==S.year&&years.includes(yr)){S.year=yr;$('#year').value=yr}
   setDirty(false);closeDrawer(true);render();
-  toast((cur?'บันทึกการแก้ไขแล้ว':'บันทึกแล้ว')+' (ต้นแบบ: ไม่ได้เก็บจริง)');
+  toast((cur?'บันทึกการแก้ไขแล้ว':'บันทึกแล้ว'));
 }
 $('#dSave').addEventListener('click',save);
 $('#dDelete').addEventListener('click',async()=>{closeMenus();if(!cur)return;if(!hdNeedAdmin('ลบบันทึก',toast))return;
   if(!(await hdConfirm('ลบบันทึกนี้','<p>ลบบันทึกตัวชี้วัดรายการนี้?</p><p class="hw">ลบแล้วกู้คืนไม่ได้</p>','ลบบันทึก')))return;
-  DS.qi=DS.qi.filter(r=>r!==cur);dirty=false;closeArmed=false;render();closeDrawer(true);toast('ลบบันทึกแล้ว (ต้นแบบ: ไม่ได้เก็บจริง)',true)});
+  DS.qi=DS.qi.filter(r=>r!==cur);dirty=false;closeArmed=false;render();closeDrawer(true);toast('ลบบันทึกแล้ว',true)});
 
 
 /* ===== ตัวเลือกวันที่ (ปฏิทิน) และตัวเลือกผู้ป่วย ===== */

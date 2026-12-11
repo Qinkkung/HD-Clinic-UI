@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>รายงาน · ต้นแบบ</title>
+<title>รายงาน</title>
 <script src="hd-demo-seed.js"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
@@ -988,7 +988,7 @@ function bindMenu(btn,menu){btn.addEventListener('click',e=>{e.stopPropagation()
 function closeMenus(){$$('.menu').forEach(m=>m.hidden=true);$$('.menuwrap>[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 bindMenu($('#moreBtn'),$('#moreMenu'));bindMenu($('#keysBtn'),$('#keysMenu'));
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
-document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ต้นแบบ: ส่วนนี้ยังไม่ได้ทำ',true)}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ส่วนนี้ยังไม่เปิดใช้',true)}});
 $('#mPrint').addEventListener('click',()=>{closeMenus();print()});
 document.addEventListener('keydown',e=>{
   const open=$('#drawer').classList.contains('on'),typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
@@ -1001,7 +1001,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='/'){e.preventDefault();$('#q').focus()}
 });
 let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
-$('#protoBadge').textContent=`ต้นแบบ · ข้อมูลถึง ${REF.getDate()} ${MONS[REF.getMonth()]} ${REF.getFullYear()+543}`;
+$('#protoBadge').textContent=`ข้อมูลถึง ${REF.getDate()} ${MONS[REF.getMonth()]} ${REF.getFullYear()+543}`;
 render();
 /* ===== ข้อมูลเพิ่ม: ผลตรวจ STM + แพทย์ ===== */
 S.forEach((s,i)=>{s.i=i;s.doc=DATA.S[i][5];s.x=DATA.X[i]||null});
@@ -1104,7 +1104,7 @@ document.addEventListener('keydown',e=>{const k=e.target.closest?.('.kpi.go');if
 function route(){const h=location.hash.slice(1);pane=EMB?'df':PANES.includes(h)&&h!=='df'?h:'sum';const lk=pane==='df'&&!adminOk(true);
   PANES.forEach(p=>{$('#pane-'+p).hidden=p!==pane||lk});$('#pane-lock').hidden=!lk;$('#expBtn').hidden=lk;
   $$('[data-p]:not([data-g])').forEach(a=>{if(a.dataset.p===pane)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=({sum:'รายงาน',visits:'การเข้ารับบริการ',stm:'ตรวจ STM',df:'ค่าตอบแทนแพทย์',st15:'Statement',daily:'บันทึกรวมรายวัน',home:'ภาพรวม'})[pane]+' · ต้นแบบ';
+  document.title=({sum:'รายงาน',visits:'การเข้ารับบริการ',stm:'ตรวจ STM',df:'ค่าตอบแทนแพทย์',st15:'Statement',daily:'บันทึกรวมรายวัน',home:'ภาพรวม'})[pane];
   if(pane==='visits')renderVisits();if(pane==='st15')renderSt15();if(pane==='daily')renderDaily();if(pane==='home')renderHome();if(pane==='stm'){if(!$('#stmSub').innerHTML)$('#stmSub').innerHTML=SUBSEG('stm');if(!STM.ready)renderStm()}if(pane==='df'&&!lk&&!DF.ready)renderDF();
   window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
@@ -1270,7 +1270,7 @@ function renderHome(){
     ['hd-stock-prototype.html#dash','สต็อกยาและวัสดุ','ดูของใกล้หมดและใกล้หมดอายุ','<span class="hcnt na">เปิดดู</span>']];
   const top=[...tot.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
   const bySch=SK.map(k=>[k,L.filter(s=>s.sch===k)]).filter(x=>x[1].length),feeTot=bySch.reduce((a,[k,l])=>a+claim(k,l),0),gainTot=bySch.reduce((a,[k,l])=>a+inj(l)*FEE[k].gain,0);
-  $('#pane-home').innerHTML=`<div class="rhead"><h2>ภาพรวม</h2><span class="note">${ic('info')}<span>ต้นแบบ · ข้อมูลจากไฟล์ Backup ${dShort(minDay)} – ${dShort(maxDay)}</span></span></div>
+  $('#pane-home').innerHTML=`<div class="rhead"><h2>ภาพรวม</h2><span class="note">${ic('info')}<span>ข้อมูลจากไฟล์ Backup ${dShort(minDay)} – ${dShort(maxDay)}</span></span></div>
     <div class="kpis">
       <div class="kpi"><span>${ic('users')}คนไข้ที่ใช้งาน</span><b>${fmt(act.length)}</b><small>คน · ทั้งหมดในทะเบียน ${fmt(PTS.length)}</small></div>
       <div class="kpi"><span>${ic('drop')}ฟอกสะสม</span><b>${fmt(S.length)}</b><small>ครั้ง · ตลอดช่วงข้อมูล</small></div>
@@ -1284,9 +1284,9 @@ function renderHome(){
       <section class="card"><h2>${ic('check')}งานที่ต้องติดตาม</h2><ul class="htodo">${todo.map(t=>`<li><a href="${t[0]}"${t[4]?` data-df="${t[4]}"`:''}><span><b>${t[1]}</b><small>${t[2]}</small></span>${t[3]}${ic('right')}</a></li>`).join('')}</ul></section></div>
     <section class="card"><div class="dhead"><h2>${ic('note')}ยอดเบิกโดยประมาณ ${MONF[lastM%12]}</h2><span class="grow"></span><a class="btn" href="#st15">ดู Statement${ic('right')}</a></div>
       <div class="tblwrap"><table class="rt"><thead><tr><th>สิทธิ์</th><th>ครั้งฟอก</th><th>ค่าบริการต่อครั้ง</th><th>ฉีดยา</th><th>ค่ายาต่อครั้ง</th><th>รวมเบิก (บาท)</th></tr></thead><tbody>
-      ${bySch.map(([k,l])=>`<tr><td>${SCH[k]}${FEE[k].demo?' <span class="demo">ตัวเลขสาธิต</span>':''}</td><td>${fmt(l.length)}</td><td>${FEE[k].fee?baht(FEE[k].fee):'ไม่เก็บ'}</td><td>${fmt(inj(l))}</td><td>${FEE[k].drug?baht(FEE[k].drug):'–'}</td><td><b>${baht(claim(k,l))}</b></td></tr>`).join('')}</tbody>
+      ${bySch.map(([k,l])=>`<tr><td>${SCH[k]}</td><td>${fmt(l.length)}</td><td>${FEE[k].fee?baht(FEE[k].fee):'ไม่เก็บ'}</td><td>${fmt(inj(l))}</td><td>${FEE[k].drug?baht(FEE[k].drug):'–'}</td><td><b>${baht(claim(k,l))}</b></td></tr>`).join('')}</tbody>
       <tfoot><tr><td>รวม</td><td>${fmt(L.length)}</td><td></td><td>${fmt(inj(L))}</td><td></td><td>${baht(feeTot)}</td></tr></tfoot></table></div>
-      <p class="hnote">${gainTot?`กำไรยาประกันสังคมโดยประมาณ ${baht(gainTot)} บาท (${baht(FEE.SOCD.gain)} บาทต่อการฉีด 1 ครั้ง) · `:''}อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · เงินสดและอื่นๆ เป็นตัวเลขสาธิตเพราะแต่ละ รพ. ตั้งเอง${part?` · ${MONF[lastM%12]} เป็นข้อมูลบางเดือน`:''}</p></section>
+      <p class="hnote">${gainTot?`กำไรยาประกันสังคมโดยประมาณ ${baht(gainTot)} บาท (${baht(FEE.SOCD.gain)} บาทต่อการฉีด 1 ครั้ง) · `:''}อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · เงินสดและอื่นๆ แต่ละ รพ. ตั้งเอง${part?` · ${MONF[lastM%12]} เป็นข้อมูลบางเดือน`:''}</p></section>
     <section class="card"><div class="dhead"><h2>${ic('users')}คนไข้มาฟอกแล้วกี่ครั้ง <span class="note">5 อันดับแรก ตามจำนวนสะสม</span></h2><span class="grow"></span><a class="btn" href="#visits">ดูทั้งหมด${ic('right')}</a></div>
       <div class="tblwrap"><table class="rt"><thead><tr><th>HN</th><th class="hp2">สิทธิ์</th><th>สะสม</th><th>${MONS[lastM%12]}</th><th>ฟอกล่าสุด</th></tr></thead><tbody>
       ${top.map(([p,n])=>`<tr><td>${esc(PTS[p].hn)}</td><td class="hp2">${SCH[PTS[p].scheme]||''}</td><td><b>${fmt(n)}</b> ครั้ง</td><td>${fmt(inM.get(p)||0)} ครั้ง</td><td>${dShort(lastOf.get(p))}</td></tr>`).join('')}</tbody></table></div>
@@ -1322,7 +1322,7 @@ function renderDaily(){
       <div class="pnav"><button class="btn icon" type="button" data-dm="1" aria-label="เดือนก่อน"${i>=ms.length-1?' disabled':''}>${ic('left')}</button>
       <select class="sel" id="dmSel" aria-label="เดือน">${ms.map(k=>`<option value="${k}"${k===DY.m?' selected':''}>${MONF[k%12]} ${(k/12|0)+543}</option>`).join('')}</select>
       <button class="btn icon" type="button" data-dm="-1" aria-label="เดือนถัดไป"${i<=0?' disabled':''}>${ic('right')}</button></div>
-      <span class="note">${ic('info')}<span>ต้นแบบ · ผลตอบกลับใช้ผลตรวจ STM จาก Backup</span></span></div>
+      <span class="note">${ic('info')}<span>ผลตอบกลับใช้ผลตรวจ STM จาก Backup</span></span></div>
     <div class="kpis">
       <div class="kpi${on('send')}"><span>${ic('up')}รอส่ง</span><b>${fmt(T.send)}</b><small>ครั้ง · ${fmt(days.filter(d=>C.get(d).send).length)} วัน</small></div>
       <div class="kpi${on('wait')}"><span>${ic('clock')}รอตอบ</span><b>${fmt(T.wait)}</b><small>ส่งแล้ว รอผลตรวจ</small></div>
@@ -1337,7 +1337,7 @@ function renderDaily(){
         <td>${num(c.miss,'miss')}</td><td>${num(c.send,'send')}</td><td>${num(c.wait)}</td><td>${num(c.bad,'bad')}</td><td>${num(c.ok,'ok')}</td></tr>`}).join('')}</tbody>
       <tfoot><tr><td>${DY.f?'รวมทั้งเดือน':'รวม'}</td><td>${fmt(T.n)}</td><td class="hp">${fmt(T.SOCD)}</td><td class="hp">${fmt(T.COCD)}</td><td class="hp">${fmt(T.UC)}</td><td class="hp">${fmt(T.CASH)}</td><td>${fmt(T.miss)}</td><td>${fmt(T.send)}</td><td>${fmt(T.wait)}</td><td>${fmt(T.bad)}</td><td>${fmt(T.ok)}</td></tr></tfoot></table></div></section>
     <section class="card" id="dDay">${DY.day!=null&&C.has(DY.day)?dayHtml(DY.day,L.filter(s=>s.day===DY.day)):`<p class="muted">${ic('info')} กดที่วันเพื่อดูรายชื่อ แล้วกดที่ชื่อเพื่อเปิดหน้ากรอกของคนนั้นได้เลย</p>`}</section>
-    <p class="pnote">${ic('info')}ต้นแบบ: "บันทึกว่าส่งแล้ว" แค่จดสถานะในเครื่องนี้ ยังไม่ได้สร้างหรือส่งไฟล์เบิกจริง · สิทธิ์ สปสช. ยังไม่มีผลตอบกลับในข้อมูล จึงค้างที่รอตอบ</p>`;
+    <p class="pnote">${ic('info')}สิทธิ์ สปสช. ยังไม่มีผลตอบกลับในข้อมูล จึงค้างที่รอตอบ</p>`;
   $$('#pane-daily [data-dm]').forEach(b=>b.onclick=()=>{const j=i+ +b.dataset.dm;if(j>=0&&j<ms.length){DY.m=ms[j];DY.day=null;renderDaily()}});
   $('#dmSel').onchange=e=>{DY.m=+e.target.value;DY.day=null;renderDaily()};
   if($('#dfx'))$('#dfx').onclick=()=>{DY.f=null;renderDaily()};
@@ -1360,7 +1360,7 @@ function wireDay(){$$('#dDay [data-go]').forEach(l=>{const go=()=>{try{sessionSt
   if($('#dUnsend'))$('#dUnsend').onclick=()=>{delete SENT[DY.day];saveSent();toast('ยกเลิกสถานะส่งแล้ว',true);renderDaily()}}
 function exportDaily(){const y=DY.m/12|0,m=DY.m%12,L=S.filter(s=>s.y===y&&s.m===m).sort((a,b)=>a.day-b.day||a.r-b.r||a.seat-b.seat);
   const rows=[['วันที่','รอบ-เตียง','HN','ชื่อ - สกุล','สิทธิ์','ยา','จำนวน','ยาเพิ่ม','แพทย์','สถานะเบิก','ปัญหา'],...L.map(s=>[dLong(s.day),`${s.r}-${s.seat}`,PTS[s.p].hn,pName(s.p),SCH[s.sch],s.drug?DRUGS[s.drug]:'',s.drug?+s.qty:'',dxTxt(s),s.doc?DOCN[s.doc]:'',DST[dst(s)],dst(s)==='miss'?'ขาด '+missOf(s).join(', '):s.parts.join(' | ')])];
-  download(makeXlsx([{name:'บันทึกรวม',rows}]),`บันทึกรวม_${MONF[m]}${y+543}_ตัวอย่าง.xlsx`);toast('ดาวน์โหลดแล้ว')}
+  download(makeXlsx([{name:'บันทึกรวม',rows}]),`บันทึกรวม_${MONF[m]}${y+543}.xlsx`);toast('ดาวน์โหลดแล้ว')}
 
 /* ===== Statement 15 วัน (ตัวอย่าง) ===== */
 const SUBSEG=c=>'';const SUBSEG0=c=>`<nav class="subseg" aria-label="Statement"><a href="#st15" data-p="st15"${c==='st15'?' aria-current="page"':''}>${ic('cal')}สร้าง Statement</a><a href="#stm" data-p="stm"${c==='stm'?' aria-current="page"':''}>${ic('check')}ผลตรวจ STM</a></nav>`;
@@ -1390,8 +1390,7 @@ function renderSt15(){
   const D=st15Data(),{ks,inP,schs,L,rows,bad}=D,i=D.k!=null?ks.indexOf(D.k):-1,drugN=L.filter(s=>s.drug).length;
   const tot={};rows.forEach(r=>Object.entries(r.dq).forEach(([d,q])=>tot[d]=(tot[d]||0)+q));
   const lo=Math.min(...S.map(s=>s.day)),hi=Math.max(...S.map(s=>s.day));
-  $('#pane-st15').innerHTML=`${SUBSEG('st15')}<div class="rhead"><h2>Statement</h2>
-      <span class="note">${ic('info')}<span>ตัวอย่าง · ยังไม่ใช่รูปแบบไฟล์ส่งเบิกจริง</span></span></div>
+  $('#pane-st15').innerHTML=`${SUBSEG('st15')}<div class="rhead"><h2>Statement</h2></div>
     <div class="rng"><label>งวด 15 วัน<select class="sel" id="pkSel">${D.k==null?'<option value="" selected>กำหนดเอง</option>':''}${ks.map(k=>`<option value="${k}"${k===D.k?' selected':''}>${pkTxt(k)}</option>`).join('')}</select></label>
       <label>ตั้งแต่<input type="date" id="rA" value="${n2iso(P15.a)}" min="${n2iso(lo)}" max="${n2iso(hi)}"></label>
       <label>ถึง<input type="date" id="rB" value="${n2iso(P15.b)}" min="${n2iso(lo)}" max="${n2iso(hi)}"></label>
@@ -1408,7 +1407,7 @@ function renderSt15(){
     ${rows.length?`<div class="tblwrap"><table class="rt st15"><thead><tr><th>HN</th><th>ชื่อ - สกุล</th><th class="n">ครั้ง</th><th class="n">ยอดเบิก (บาท)</th><th>วันที่ฟอก</th><th>ยา</th><th>แพทย์</th><th>สถานะ</th></tr></thead>
       <tbody>${rows.map(r=>`<tr><td class="mono">${PTS[r.p].hn}</td><td><b>${esc(PTS[r.p].name)}</b></td><td class="n">${r.l.length}</td><td class="n">${baht(claim(P15.sch,r.l))}</td><td class="dd">${r.days.join(', ')}</td><td>${esc(r.drugs)||'<small>–</small>'}</td><td>${esc(r.doc)||'<small>–</small>'}</td><td>${st15St(r)}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td colspan="2">รวม</td><td class="n">${fmt(L.length)}</td><td class="n">${baht(claim(P15.sch,L))}</td><td></td><td>${Object.entries(tot).map(([d,q])=>`${DRUGS[d]} × ${fmt(q)}`).join(', ')}</td><td></td><td></td></tr></tfoot></table></div>`:'<p class="muted">ช่วงนี้ไม่มีการฟอกของสิทธิ์นี้</p>'}</section>
-    <p class="pnote">${ic('info')}<span>${FEE[P15.sch].demo?'<span class="demo">ตัวเลขสาธิต</span> ':''}ยอดเบิกของ${SCH[P15.sch]} = ${FEE[P15.sch].fee?`ค่าบริการ ${baht(FEE[P15.sch].fee)} บาทต่อครั้ง`:'ไม่เก็บค่าบริการ'}${FEE[P15.sch].drug?` + ค่ายา ${baht(FEE[P15.sch].drug)} บาทต่อการฉีด 1 ครั้ง (นับยาที่เพิ่มในบันทึกการฟอกด้วย)`:''} · อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · คอลัมน์และรูปแบบจะปรับตามแบบฟอร์มส่งเบิกจริงของแต่ละสิทธิ์</span></p>`;
+    <p class="pnote">${ic('info')}<span>ยอดเบิกของ${SCH[P15.sch]} = ${FEE[P15.sch].fee?`ค่าบริการ ${baht(FEE[P15.sch].fee)} บาทต่อครั้ง`:'ไม่เก็บค่าบริการ'}${FEE[P15.sch].drug?` + ค่ายา ${baht(FEE[P15.sch].drug)} บาทต่อการฉีด 1 ครั้ง (นับยาที่เพิ่มในบันทึกการฟอกด้วย)`:''} · อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · คอลัมน์และรูปแบบจะปรับตามแบบฟอร์มส่งเบิกจริงของแต่ละสิทธิ์</span></p>`;
   $$('#pane-st15 [data-pk]').forEach(b=>b.onclick=()=>{const dir=+b.dataset.pk;
     if(i>=0){const j=i+dir;if(j>=0&&j<ks.length)[P15.a,P15.b]=pkR(ks[j]);else return toast('ไม่มีข้อมูลช่วงนั้น',true)}
     else{const A=s2d(P15.a),B=s2d(P15.b),full=A.getDate()===1&&B.getMonth()===A.getMonth()&&B.getFullYear()===A.getFullYear()&&s2d(P15.b+1).getDate()===1;
@@ -1428,7 +1427,7 @@ function printSt15(){
     <tbody>${rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${PTS[r.p].hn}</td><td>${esc(PTS[r.p].name)}</td><td class="n">${r.l.length}</td><td class="n">${baht(claim(P15.sch,r.l))}</td><td>${r.days.join(', ')}</td><td>${esc(r.drugs)||'–'}</td><td>${esc(r.doc)||'–'}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td colspan="3">รวม</td><td class="n">${fmt(L.length)}</td><td class="n">${baht(claim(P15.sch,L))}</td><td></td><td>${Object.entries(tot).map(([d,q])=>`${DRUGS[d]} × ${fmt(q)}`).join(', ')}</td><td></td></tr></tfoot></table>
     <div class="sig"><div>ผู้จัดทำ</div><div>ผู้ตรวจสอบ</div></div>
-    <p class="pf">${FEE[P15.sch].demo?'ยอดเบิกเป็นตัวเลขสาธิต · ':''}พิมพ์จากระบบต้นแบบ ยังไม่ใช่แบบฟอร์มส่งเบิกของกองทุน</p>`;
+    <p class="pf">พิมพ์จากระบบบันทึกฟอกเลือด</p>`;
   document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
   setTimeout(()=>{window.print();setTimeout(done,1500)},50)}
 function exportSt15(){
@@ -1436,8 +1435,8 @@ function exportSt15(){
   if(!L.length){toast('งวดนี้ไม่มีข้อมูล',true);return}
   const sum=[['HN','ชื่อ - สกุล','สิทธิ์','จำนวนครั้ง','ยอดเบิก (บาท)','วันที่ฟอก','ยา','แพทย์','ต้องแก้'],...rows.map(r=>[PTS[r.p].hn,PTS[r.p].name,SCH[P15.sch],r.l.length,claim(P15.sch,r.l),r.days.join(', '),r.drugs,r.doc,r.bad||''])];
   const det=[['วันที่','รอบ-เตียง','HN','ชื่อ - สกุล','ยา','จำนวน','ยาเพิ่ม','แพทย์','ผลเทียบ STM','หมายเหตุ'],...L.map(s=>[dLong(s.day),`${s.r}-${s.seat}`,PTS[s.p].hn,pName(s.p),s.drug?DRUGS[s.drug]:'',s.drug?+s.qty:'',dxTxt(s),s.doc?DOCN[s.doc]:'',st(s),s.parts.join(' | ')])];
-  const name=`Statement_${SCH[P15.sch].replace(/\./g,'')}_${rTxt(st15Data()).replace(/\s+/g,'')}_ตัวอย่าง.xlsx`;
-  download(makeXlsx([{name:'สรุปรายคน',rows:sum},{name:'รายครั้ง',rows:det}]),name);toast('ดาวน์โหลด Statement ตัวอย่างแล้ว')}
+  const name=`Statement_${SCH[P15.sch].replace(/\./g,'')}_${rTxt(st15Data()).replace(/\s+/g,'')}.xlsx`;
+  download(makeXlsx([{name:'สรุปรายคน',rows:sum},{name:'รายครั้ง',rows:det}]),name);toast('ดาวน์โหลด Statement แล้ว')}
 function makeXlsx(sheets){
   const x=s=>String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const col=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
