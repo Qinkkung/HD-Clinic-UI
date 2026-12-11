@@ -708,6 +708,7 @@ table.vt td.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow
 @media(min-width:1024px){.drow .dsc{display:flex;gap:0;flex:none}.drow .dsc .c{width:120px;padding:0 12px;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-end;line-height:1.35;font-variant-numeric:tabular-nums}.drow .dsc .c small{font-size:.8125rem;color:var(--muted)}.drow .dsc .c b{font-weight:600}.drow .dsc .c.z b{color:var(--muted);font-weight:400}.drow .chs{display:none}.drow .amt{width:140px;padding-left:12px;border-left:1px solid var(--line)}}
 html.embed,html.embed body{overflow:hidden!important}html.embed main{padding:2px 10px 14px!important}
 /*drw101 แผงด้านข้างที่ปิดอยู่: ไม่ให้เงาโผล่ที่ขอบจอ*/.drawer:not(.on){box-shadow:none!important}
+/*kb102 ปุ่มลัดคีย์บอร์ด: อยู่มุมล่างซ้ายในจอ (เดิมอิงแถบเมนูด้านซ้ายที่เลิกใช้แล้ว) และซ่อนบนจอสัมผัส*/.keys{left:16px!important;bottom:16px!important}.keys>.btn{background:#fff!important;border-color:var(--line)!important;color:var(--ink-2)!important;box-shadow:0 2px 8px rgba(31,41,51,.12)}.keys>.btn:hover{background:var(--olive-50)!important}.keys .menu{left:0!important;bottom:calc(100% + 8px)!important}@media(max-width:1399px){.keys{display:none!important}}
 </style>
 </head>
 <body>
@@ -1311,6 +1312,7 @@ let SENT={};try{SENT=JSON.parse(localStorage.getItem('hdSent')||'{}')}catch(e){S
 const saveSent=()=>{try{localStorage.setItem('hdSent',JSON.stringify(SENT))}catch(e){toast('บันทึกในเครื่องไม่สำเร็จ',true)}};
 let RECS={};try{RECS=(JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{}}catch(e){RECS={}}
 const isoOf=n=>{const d=s2d(n);return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`};
+/*dr102 ยาตัวแรกที่แก้ในหน้าบันทึกการฟอก แทนค่าจาก Backup*/S.forEach(s=>{const r=RECS[isoOf(s.day)+'|'+PTS[s.p].hn];if(!r||r.drN==null)return;let i=DRUGS.indexOf(r.drN);if(i<0){DRUGS.push(r.drN);i=DRUGS.length-1}s.drug=i;s.qty=i?(+r.drQ||1):0});
 const meName=()=>{try{const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),L=JSON.parse(localStorage.getItem('hdAdmin')||'null');const u=((L&&L.users)||[]).find(x=>a&&x.id===a.id);return u?u.user:''}catch(e){return ''}};
 const CLAIM=s=>s.sch==='SOCD'||s.sch==='COCD'||s.sch==='UC';
 /* วันที่มีข้อมูลน้ำหนักในคิวฟอก ถึงจะตรวจว่าขาดข้อมูลได้ */

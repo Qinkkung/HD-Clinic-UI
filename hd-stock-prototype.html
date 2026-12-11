@@ -1094,7 +1094,7 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){toast('
 const syncLots=()=>{try{const o={};ST.items.filter(i=>i.kind==='drug').forEach(i=>{const c=calc(i);o[i.name]=c.set?c.lots.map(l=>({lot:l.lot,exp:l.exp,left:l.left})):[]});localStorage.setItem('hdStockLots',JSON.stringify(o))}catch(e){}};
 const itemBy=id=>ST.items.find(x=>x.id===id);
 /*dxuse82 ยาตัวที่ 2 ขึ้นไปจากหน้าบันทึกการฟอก (hdRec ช่อง dx) ตัดยอดตามจำนวนโดส เหมือนยาตัวแรก*/
-const XU=(()=>{const M={};try{const R=(JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{};for(const k in R){const dx=R[k].dx;if(!Array.isArray(dx))continue;const d=k.split('|')[0];dx.forEach(e=>{if(!e||!e.nm)return;(M[d]=M[d]||{})[e.nm]=((M[d]||{})[e.nm]||0)+(+e.q||0)})}}catch(e){}
+const XU=(()=>{const M={};try{const R=(JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{};for(const k in R){{/*dr102 ส่วนต่างยาตัวแรกที่แก้*/const r=R[k],d=k.split('|')[0],z=['ไม่ฉีด',''];if(r.drN!=null){const m=(M[d]=M[d]||{});if(!z.includes(r.drN))m[r.drN]=(m[r.drN]||0)+(+r.drQ||0);if(r.drO&&!z.includes(r.drO))m[r.drO]=(m[r.drO]||0)-(+r.drOQ||0)}}const dx=R[k].dx;if(!Array.isArray(dx))continue;const d=k.split('|')[0];dx.forEach(e=>{if(!e||!e.nm)return;(M[d]=M[d]||{})[e.nm]=((M[d]||{})[e.nm]||0)+(+e.q||0)})}}catch(e){}
   Object.keys(M).forEach(d=>{if(!DATA.SES[d])DATA.SES[d]=[0,{}]});return M})();
 const xq=(it,d)=>it.kind==='drug'&&XU[d]?(XU[d][it.name]||0):0;
 const SESD=Object.keys(DATA.SES).sort();

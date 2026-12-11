@@ -447,6 +447,8 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 /*clean95*/#sampleToggle,.menu hr:has(+#sampleToggle),#sampleBar{display:none!important}
 /*qin96 การ์ด "หน้านี้ใช้ทำอะไร" ข้อความชิดขอบซ้าย ไอคอนอยู่บรรทัดแรก*/.qintro{display:block!important}.qintro::after{content:"";display:table;clear:both}.qintro>.ic{display:none!important}
 /*drw101 แผงด้านข้างที่ปิดอยู่: ไม่ให้เงาโผล่ที่ขอบจอ*/.drawer:not(.on){box-shadow:none!important}
+/*kb102 ปุ่มลัดคีย์บอร์ด: อยู่มุมล่างซ้ายในจอ (เดิมอิงแถบเมนูด้านซ้ายที่เลิกใช้แล้ว) และซ่อนบนจอสัมผัส*/.keys{left:16px!important;bottom:16px!important}.keys>.btn{background:#fff!important;border-color:var(--line)!important;color:var(--ink-2)!important;box-shadow:0 2px 8px rgba(31,41,51,.12)}.keys>.btn:hover{background:var(--olive-50)!important}.keys .menu{left:0!important;bottom:calc(100% + 8px)!important}@media(max-width:1399px){.keys{display:none!important}}
+/*tap102 กราฟเดือนบนมือถือ: แท่งกว้างพอกด เลื่อนข้างได้ในกราฟ*/@media(max-width:600px){.months{grid-template-columns:repeat(12,44px)!important;gap:4px!important;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin}.mo{min-width:44px}}
 </style>
 </head>
 <body>

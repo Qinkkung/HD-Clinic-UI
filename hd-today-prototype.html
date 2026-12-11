@@ -555,6 +555,10 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 /*df91 จอแคบ: ให้ข้อความสถานะบันทึกหดได้ ปุ่มปิดไม่ล้นจอ*/.df .svst{min-width:0;flex:0 1 auto}.df #dDone{flex:none}@media(max-width:400px){.df .svst span{max-width:none;white-space:normal;line-height:1.25;font-size:.8125rem}.df .grow{display:none}.df #dDone{margin-left:auto}}
 /*stm99*/.blk.flash{box-shadow:0 0 0 3px var(--lime);transition:box-shadow .3s}
 /*drw101 แผงด้านข้างที่ปิดอยู่: ไม่ให้เงาโผล่ที่ขอบจอ*/.drawer:not(.on){box-shadow:none!important}
+/*adg102 มือถือ: ปุ่มรับ/จำหน่ายเต็มแถว ช่องเวลา น้ำหนัก BP แบ่ง 3 ช่องเท่ากัน ตัวเลขอ่านครบ*/@media(max-width:560px){#bW .adg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px 8px!important}#bW .adg>span:first-child{display:none}#bW .adg .al{grid-column:1/-1;justify-self:stretch;margin:6px 0 0!important;height:40px}#bW .adg .lin,#bW .adg .wi input{padding-left:6px!important;padding-right:6px!important;font-size:1rem!important}#bW .adg .ah{text-align:center}}
+/*sc102*/#drawer{overflow:hidden}#drawer>.dh{flex:none}
+/*kb102 ปุ่มลัดคีย์บอร์ด: อยู่มุมล่างซ้ายในจอ (เดิมอิงแถบเมนูด้านซ้ายที่เลิกใช้แล้ว) และซ่อนบนจอสัมผัส*/.keys{left:16px!important;bottom:16px!important}.keys>.btn{background:#fff!important;border-color:var(--line)!important;color:var(--ink-2)!important;box-shadow:0 2px 8px rgba(31,41,51,.12)}.keys>.btn:hover{background:var(--olive-50)!important}.keys .menu{left:0!important;bottom:calc(100% + 8px)!important}@media(max-width:1399px){.keys{display:none!important}}
+/*hct102 ไม่มี Hct ครั้งก่อนเป็นข้อมูลประกอบ ไม่ใช่ข้อผิดพลาด*/.hctr #hctPrev.none{color:var(--muted)!important;font-weight:400!important}
 </style>
 </head>
 <body>
@@ -790,7 +794,15 @@ const timesFor=day=>{let h=H[s2d(day).getDay()]||[];if(!h.length)h=FALLBACK;retu
 const isClosed=day=>!(H[s2d(day).getDay()]||[]).length;
 const rtTxt=r=>RT[r-1]?`${hm(RT[r-1][0])}–${hm(RT[r-1][1])}`:'ไม่ได้ตั้งเวลา';
 DATA.S.forEach(([p,day,r,seat,sch,doc,drug,qty,note])=>{if(!STORE.has(day))STORE.set(day,[]);STORE.get(day).push({p,r,seat,sch,doc,drug,qty,note})});
+/*sc102 เลื่อนเฉพาะเนื้อหาในฟอร์ม หัวชื่อ/HN และปุ่มปิดอยู่กับที่*/window.dScroll=el=>{const b=document.getElementById('dBody'),dr=document.getElementById('drawer');if(!b||!el)return;const t=el.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-8;b.scrollTo({top:Math.max(0,t),behavior:'smooth'});if(dr){dr.scrollTop=0;requestAnimationFrame(()=>{dr.scrollTop=0})}};
 const FIELDS=['r','seat','sch','doc','drug','qty','note'];
+/*dr102 ยาตัวแรก (ชนิด+โดส) เก็บถาวรใน hdRec: drN/drQ = ค่าที่แก้, drO/drOQ = ค่าเดิมจาก Backup (ให้หน้าสต็อกคิดส่วนต่าง)*/
+const drIdx=nm=>{let i=DRUGS.indexOf(nm);if(i<0){DRUGS.push(nm);i=DRUGS.length-1}return i};
+const drOrig=(p,day)=>{const e=DATA.S.find(z=>z[0]===p&&z[1]===day);return e?{d:+e[6]||0,q:+e[7]||0}:{d:0,q:0}};
+function drApply(x,day){const r=REC.r[iso(day)+'|'+PTS[x.p].hn];if(!r||r.drN==null)return;x.drug=drIdx(r.drN);x.qty=x.drug?(+r.drQ||1):0}
+function drPersist(x){const o=drOrig(x.p,D.day),d=+x.drug||0,q=d?(+x.qty||1):0;
+  if(d===o.d&&(d===0||q===(o.q||1)))recSet(x,{drN:null,drQ:null,drO:null,drOQ:null});
+  else recSet(x,{drN:DRUGS[d]||DRUGS[0],drQ:q,drO:DRUGS[o.d]||DRUGS[0],drOQ:o.d?(o.q||1):0})}
 const ini=n=>esc(n.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,'').trim().slice(0,1)||'?');
 const plain=n=>n.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,'');
 
@@ -913,7 +925,7 @@ const dzGet=()=>{try{const o=JSON.parse(localStorage.getItem('hdDz')||'null');re
 const dzAdd=v=>{v=(v||'').trim();if(!v)return;const l=dzGet();if(!l.includes(v)){l.push(v);try{localStorage.setItem('hdDz',JSON.stringify({v:1,l}))}catch(e){}}};
 function fillDz(v){const s=$('#dzSel'),set=new Set(dzGet());for(const k in REC.r)if(REC.r[k].dz)set.add(REC.r[k].dz);for(const h in (()=>{try{return (JSON.parse(localStorage.getItem('hdPtHd')||'null')||{}).p||{}}catch(e){return {}}})()){const d=ptRx(h).dz;if(d)set.add(d)}if(v)set.add(v);
   const L=[...set].sort((a,b)=>a.localeCompare(b,'th'));s.innerHTML='<option value="">– เลือกรุ่นตัวกรอง –</option>'+L.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="__new">+ เพิ่มรุ่นใหม่…</option>';s.value=v||'';$('#dz').hidden=true}
-function fillHct(x){const hn=PTS[x.p].hn,me=iso(D.day);let bd='',bv=null;for(const k in REC.r){const[d,h]=k.split('|');if(h===hn&&d<me&&d>bd&&REC.r[k].hct!=null){bd=d;bv=REC.r[k].hct}}const e=$('#hctPrev');e.className=bv==null?'none':'';e.textContent=bv==null?'ไม่มีบันทึก Hct เดิม':`ครั้งก่อน ${bv}% · ${isoTh(bd)}`}
+function fillHct(x){const hn=PTS[x.p].hn,me=iso(D.day);let bd='',bv=null;for(const k in REC.r){const[d,h]=k.split('|');if(h===hn&&d<me&&d>bd&&REC.r[k].hct!=null){bd=d;bv=REC.r[k].hct}}const e=$('#hctPrev');e.className=bv==null?'none':'';e.textContent=bv==null?'ยังไม่มี Hct ครั้งก่อนให้เทียบ':`ครั้งก่อน ${bv}% · ${isoTh(bd)}`}
 $('#dzSel').addEventListener('change',e=>{if(!cur)return;const v=e.target.value,i=$('#dz');if(v==='__new'){i.hidden=false;i.value='';i.focus();return}i.hidden=true;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))});
 /*spec66*/
 const flGet=()=>{try{const o=JSON.parse(localStorage.getItem('hdFl')||'null');return o&&Array.isArray(o.l)?o.l:[]}catch(e){return []}};
@@ -963,7 +975,7 @@ $('#cdX').addEventListener('click',()=>CD.close());CD.addEventListener('click',e
 const D={day:REFS,rows:[],round:1,blank:false,manual:false};
 let armed=false;
 function load(day){
-  D.day=day;RT=timesFor(day);D.rows=(STORE.get(day)||[]).map(x=>({...x}));D.blank=!D.rows.length;D.manual=false;armed=false;
+  D.day=day;RT=timesFor(day);(STORE.get(day)||[]).forEach(x=>drApply(x,day));D.rows=(STORE.get(day)||[]).map(x=>({...x}));D.blank=!D.rows.length;D.manual=false;armed=false;
   D.round=ROUNDS.find(r=>D.rows.some(x=>x.r===r))||1;
   /*ux90 เปิดรอบที่กำลังฟอกให้เอง (ครั้งละรอบใหม่) ถ้ายังไม่เคยเปิดอะไรเลยก็เปิดรอบแรกที่มีคน*/
   {const n=new Date(),m=n.getHours()*60+n.getMinutes(),live=day===NOWS?ROUNDS.find(k=>RT[k-1]&&m>=RT[k-1][0]&&m<RT[k-1][1]):null,lk=day+'|'+live;
@@ -1215,11 +1227,11 @@ $('#fRound').addEventListener('change',()=>{const r=+$('#fRound').value;fillSeat
 $('#fSeat').addEventListener('change',()=>{cur.seat=+$('#fSeat').value;fillDrawer();render()});
 $('#fSch').addEventListener('change',e=>{cur.sch=e.target.value;fillDrawer();render()});
 $('#fDoc').addEventListener('change',e=>{cur.doc=+e.target.value;fillDrawer();render()});
-$('#fDrug').addEventListener('change',e=>{cur.drug=+e.target.value;cur.qty=cur.drug?(cur.qty||1):0;fillDrawer();render()});
+$('#fDrug').addEventListener('change',e=>{cur.drug=+e.target.value;cur.qty=cur.drug?(cur.qty||1):0;drPersist(cur);fillDrawer();render()});
 function fillRn(){if(!cur)return;const r=recOf(cur);$('#rn').textContent=r.rn||1;$('#rnU').textContent='ครั้ง'}
 $('#rnBox').addEventListener('click',e=>{const b=e.target.closest('[data-rn]');if(!b||!cur)return;const v=Math.max(1,Math.min(9,(+recOf(cur).rn||1)+ +b.dataset.rn));recSet(cur,{rn:v});fillRn()});
 $('#routeX').addEventListener('change',()=>setTimeout(fillRn,0));
-$('#qtyBox').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;cur.qty=Math.max(.5,Math.min(10,(cur.qty||0)+ +b.dataset.q));$('#qty').textContent=qfmt(cur.qty);render()});
+$('#qtyBox').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;cur.qty=Math.max(.5,Math.min(10,(cur.qty||0)+ +b.dataset.q));drPersist(cur);$('#qty').textContent=qfmt(cur.qty);render()});
 $('#fNote').addEventListener('input',e=>{cur.note=e.target.value;render()});
 
 ['wPre','wPost'].forEach(id=>{const el=$('#'+id);
@@ -1259,7 +1271,7 @@ $('#protoBadge').textContent=`ข้อมูลถึง ${short(REFS)} ${REF.g
     if(o.from==='stm'){bk.href='hd-report-prototype.html#stm';bk.lastChild.textContent='กลับไปผลตรวจ STM'}
     if(o.d===D.day){const x=D.rows.find(r=>PTS[r.p].hn===o.hn);
       /*stm99 เปิดแล้วเลื่อนไปหัวข้อที่ต้องแก้*/
-      if(x)setTimeout(()=>{openDrawer(x);const bl=o.blk&&document.getElementById(o.blk);if(bl)setTimeout(()=>{bl.scrollIntoView({behavior:'smooth',block:'start'});bl.classList.add('flash');setTimeout(()=>bl.classList.remove('flash'),2400)},250)},60);
+      if(x)setTimeout(()=>{openDrawer(x);const bl=o.blk&&document.getElementById(o.blk);if(bl)setTimeout(()=>{dScroll(bl);bl.classList.add('flash');setTimeout(()=>bl.classList.remove('flash'),2400)},250)},60);
       else toast('ไม่พบคนนี้ในคิวของวันนี้',true)}}}
 </script>
 
@@ -1519,7 +1531,7 @@ $('#bDis').addEventListener('click',()=>{if(!cur)return;const r=recOf(cur),o={di
 /* --- บวกยา --- */
 const RTN={IV:'IV',SC:'SC'};
 function rows(){if(!cur)return [];const r=recOf(cur),L=[];if(cur.drug)L.push({d:cur.drug,q:cur.qty||1,rt:r.route||'IV',n:r.rn||1});(r.dx||[]).forEach(e=>L.push({...e,d:(e.nm&&DRUGS.indexOf(e.nm)>0)?DRUGS.indexOf(e.nm):e.d}));return L}
-function saveRows(L){const r=recOf(cur);if(L.length){const a=L[0];cur.drug=a.d;cur.qty=a.q;const o={route:a.rt,rn:a.n,dx:L.length>1?L.slice(1).map(e=>({...e,nm:DRUGS[e.d]})):null};if(a.lot!==undefined){o.lot=a.lot;o.exp=a.exp}recSet(cur,o)}else{cur.drug=0;cur.qty=0;recSet(cur,{rn:null,dx:null})}fillDrawer();render()}
+function saveRows(L){const r=recOf(cur);if(L.length){const a=L[0];cur.drug=a.d;cur.qty=a.q;drPersist(cur);const o={route:a.rt,rn:a.n,dx:L.length>1?L.slice(1).map(e=>({...e,nm:DRUGS[e.d]})):null};if(a.lot!==undefined){o.lot=a.lot;o.exp=a.exp}recSet(cur,o)}else{cur.drug=0;cur.qty=0;drPersist(cur);recSet(cur,{rn:null,dx:null})}fillDrawer();render()}
 function drawDx(){if(!cur||!$('#dxB'))return;const L=rows();
   $('#dxB').innerHTML=L.length?L.map((e,i)=>`<tr data-dxi="${i}" tabindex="0" title="กดเพื่อแก้"><td><b>${esc(DRUGS[e.d]||'–')}</b>${i?(e.lot?`<small class="dxl${e.exp&&e.exp<iso(D.day)?' bad':''}">ล็อต ${esc(e.lot)} · หมด ${e.exp?isoTh(e.exp):'–'}${e.exp&&e.exp<iso(D.day)?' · หมดอายุแล้ว ห้ามใช้':''}</small>`:'<small class="dxl bad">ยังไม่ใส่ล็อต กดเพื่อใส่</small>'):''}</td><td>${qfmt(+e.q)}</td><td>${RTN[e.rt]||e.rt}</td><td>${e.n}</td><td><button type="button" class="dxdel" data-dxdel="${i}" aria-label="ลบ ${esc(DRUGS[e.d]||'')}"><svg class="ic"><use href="#i-trash"/></svg></button></td></tr>`).join(''):'<tr><td colspan="5" class="mu">ไม่ได้ให้ยา กด "บวกยา" เพื่อเพิ่ม</td></tr>'}
 window.drawDx=drawDx;
@@ -1533,7 +1545,7 @@ function lotFor(e){const on=isExtra();$('#dxLotX').hidden=!on;if(!on)return;cons
 document.addEventListener('change',ev=>{if(ev.target.id==='dxD')lotFor(null);if(ev.target.id==='dxLot'){const m=ev.target.value==='m';$('#dxLotM').hidden=!m;if(m)$('#dxLn').focus()}});
 
 function openDx(i){ed=i;const L=rows(),e=i>=0?L[i]:{d:0,q:1,rt:(recOf(cur).route||'IV'),n:1};
-  const used=new Set(L.filter((_,k)=>k!==i).map(x=>x.d));
+  const used=new Set(L.filter((_,k)=>k!==i).map(x=>x.d));if(i>=0)used.delete(e.d);/*dr102 แก้แถวเดิมต้องเลือกยาเดิมได้เสมอ*/
   $('#dxD').innerHTML='<option value="">– เลือกยา –</option>'+DRUGS.map((d,k)=>k&&!used.has(k)?`<option value="${k}"${k===e.d?' selected':''}>${esc(d)}</option>`:'').join('');
   q=+e.q||1;n=+e.n||1;$('#dxQ').textContent=qfmt(q);$('#dxN').textContent=n;
   $$('#dxR input').forEach(x=>x.checked=x.value===(e.rt||'IV'));
@@ -1580,6 +1592,6 @@ b.addEventListener('click',e=>{if(busy){e.stopImmediatePropagation();e.preventDe
 const dr=document.getElementById('drawer');if(dr)new MutationObserver(()=>{if(dr.classList.contains('on'))saveSt('idle')}).observe(dr,{attributes:true,attributeFilter:['class']});saveSt('idle')})();</script>
 <script>/*ux90 ทางลัดในฟอร์ม*/(()=>{const n=document.getElementById('jmpN');if(!n)return;n.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go;let el=document.getElementById(id);if(!el)return;
   const pn=el.closest('.opan');if(pn){const t=document.querySelector(`[data-ot="${pn.dataset.op}"]`);if(t)t.click()}
-  const blk=el.closest('.blk')||el;blk.scrollIntoView({behavior:'smooth',block:'start'});const f=el.querySelector('select,input:not([type=radio]),button');if(f)setTimeout(()=>f.focus({preventScroll:true}),350)})})();</script>
+  const blk=el.closest('.blk')||el;dScroll(blk);const f=el.querySelector('select,input:not([type=radio]),button');if(f)setTimeout(()=>f.focus({preventScroll:true}),350)})})();</script>
 </body>
 </html>
