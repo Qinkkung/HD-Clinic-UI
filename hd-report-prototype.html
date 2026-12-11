@@ -702,6 +702,7 @@ table.vt td.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow
 .tpg .tpg-n button{min-width:44px;padding:0 8px}
 .tpg .tpg-n button[aria-current=page]{background:var(--olive-50,#EEF4FA);border-color:var(--olive,#2E74B5);color:var(--olive-700,#1E4F7E)}
 @media(max-width:600px){.tpg .tpg-n{display:none}.tpg .tpg-t{width:100%;margin:0;text-align:center}.tpg .btn{flex:1}}
+/*stm99*/.irow.go{cursor:pointer;border-radius:10px}.irow.go:hover{background:var(--olive-50)}.irow.go:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}.irow .stc{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.irow .gofix{display:inline-flex;align-items:center;gap:2px;font-size:.875rem;font-weight:600;color:var(--olive-700);white-space:nowrap}.irow .gofix .ic{width:16px;height:16px}@media(max-width:767px){.irow .stc{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;margin-top:-4px}.irow .stc .st{margin:0!important}}
 </style>
 </head>
 <body>
@@ -1148,7 +1149,8 @@ function renderStmList(){
     if(s.st==='wait'){const k=waitKind(s),l=k==='in'?inStm(s):null;msg=`<span class="msg">${k==='next'?'รอ Statement งวดถัดไป':k==='in'?`อยู่ในงวด ${esc(SN[l[0]])} แต่ยังไม่มีผลตรวจ`:'ยังไม่มี Statement ช่วงนี้ในระบบ'}</span>`}
     else msg=s.parts.map(t=>{const m=niceMsg(t);return `<span class="msg"><i class="ty ty-${partType(t)}"></i>${esc(m.main)}${m.sub.map(u=>`<small class="sub"${u.title?` title="${esc(u.title)}"`:''}>${esc(u.t)}</small>`).join('')}</span>`}).join('');
     const stm=s.x&&s.x[1]>=0?SN[s.x[1]]:'';
-    h+=`<div class="irow"><span class="dt"><b>${d.getDate()}</b><small>${WD[d.getDay()]}. ${MONS[d.getMonth()]}</small></span><span class="who"><b>${esc(pName(s.p))}</b><small>HN ${esc(PTS[s.p].hn)} · รอบ ${s.r}-${s.seat}</small> <span class="badge s-${s.sch}">${SCH[s.sch]}</span>${s.drug?` <small class="drg">${ic('syringe')}${esc(DRUGS[s.drug])}</small>`:''}${msg}${stm?`<small class="sub mono">${esc(stm)}</small>`:''}</span><span class="st ${ST_CLS[s.st]}">${ST_TXT[s.st]}</span></div>`;shown++}
+    const ty=s.st==='wait'?'':(s.parts||[]).map(partType),blk=ty.includes('drug')?'bDrug':ty.includes('pay')?'bSch':'';
+    h+=`<div class="irow${s.st==='wait'?'':' go'}"${s.st==='wait'?'':` data-go="${esc(PTS[s.p].hn)}" data-d="${s.day}" data-blk="${blk}" tabindex="0" role="link" aria-label="เปิดบันทึกการฟอกของ ${esc(pName(s.p))} วันที่ ${d.getDate()} ${MONS[d.getMonth()]}"`}><span class="dt"><b>${d.getDate()}</b><small>${WD[d.getDay()]}. ${MONS[d.getMonth()]}</small></span><span class="who"><b>${esc(pName(s.p))}</b><small>HN ${esc(PTS[s.p].hn)} · รอบ ${s.r}-${s.seat}</small> <span class="badge s-${s.sch}">${SCH[s.sch]}</span>${s.drug?` <small class="drg">${ic('syringe')}${esc(DRUGS[s.drug])}</small>`:''}${msg}${stm?`<small class="sub mono">${esc(stm)}</small>`:''}</span><span class="stc"><span class="st ${ST_CLS[s.st]}">${ST_TXT[s.st]}</span>${s.st==='wait'?'':`<span class="gofix">${blk==='bDrug'?'แก้ยา':blk==='bSch'?'แก้สิทธิ์':'เปิดบันทึก'}${ic('right')}</span>`}</span></div>`;shown++}
   if(rows.length>shown)h+=`<button type="button" class="more" data-smore>แสดงเพิ่ม (เหลือ ${fmt(rows.length-shown)} ครั้ง)</button>`;
   if(!rows.length)h=`<div class="empty">${q?'ไม่พบตามคำค้น':STM.f==='wait'?'ตรวจครบแล้ว':'ไม่มีรายการที่มีปัญหา'}</div>`;
   $('#stmL').innerHTML=h;
@@ -1158,7 +1160,11 @@ function renderStmLog(){
   $('#stmLogN').textContent=`${L.length} ไฟล์`;
   $('#stmLog').innerHTML=`<table class="rt yt lg"><thead><tr><th>เลขที่ STM</th><th>สิทธิ์</th><th>งวด</th><th>ฟอก</th><th>ยา</th><th>ตรวจล่าสุด</th></tr></thead><tbody>${show.map(l=>`<tr><td class="mono">${esc(SN[l[0]])}</td><td><span class="badge s-${l[1]}">${SCH[l[1]]}</span></td><td>${l[2]?`${dShort(l[2])} – ${dShort(l[3])}`:'–'}</td><td>${fmt(l[4])}</td><td>${l[5]?fmt(l[5]):'<small>–</small>'}</td><td><small>${dTime(l[6])}${l[7]>1?` · ${l[7]} ครั้ง`:''}</small></td></tr>`).join('')}</tbody></table>`+
     (L.length>6?`<button type="button" class="more" data-slog>${STM.all?'ย่อ':`แสดงทั้งหมด ${L.length} ไฟล์`}</button>`:'')}
+/*stm99 กดรายการที่มีปัญหา → เปิดบันทึกการฟอกของวันนั้น ที่หัวข้อที่ต้องแก้*/
+const stmGo=r=>{try{sessionStorage.setItem('hdOpen',JSON.stringify({d:+r.dataset.d,hn:r.dataset.go,blk:r.dataset.blk,from:'stm'}))}catch(e){}location.href='hd-today-prototype.html?d='+r.dataset.d};
+$('#stmL').addEventListener('keydown',e=>{const r=e.target.closest('.irow.go');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stmGo(r)}});
 $('#pane-stm').addEventListener('click',e=>{
+  {const r=e.target.closest('.irow.go');if(r){stmGo(r);return}}
   const f=e.target.closest('[data-sf]');if(f){STM.f=f.dataset.sf;STM.lim=80;renderStmList();return}
   if(e.target.closest('[data-smx]')){STM.month=null;STM.lim=80;renderStm();return}
   if(e.target.closest('[data-smore]')){STM.lim+=200;renderStmList();return}

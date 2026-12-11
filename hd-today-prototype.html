@@ -553,6 +553,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 /*tap90 พื้นที่กดอย่างน้อย 44px บนจอสัมผัส (คงขนาดไอคอนเดิม)*/@media(max-width:1023px){.pback{width:44px!important;height:44px!important;min-width:44px!important}.wbtn.wout{min-height:44px!important}.whoc{min-width:44px!important;min-height:44px!important;justify-content:center}.fold{position:relative!important}.fold::after{content:'';position:absolute;inset:-6px}}
 /*tap91 เมนูแท็บเล็ต ปุ่มคำอธิบายกราฟ 44px และกันจอเลื่อนข้าง*/@media(max-width:1023px){html{overflow-x:clip}.mlinks a{height:44px}.lgb{min-height:44px;padding:2px 8px!important}}
 /*df91 จอแคบ: ให้ข้อความสถานะบันทึกหดได้ ปุ่มปิดไม่ล้นจอ*/.df .svst{min-width:0;flex:0 1 auto}.df #dDone{flex:none}@media(max-width:400px){.df .svst span{max-width:none;white-space:normal;line-height:1.25;font-size:.8125rem}.df .grow{display:none}.df #dDone{margin-left:auto}}
+/*stm99*/.blk.flash{box-shadow:0 0 0 3px var(--lime);transition:box-shadow .3s}
 </style>
 </head>
 <body>
@@ -1253,9 +1254,11 @@ $('#protoBadge').textContent=`ข้อมูลถึง ${short(REFS)} ${REF.g
 {const qd=+new URLSearchParams(location.search).get('d');load(qd>0&&qd<=MAXS?qd:REFS);
   /* มาจากบันทึกรวม: เปิดหน้ากรอกของคนที่กดมา แล้วเลื่อนไปช่องที่ขาด */
   let o=null;try{o=JSON.parse(sessionStorage.getItem('hdOpen')||'null');sessionStorage.removeItem('hdOpen')}catch(e){}
-  if(o&&o.from==='daily'){$('#backDaily').hidden=false;
+  if(o&&(o.from==='daily'||o.from==='stm')){const bk=$('#backDaily');bk.hidden=false;
+    if(o.from==='stm'){bk.href='hd-report-prototype.html#stm';bk.lastChild.textContent='กลับไปผลตรวจ STM'}
     if(o.d===D.day){const x=D.rows.find(r=>PTS[r.p].hn===o.hn);
-      if(x)setTimeout(()=>openDrawer(x),60);
+      /*stm99 เปิดแล้วเลื่อนไปหัวข้อที่ต้องแก้*/
+      if(x)setTimeout(()=>{openDrawer(x);const bl=o.blk&&document.getElementById(o.blk);if(bl)setTimeout(()=>{bl.scrollIntoView({behavior:'smooth',block:'start'});bl.classList.add('flash');setTimeout(()=>bl.classList.remove('flash'),2400)},250)},60);
       else toast('ไม่พบคนนี้ในคิวของวันนี้',true)}}}
 </script>
 
