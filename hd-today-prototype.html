@@ -450,7 +450,7 @@ tr.q:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
 .hctr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--olive-50)}.hctr .hcl{display:flex;flex-direction:column;gap:2px;min-width:0}.hctr .hcl b{font-size:1.0625rem}.hctr .hcl small{color:var(--muted);font-size:.875rem}.hctr #hctPrev.none{color:#B3261E;font-weight:600}.hctr .hctw{width:150px;flex:none;height:48px;background:#fff}.hctr .hctw input{font-size:1.25rem;font-weight:700;text-align:center;height:100%}
 .adg .alb{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:44px;padding:2px 8px;margin-left:-8px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:700;color:var(--olive);cursor:pointer;line-height:1.15;text-align:left}.adg .alb small{font-size:.75rem;font-weight:600;color:var(--muted)}.adg .alb:hover{background:var(--olive-50)}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.drow #fDrug .sel{width:100%}.drow .stepper{margin:0}
-@media(max-width:899px){#dBody .ocol{display:contents}#dBody>.rstat{order:0}#bPt{order:1}#bSch{order:2}#bDoc{order:3}#bDrug{order:4}#bHd{order:5}#bW{order:6}#dBody>.rnote{order:9}}.adg .al small{display:block;white-space:nowrap;font-size:.75rem;font-weight:500;color:var(--muted);line-height:1.2}.dzr [hidden]{display:none!important}.dzr #dzSel{flex:1 1 180px;min-width:0}
+@media(max-width:899px){#dBody .ocol{display:contents}#dBody>.rstat{order:0}#bPt{order:1}#bW{order:2}#bDrug{order:3}#bHd{order:4}#bSch{order:5}#bDoc{order:6}#dBody>.rnote{order:9}}.adg .al small{display:block;white-space:nowrap;font-size:.75rem;font-weight:500;color:var(--muted);line-height:1.2}.dzr [hidden]{display:none!important}.dzr #dzSel{flex:1 1 180px;min-width:0}
 @media(max-width:480px){.adg{grid-template-columns:70px minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.1fr)!important}.adg .alb{margin-left:-4px;padding:2px 5px}.drow{grid-template-columns:1fr}}
 
 /*terms62*/.hdo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);gap:10px 12px;align-items:start}.hdo .sub,.hdo2 .sub{margin-top:0}.chips.colc{flex-direction:column;align-items:stretch;gap:6px}.chips.colc .chip{justify-content:flex-start}.hdn{display:grid;gap:8px}.hdn .wt{margin:0}
@@ -542,6 +542,14 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 #dDone[aria-busy=true]{opacity:.6;pointer-events:none}
 @media(max-width:480px){.svst span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.svst.err span{white-space:normal;max-width:180px}}
 /*tap88 ปุ่ม "ขาด…" ในแถบเตือน: พื้นที่กดอย่างน้อย 44px บนจอสัมผัส*/@media(max-width:1023px){.jl button{min-height:44px}}
+/*ux90*/.qt .c-st{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.pg{display:inline-flex;align-items:center;gap:4px;font-size:.8125rem;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink-2);white-space:nowrap}.pg::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.pg.wait{color:var(--muted)}.pg.ing{color:var(--olive-700);border-color:var(--olive-200)}.pg.done{color:#2E6B4A;border-color:#BFD9C9}
+@media(max-width:767px){.qt .c-st{align-items:flex-end}}
+.jmp{display:none}
+@media(max-width:899px){#dBody .jmp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;order:0}#dBody>.rstat{order:-1}.jmp span{font-size:.8125rem;color:var(--muted);margin-right:2px}.jmp button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;font:inherit;font-size:.875rem;font-weight:600;color:var(--olive-700)}}
+@media(max-width:600px){.otabs{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr)}.otabs button{white-space:normal;line-height:1.2;font-size:.875rem;padding:2px 6px;height:auto!important;min-height:44px}}
+@media(max-width:767px){#ptBtn{height:auto;min-height:56px;padding:8px 12px}#ptBtn>span{white-space:normal;overflow:visible}#ptBtn .sub{display:block;margin-left:0;white-space:nowrap}}
+.datenav .btn.icon,.dh .close{min-width:44px!important;width:44px!important;height:44px!important}
+/*tap90 พื้นที่กดอย่างน้อย 44px บนจอสัมผัส (คงขนาดไอคอนเดิม)*/@media(max-width:1023px){.pback{width:44px!important;height:44px!important;min-width:44px!important}.wbtn.wout{min-height:44px!important}.whoc{min-width:44px!important;min-height:44px!important;justify-content:center}.fold{position:relative}.fold::after{content:'';position:absolute;inset:-6px}}
 </style>
 </head>
 <body>
@@ -620,7 +628,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 <dialog id="dxDlg" aria-labelledby="dxT"><form method="dialog" id="dxF"><div class="cdh"><h2 id="dxT"><svg class="ic"><use href="#i-plus"/></svg>บวกยา</h2><button class="btn icon ghost" type="button" id="dxX" aria-label="ปิด"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <div class="dxb"><label class="dxf"><span>ยา <small>จากรายการในหน้าตั้งค่า/สต็อก</small></span><select class="sel" id="dxD"></select></label>
   <div class="dxg"><div class="dxf"><span>โดส</span><div class="stepper"><button type="button" data-dq="-0.5" aria-label="ลดโดส"><svg class="ic"><use href="#i-minus"/></svg></button><output id="dxQ">1</output><span class="u">โดส</span><button type="button" data-dq="0.5" aria-label="เพิ่มโดส"><svg class="ic"><use href="#i-plus"/></svg></button></div></div>
-  <div class="dxf"><span>จำนวน (Vial)</span><div class="stepper"><button type="button" data-dn="-1" aria-label="ลดจำนวน"><svg class="ic"><use href="#i-minus"/></svg></button><output id="dxN">1</output><span class="u">ครั้ง</span><button type="button" data-dn="1" aria-label="เพิ่มจำนวน"><svg class="ic"><use href="#i-plus"/></svg></button></div></div></div>
+  <div class="dxf"><span>จำนวนขวด (Vial) <small>ใช้กี่ขวดในครั้งนี้</small></span><div class="stepper"><button type="button" data-dn="-1" aria-label="ลดจำนวนขวด"><svg class="ic"><use href="#i-minus"/></svg></button><output id="dxN">1</output><span class="u">Vial</span><button type="button" data-dn="1" aria-label="เพิ่มจำนวนขวด"><svg class="ic"><use href="#i-plus"/></svg></button></div></div></div>
   <div class="dxf"><span>วิธีให้ยา <small>IV ทางหลอดเลือดดำ · SC ใต้ผิวหนัง</small></span><div class="chips" id="dxR" role="radiogroup" aria-label="วิธีให้ยา"><label class="chip"><input type="radio" name="dxr" value="IV" checked>IV</label><label class="chip"><input type="radio" name="dxr" value="SC">SC</label></div></div>
   <div class="dxf" id="dxLotX" hidden><span>ล็อตที่ใช้ <small>ระบบเลือกล็อตที่หมดอายุก่อนให้</small></span><select class="sel" id="dxLot"></select>
     <div class="dxg" id="dxLotM" hidden><label class="dxf"><span>เลขล็อต</span><input class="lin" id="dxLn" autocomplete="off"></label><label class="dxf"><span>วันหมดอายุ</span><input class="lin" id="dxLe" type="date"></label></div><p class="dxn" id="dxLn0" hidden></p></div>
@@ -680,6 +688,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
   </div>
   <div class="db" id="dBody">
     <div class="rstat" id="rStat" aria-live="polite"></div>
+    <nav class="jmp" id="jmpN" aria-label="ไปยังหัวข้อในฟอร์ม"><span>ไปที่</span><button type="button" data-go="bW">รับ / จำหน่าย</button><button type="button" data-go="bDrug">ยา</button><button type="button" data-go="bHd">ข้อมูลการฟอก</button><button type="button" data-go="bBy">ผู้บันทึก</button><button type="button" data-go="bSch">สิทธิ์</button></nav>
     <section class="blk" id="bPt"><h3><svg class="ic"><use href="#i-seat"/></svg>คนไข้และที่นั่ง</h3><button type="button" class="dp" id="ptBtn" aria-haspopup="listbox" aria-expanded="false"></button>
       <div class="row2" style="margin-top:10px"><label><span class="sr">รอบ</span><select class="sel" id="fRound"></select></label><label><span class="sr">ที่นั่ง</span><select class="sel" id="fSeat"></select></label></div></section>
     <div class="ocol">
@@ -693,7 +702,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
       
       <div class="hctr"><div class="hcl"><b>Hct</b><small id="hctPrev"></small></div><span class="wi hctw"><input id="hct" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Hct ครั้งนี้ เปอร์เซ็นต์"><em>%</em></span></div></section>
     <section class="blk" id="bHd"><h3><svg class="ic"><use href="#i-drop"/></svg>ข้อมูลการฟอก <small id="hdCnt"></small></h3>
-      <div class="otabs" role="tablist" aria-label="หมวดข้อมูลการฟอก"><button type="button" role="tab" data-ot="hd" aria-selected="true">HD</button><button type="button" role="tab" data-ot="va" aria-selected="false">VA</button><button type="button" role="tab" data-ot="ot" aria-selected="false">Other</button></div>
+      <div class="otabs" role="tablist" aria-label="หมวดข้อมูลการฟอก"><button type="button" role="tab" data-ot="hd" aria-selected="true">HD</button><button type="button" role="tab" data-ot="va" aria-selected="false">เส้นฟอกเลือด (VA)</button><button type="button" role="tab" data-ot="ot" aria-selected="false">ผู้บันทึก / หมายเหตุ</button></div>
       <div class="opw"><div class="opan" data-op="hd" role="tabpanel">
         <div class="hdo">
           <div><div class="sub">membrane type</div><div class="chips colc" data-f="mem" role="radiogroup" aria-label="membrane type"></div></div>
@@ -726,7 +735,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
     <section class="blk" id="bDrug"><h3><svg class="ic"><use href="#i-syringe"/></svg>ESA · ยา EPO</h3><div class="drow"><div id="fDrug"></div>
       <div class="stepper" id="qtyBox" hidden><button type="button" data-q="-0.5" aria-label="ลดจำนวนโดส"><svg class="ic"><use href="#i-minus"/></svg></button><output id="qty" aria-live="polite"></output><span class="u">โดส</span><button type="button" data-q="0.5" aria-label="เพิ่มจำนวนโดส"><svg class="ic"><use href="#i-plus"/></svg></button></div></div>
       <div id="routeX" hidden><div class="sub">วิธีให้ยา <small>IV ทางหลอดเลือดดำ · SC ใต้ผิวหนัง</small></div><div class="rrow"><div class="chips" data-f="route" role="radiogroup" aria-label="วิธีให้ยา"></div><div class="stepper" id="rnBox"><button type="button" data-rn="-1" aria-label="ลดจำนวนครั้งที่ให้ยา"><svg class="ic"><use href="#i-minus"/></svg></button><output id="rn" aria-live="polite">1</output><span class="u" id="rnU">ครั้ง</span><button type="button" data-rn="1" aria-label="เพิ่มจำนวนครั้งที่ให้ยา"><svg class="ic"><use href="#i-plus"/></svg></button></div></div></div>
-      <div class="dxw"><table class="dxt"><thead><tr><th>ยา</th><th>โดส</th><th>วิธีให้</th><th>ครั้ง</th><th><span class="sr">ลบ</span></th></tr></thead><tbody id="dxB"></tbody></table>
+      <div class="dxw"><table class="dxt"><thead><tr><th>ยา</th><th>โดส</th><th>วิธีให้</th><th>Vial</th><th><span class="sr">ลบ</span></th></tr></thead><tbody id="dxB"></tbody></table>
         <button type="button" class="btn dxadd" id="dxAdd"><svg class="ic"><use href="#i-plus"/></svg>บวกยา</button></div>
       <div id="lotX" hidden></div></section>
     </div>
@@ -738,7 +747,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
       <div class="menu up" id="dMoreMenu" hidden><button type="button" class="danger" id="dRemove"><svg class="ic"><use href="#i-trash"/></svg>เอาออกจากที่นั่ง</button></div>
     </div>
     <span class="svst idle" id="saveSt" role="status" aria-live="polite"></span><span class="grow"></span>
-    <button class="btn primary" type="button" id="dDone"><svg class="ic"><use href="#i-check"/></svg>เสร็จ</button>
+    <button class="btn primary" type="button" id="dDone"><svg class="ic"><use href="#i-check"/></svg>ปิด</button>
   </div>
 </aside>
 
@@ -809,7 +818,10 @@ const NEED={wPre:['น้ำหนักก่อน','bW'],wPost:['น้ำห
 function needs(x){const r=recOf(x),n=[];if(r.claim==='N')return n;if(r.wPre==null)n.push('wPre');if(r.wPost==null)n.push('wPost');if(!x.doc)n.push('doc');
   if(x.drug){if(!r.lot||!r.exp)n.push('lot');else if(r.exp<iso(D.day))n.push('expd')}/*dxlot82*/(r.dx||[]).forEach(e=>{if(!e.lot||!e.exp){if(!n.includes('lot'))n.push('lot')}else if(e.exp<iso(D.day)&&!n.includes('expd'))n.push('expd')})
   if(x.sch==='UC'&&!r.auth)n.push('auth');if(x.sch==='CASH'&&!r.paid)n.push('paid');return n}
-const pill=x=>{if(D.day>NOWS)return '';if(recOf(x).claim==='N')return '<span class="rd nc">ไม่เบิก</span>';const n=needs(x).length;return n?`<span class="rd" title="ยังขาด ${n} อย่าง">ขาด ${n}</span>`:`<span class="rd ok">${ic('check')}ส่งได้</span>`};
+/*ux90 สถานะการฟอก แยกจากสถานะการเบิก*/
+const prog=x=>{const r=recOf(x);return r.dis||r.wPost!=null?['done','ฟอกเสร็จ']:r.adm?['ing','กำลังฟอก']:['wait','รอรับ']};
+const pill=x=>{if(D.day>NOWS)return '';const pg=prog(x);return `<span class="pg ${pg[0]}">${pg[1]}</span>`+pill0(x)};
+const pill0=x=>{if(recOf(x).claim==='N')return '<span class="rd nc">ไม่เบิก</span>';const n=needs(x).length;return n?`<span class="rd" title="ข้อมูลเบิกยังขาด ${n} อย่าง">เบิก: ขาด ${n}</span>`:`<span class="rd ok">${ic('check')}เบิก: ส่งได้</span>`};
 function fillRec(){
   const x=cur,day=iso(D.day);let r=recOf(x);
   $('#wPre').value=fmtW(r.wPre);$('#wPost').value=fmtW(r.wPost);$$('#bW .wi').forEach(w=>w.classList.remove('bad'));
@@ -832,11 +844,11 @@ function fillRec(){
   fillBy();fillHd();updStat();
 }
 function updStat(){if(!cur)return;const x=cur,n=needs(x);
-  $('#rStat').innerHTML=n.length?`<div class="miss">${ic('warn')}<div><b>ยังไม่ส่ง · ขาด ${n.length} อย่าง</b><div class="jl">${n.map(k=>`<button type="button" data-jump="${NEED[k][1]}" data-k="${k}">${NEED[k][0]}</button>`).join('')}</div></div></div>`:(recOf(x).claim==='N'?`<div class="ok nc">${ic('note')}<div><b>ไม่เบิกครั้งนี้</b><span>ไม่นับเป็นรายการส่งได้</span></div></div>`:`<div class="ok">${ic('check')}<div><b>ส่งได้</b><span>ครบทุกช่องแล้ว</span></div></div>`);
+  $('#rStat').innerHTML=n.length?`<div class="miss">${ic('warn')}<div><b>${prog(x)[1]==="ฟอกเสร็จ"?"ฟอกเสร็จแล้ว":prog(x)[1]} · ข้อมูลเบิกขาด ${n.length} อย่าง</b><div class="jl">${n.map(k=>`<button type="button" data-jump="${NEED[k][1]}" data-k="${k}">${NEED[k][0]}</button>`).join('')}</div></div></div>`:(recOf(x).claim==='N'?`<div class="ok nc">${ic('note')}<div><b>ไม่เบิกครั้งนี้</b><span>ไม่นับเป็นรายการส่งได้</span></div></div>`:`<div class="ok">${ic('check')}<div><b>ส่งได้</b><span>ครบทุกช่องแล้ว</span></div></div>`);
   ['bW','bDoc','bDrug','bSch'].forEach(id=>$('#'+id).classList.toggle('need',n.some(k=>NEED[k][1]===id)));
   const r=recOf(x);let wh='';if(r.wPre!=null&&r.wPost!=null){const d=Math.round((r.wPre-r.wPost)*10)/10;wh=d>=0?`ลดลง ${d.toFixed(1)} กก.`:`<span class="tag">ตรวจอีกครั้ง</span>น้ำหนักหลังฟอกมากกว่าก่อนฟอก ${(-d).toFixed(1)} กก.`}
   $('#wHint').hidden=!wh;$('#wHint').innerHTML=wh;
-  $('#dDone').lastChild.textContent=n.length||recOf(x).claim==='N'?'เสร็จ':'เสร็จ · ส่งได้';
+  $('#dDone').lastChild.textContent=n.length||recOf(x).claim==='N'?'ปิด':'ปิด · ส่งได้';
 }
 
 /* ===== บันทึก HD: ข้อมูลการฟอก ===== */
@@ -947,7 +959,12 @@ const D={day:REFS,rows:[],round:1,blank:false,manual:false};
 let armed=false;
 function load(day){
   D.day=day;RT=timesFor(day);D.rows=(STORE.get(day)||[]).map(x=>({...x}));D.blank=!D.rows.length;D.manual=false;armed=false;
-  D.round=ROUNDS.find(r=>D.rows.some(x=>x.r===r))||1;render();
+  D.round=ROUNDS.find(r=>D.rows.some(x=>x.r===r))||1;
+  /*ux90 เปิดรอบที่กำลังฟอกให้เอง (ครั้งละรอบใหม่) ถ้ายังไม่เคยเปิดอะไรเลยก็เปิดรอบแรกที่มีคน*/
+  {const n=new Date(),m=n.getHours()*60+n.getMinutes(),live=day===NOWS?ROUNDS.find(k=>RT[k-1]&&m>=RT[k-1][0]&&m<RT[k-1][1]):null,lk=day+'|'+live;
+   if(live&&localStorage.getItem('hdOpenLive')!==lk){OPEN.add(live);saveOpen();try{localStorage.setItem('hdOpenLive',lk)}catch(e){}}
+   else if(localStorage.getItem('hdOpenR')==null&&D.rows.length){OPEN.add(D.round);saveOpen()}}
+  render();
 }
 function changes(){const o=new Map((STORE.get(D.day)||[]).map(x=>[x.p,x]));let n=0;const seen=new Set();
   D.rows.forEach(x=>{seen.add(x.p);const y=o.get(x.p);if(!y||FIELDS.some(k=>x[k]!==y[k]))n++});o.forEach((y,p)=>{if(!seen.has(p))n++});return n}
@@ -959,7 +976,7 @@ function guard(fn){if(changes()&&!armed){armed=true;toast('ยังไม่ไ
 function nowInfo(){if(D.day!==NOWS)return '';const t=new Date(),m=t.getHours()*60+t.getMinutes(),r=ROUNDS.find(k=>RT[k-1]&&m>=RT[k-1][0]&&m<RT[k-1][1]);return `${hm(m)} · ${isClosed(D.day)?'วันนี้ปิดทำการ':r?`รอบ ${r} กำลังฟอก`:'นอกเวลารอบ'}`}
 let lastMin=-1;setInterval(()=>{const m=new Date().getMinutes();if(m!==lastMin&&D.day===NOWS&&pop.hidden&&!$('#drawer').classList.contains('on')){lastMin=m;render()}},15000);
 function relDay(s){return s===NOWS?'วันนี้':s===NOWS+1?'พรุ่งนี้':s===NOWS-1?'เมื่อวาน':s===REFS?'ข้อมูลล่าสุดในไฟล์':''}
-const OPEN=new Set(JSON.parse(sessionStorage.getItem('hdOpenR')||'[]'));const saveOpen=()=>sessionStorage.setItem('hdOpenR',JSON.stringify([...OPEN]));
+const OPEN=new Set((()=>{try{return JSON.parse(localStorage.getItem('hdOpenR')||sessionStorage.getItem('hdOpenR')||'[]')}catch(e){return []}})());const saveOpen=()=>{try{localStorage.setItem('hdOpenR',JSON.stringify([...OPEN]))}catch(e){}};
 function render(){
   $('#dateBtn').innerHTML=`${ic('cal')}<span>${mid(D.day)}</span>`;
   $('#dateBtn').setAttribute('aria-label','เลือกวัน: '+full(D.day));
@@ -993,7 +1010,7 @@ function renderBoard(){
     const [st,en]=RT[r-1]||[-1,-1],rs=D.rows.filter(x=>x.r===r).sort((a,b)=>a.seat-b.seat),cap=seatsOf(r),live=nowM>=st&&nowM<en,epo=rs.filter(x=>x.drug).length;
     h+=`<section class="slot${live?' now':''}" id="round-${r}" aria-label="รอบ ${r} ${rtTxt(r)}"><div class="tm">${st<0?`<b>–</b><small>ไม่ได้ตั้งเวลา</small>`:`<b>${hm(st)}</b><small>ถึง ${hm(en)}</small>`}</div><div class="rc${OPEN.has(r)?' open':''}"><header><button class="rtog" type="button" data-tog="${r}" aria-expanded="${OPEN.has(r)}" aria-controls="rb-${r}"><svg class="ic chev"><use href="#i-down"/></svg><b>รอบ ${r}</b>${live?'<span class="now-tag">กำลังฟอก</span>':''}<span class="grow"></span>${rs.length&&D.day<=NOWS?(()=>{const k=rs.filter(x=>!needs(x).length).length;return `<span class="rdc${k===rs.length?' ok':''}">ส่งได้ ${k}/${rs.length}</span>`})():''}${epo?`<span class="ep">EPO ${epo}</span>`:''}<span class="cnt">${rs.length}<small>/${cap} ที่</small></span></button></header><div class="rb" id="rb-${r}"${OPEN.has(r)?'':' hidden'}>`;
     if(!rs.length)h+='<div class="none">ยังไม่มีคนไข้ในรอบนี้</div>';
-    if(rs.length)h+='<table class="qt"><thead><tr><th>ที่</th><th>HN</th><th>ชื่อ-สกุล</th><th class="c-t g1">รับ</th><th class="g1">นน.ก่อน (กก.)</th><th class="c-t g1">จำหน่าย</th><th class="g1">นน.หลัง (กก.)</th><th class="g2">สิทธิ์</th><th class="g2">ยา ESA</th><th>สถานะ</th><th><span class="sr">เปิดฟอร์ม</span></th></tr></thead><tbody>';
+    if(rs.length)h+='<table class="qt"><thead><tr><th>ที่</th><th>HN</th><th>ชื่อ-สกุล</th><th class="c-t g1">รับ</th><th class="g1">นน.ก่อน (กก.)</th><th class="c-t g1">จำหน่าย</th><th class="g1">นน.หลัง (กก.)</th><th class="g2">สิทธิ์</th><th class="g2">ยา ESA</th><th>การฟอก · การเบิก</th><th><span class="sr">เปิดฟอร์ม</span></th></tr></thead><tbody>';
       rs.forEach(x=>{const p=PTS[x.p],docDiff=x.doc&&p.doc&&x.doc!==p.doc,rc=recOf(x);
         h+=`<tr class="q" tabindex="0" data-p="${x.p}" aria-label="ที่นั่ง ${x.seat} ${esc(p.name)}"><td class="c-sn"><span class="sn">${x.seat}</span></td><td class="c-hn">${esc(p.hn)}</td><td class="c-nm"><b>${esc(p.name)}</b>${docDiff?`<span class="xi" title="แพทย์เฉพาะครั้งนี้">${ic('steth')}<span class="sr">แพทย์เฉพาะครั้งนี้</span></span>`:''}${x.note?`<span class="xi" title="${esc(x.note)}">${ic('note')}<span class="sr">มีหมายเหตุ</span></span>`:''}${isChanged(x)&&STORE.has(D.day)?'<i class="chg" title="แก้ไขแล้ว ยังไม่บันทึก"></i>':''}</td><td class="c-t">${rc.tS?esc(rc.tS):'<span class="mu">–:–</span>'}</td><td class="c-w" data-l="นน.ก่อน"><input class="qw" data-w="wPre" inputmode="decimal" autocomplete="off" placeholder="0.0" value="${fmtW(rc.wPre)}" aria-label="น้ำหนักก่อนฟอก ${esc(p.name)}"></td><td class="c-t">${rc.tE?esc(rc.tE):'<span class="mu">–:–</span>'}</td><td class="c-w" data-l="นน.หลัง"><input class="qw" data-w="wPost" inputmode="decimal" autocomplete="off" placeholder="0.0" value="${fmtW(rc.wPost)}" aria-label="น้ำหนักหลังฟอก ${esc(p.name)}"></td><td class="c-sch"><span class="badge s-${x.sch}">${SCH[x.sch]}</span></td><td class="c-epo">${x.drug?`${esc(DRUGS[x.drug])} ×${qfmt(x.qty)}${(recOf(x).dx||[]).length?` <span class="mu">+${recOf(x).dx.length} ยา</span>`:''}`:'<span class="mu">ไม่ฉีด</span>'}</td><td class="c-st">${pill(x)}</td><td class="c-go"><svg class="ic"><use href="#i-right"/></svg></td></tr>`});
       if(rs.length)h+='</tbody></table>';
@@ -1515,7 +1532,7 @@ function openDx(i){ed=i;const L=rows(),e=i>=0?L[i]:{d:0,q:1,rt:(recOf(cur).route
   $('#dxT').lastChild.textContent=i>=0?'แก้ยา':'บวกยา';{const none=$('#dxD').options.length<2;$('#dxD').disabled=none;$('#dxOk').disabled=none;if(none){$('#dxE').textContent='ยาในรายการใส่ครบแล้ว เพิ่มยาตัวใหม่ได้ที่หน้าสต็อก (เพิ่มยา/วัสดุใหม่)';}}$('#dxOk').textContent=i>=0?'บันทึก':'เพิ่ม';$('#dxE').hidden=$('#dxD').options.length>1;lotFor(e);
   $('#dxDlg').showModal();setTimeout(()=>$('#dxD').focus(),30)}
 $('#dxAdd').addEventListener('click',()=>openDx(-1));
-$('#dxB').addEventListener('click',e=>{const d=e.target.closest('[data-dxdel]');if(d){e.stopPropagation();const L=rows(),i=+d.dataset.dxdel,e0=L[i];if(!e0)return;const nm=DRUGS[e0.d]||'ยานี้';const go=()=>{const L2=rows();L2.splice(i,1);saveRows(L2);toast(`ลบ ${nm} ออกแล้ว`)};if(window.hdConfirm)hdConfirm(`ลบ ${nm} ออกจากรายการ?`,`<p>โดส ${qfmt(+e0.q)} · ${e0.rt||'IV'} · ${e0.n||1} ครั้ง${e0.lot?' · ล็อต '+esc(e0.lot):''}</p><p>ถ้าลบแล้วต้องเพิ่มใหม่ด้วยปุ่ม "บวกยา"</p>`,'ลบยา').then(ok=>{if(ok)go()});else go();return}
+$('#dxB').addEventListener('click',e=>{const d=e.target.closest('[data-dxdel]');if(d){e.stopPropagation();const L=rows(),i=+d.dataset.dxdel,e0=L[i];if(!e0)return;const nm=DRUGS[e0.d]||'ยานี้';const go=()=>{const L2=rows();L2.splice(i,1);saveRows(L2);toast(`ลบ ${nm} ออกแล้ว`)};if(window.hdConfirm)hdConfirm(`ลบ ${nm} ออกจากรายการ?`,`<p>โดส ${qfmt(+e0.q)} · ${e0.rt||'IV'} · ${e0.n||1} Vial${e0.lot?' · ล็อต '+esc(e0.lot):''}</p><p>ถ้าลบแล้วต้องเพิ่มใหม่ด้วยปุ่ม "บวกยา"</p>`,'ลบยา').then(ok=>{if(ok)go()});else go();return}
   const tr=e.target.closest('[data-dxi]');if(tr)openDx(+tr.dataset.dxi)});
 $('#dxB').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('[data-dxi]');if(tr)openDx(+tr.dataset.dxi)}});
 $('#dxDlg').addEventListener('click',e=>{const b=e.target.closest('[data-dq],[data-dn]');if(b){if(b.dataset.dq){q=Math.max(.5,Math.min(10,q+ +b.dataset.dq));$('#dxQ').textContent=qfmt(q)}else{n=Math.max(1,Math.min(9,n+ +b.dataset.dn));$('#dxN').textContent=n}}
@@ -1553,5 +1570,8 @@ $('#rtF').addEventListener('submit',e=>{e.preventDefault();$$('#rtL input').forE
 <script>/*safe88 กันกดเสร็จซ้ำ + สถานะตอนเปิดหน้ากรอก*/(()=>{const b=document.getElementById('dDone');if(!b)return;let busy=false;
 b.addEventListener('click',e=>{if(busy){e.stopImmediatePropagation();e.preventDefault();return}busy=true;b.setAttribute('aria-busy','true');setTimeout(()=>{busy=false;b.removeAttribute('aria-busy')},900)},true);
 const dr=document.getElementById('drawer');if(dr)new MutationObserver(()=>{if(dr.classList.contains('on'))saveSt('idle')}).observe(dr,{attributes:true,attributeFilter:['class']});saveSt('idle')})();</script>
+<script>/*ux90 ทางลัดในฟอร์ม*/(()=>{const n=document.getElementById('jmpN');if(!n)return;n.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const id=b.dataset.go;let el=document.getElementById(id);if(!el)return;
+  const pn=el.closest('.opan');if(pn){const t=document.querySelector(`[data-ot="${pn.dataset.op}"]`);if(t)t.click()}
+  const blk=el.closest('.blk')||el;blk.scrollIntoView({behavior:'smooth',block:'start'});const f=el.querySelector('select,input:not([type=radio]),button');if(f)setTimeout(()=>f.focus({preventScroll:true}),350)})})();</script>
 </body>
 </html>
