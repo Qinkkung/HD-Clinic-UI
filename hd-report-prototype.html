@@ -683,6 +683,25 @@ table.vt th,table.vt td{padding-left:2px!important;padding-right:2px!important;f
 table.vt td.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tblwrap:has(>table.vt){overflow-x:auto}}
 /*tap90 พื้นที่กดอย่างน้อย 44px บนจอสัมผัส (คงขนาดไอคอนเดิม)*/@media(max-width:1023px){.pback{width:44px!important;height:44px!important;min-width:44px!important}.wbtn.wout{min-height:44px!important}.whoc{min-width:44px!important;min-height:44px!important;justify-content:center}.fold{position:relative}.fold::after{content:'';position:absolute;inset:-6px}}
 /*tap91 เมนูแท็บเล็ต ปุ่มคำอธิบายกราฟ 44px และกันจอเลื่อนข้าง*/@media(max-width:1023px){html{overflow-x:clip}.mlinks a{height:44px}.lgb{min-height:44px;padding:2px 8px!important}}
+/*tbl92 ตารางรายงานใช้รูปแบบเดียวกัน ต่างกันแค่คอลัมน์ + ปุ่มแบ่งหน้า + ไอคอนหมายเหตุตรงบรรทัด*/
+[id^=pane-] table.rt>tbody>tr>td,[id^=pane-] table.rt>tfoot>tr>td,[id^=pane-] table.yt>tbody>tr>td,[id^=pane-] table.yt>tfoot>tr>td{font-size:.9375rem;color:var(--ink,#1F2933)}
+@media(min-width:1024px){
+[id^=pane-] table.rt>*>tr>*,[id^=pane-] table.yt>*>tr>*{padding-left:12px!important;padding-right:12px!important}
+[id^=pane-] table.vt>tbody>tr>td,[id^=pane-] table.vt>tfoot>tr>td{font-size:.9375rem}
+[id^=pane-] table.vt>tfoot>tr>td{background:#F1F5FA!important}
+[id^=pane-] table.rt>tbody>tr>*,[id^=pane-] table.yt>tbody>tr>*,[id^=pane-] table.vt>tbody>tr.vr>*{height:46px}}
+.pnote{display:flex;gap:6px;align-items:flex-start;font-size:.875rem;color:var(--muted);margin:8px 2px 0;line-height:1.5}
+.pnote>.ic{flex:none;width:16px;height:16px;margin-top:calc((1.5em - 16px)/2)}
+.tpg{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.tpg[hidden]{display:none}
+.tpg .tpg-t{font-size:.875rem;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
+.tpg .btn{height:44px;min-width:44px;padding:0 14px}
+.tpg .btn .ic{width:18px;height:18px}
+.tpg .btn[disabled]{opacity:.45;cursor:default}
+.tpg .tpg-n{display:flex;gap:6px}
+.tpg .tpg-n button{min-width:44px;padding:0 8px}
+.tpg .tpg-n button[aria-current=page]{background:var(--olive-50,#EEF4FA);border-color:var(--olive,#2E74B5);color:var(--olive-700,#1E4F7E)}
+@media(max-width:600px){.tpg .tpg-n{display:none}.tpg .tpg-t{width:100%;margin:0;text-align:center}.tpg .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -1647,5 +1666,32 @@ let q=0;const run=()=>{q=0;CFG.forEach(([s,ti,md])=>document.querySelectorAll(s)
 const sch=()=>{if(!q)q=requestAnimationFrame(run)};new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',sch);sch()})();</script>
 <script>/*rpt70*/(()=>{const N=/^[\s\d,.\-–%]+$/;let q=0;const run=()=>{q=0;document.querySelectorAll('table.rt,table.yt').forEach(t=>{const B=t.tBodies[0];if(!B||!t.tHead)return;const H=[...t.tHead.rows[0].cells];if(H.some(c=>c.colSpan>1))return;H.forEach((h,i)=>{let n=0,m=0;[...B.rows].forEach(r=>{const c=r.cells[i];if(!c||r.cells.length!==H.length)return;const x=c.textContent.trim();if(!x)return;m++;if(N.test(x))n++});const isN=m>0&&n/m>=.8&&!/HN|วันที่/.test(h.textContent);h.classList.toggle('num',isN);[...B.rows].forEach(r=>{if(r.cells.length===H.length&&r.cells[i])r.cells[i].classList.toggle('num',isN)})})})};
 new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(document.documentElement,{childList:true,subtree:true});run()})();</script>
+<script>/*tbl92 แบ่งตารางยาวเป็นหน้าละ 15 แถว (ยอดรวมท้ายตารางยังนับทุกแถว)*/
+(()=>{const N=15;
+const chev=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6'}"/></svg>`;
+const main=r=>!r.classList.contains('vd');
+function show(t){const nav=t.__pg,rows=[...t.tBodies[0].rows],m=rows.filter(main),pages=Math.ceil(m.length/N);
+  t.__p=Math.max(0,Math.min(t.__p||0,pages-1));const a=t.__p*N,b=a+N;let k=-1,vis=false;
+  rows.forEach(r=>{if(main(r)){k++;vis=k>=a&&k<b}const v=vis?'':'none';if(r.style.display!==v)r.style.display=v});
+  const txt=`แถว ${(a+1).toLocaleString('th-TH')}–${Math.min(b,m.length).toLocaleString('th-TH')} จาก ${m.length.toLocaleString('th-TH')}`;
+  const tt=nav.querySelector('.tpg-t');if(tt.textContent!==txt)tt.textContent=txt;
+  nav.querySelector('[data-d="-1"]').disabled=t.__p===0;nav.querySelector('[data-d="1"]').disabled=t.__p>=pages-1;
+  const nn=nav.querySelector('.tpg-n'),sig=pages+'|'+t.__p;
+  if(nn.dataset.s!==sig){nn.dataset.s=sig;let h='';const P=t.__p,list=[];for(let i=0;i<pages;i++)if(pages<=7||i===0||i===pages-1||Math.abs(i-P)<=1)list.push(i);
+    let prev=-1;for(const i of list){if(i-prev>1)h+='<span aria-hidden="true">…</span>';h+=`<button type="button" class="btn" data-g="${i}"${i===P?' aria-current="page"':''} aria-label="หน้า ${i+1}">${i+1}</button>`;prev=i}
+    nn.innerHTML=h}}
+function pg(t){const tb=t.tBodies[0];if(!tb||t.closest('#pd,.print,[data-nopage]'))return;const m=[...tb.rows].filter(main);
+  let nav=t.__pg;
+  if(m.length<=N){if(nav&&!nav.hidden)nav.hidden=true;[...tb.rows].forEach(r=>{if(r.style.display==='none')r.style.display=''});return}
+  if(!nav||!nav.isConnected){nav=document.createElement('nav');nav.className='tpg';nav.setAttribute('aria-label','เปลี่ยนหน้าตาราง');
+    nav.innerHTML=`<span class="tpg-t" aria-live="polite"></span><button type="button" class="btn" data-d="-1">${chev(-1)}ก่อนหน้า</button><span class="tpg-n"></span><button type="button" class="btn" data-d="1">ถัดไป${chev(1)}</button>`;
+    (t.closest('.tblwrap')||t).after(nav);t.__pg=nav;
+    nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;t.__p=b.dataset.g!=null?+b.dataset.g:(t.__p||0)+ +b.dataset.d;show(t);
+      const top=(t.closest('.card,section')||t).getBoundingClientRect().top;if(top<0)(t.closest('.card,section')||t).scrollIntoView({block:'start'})})}
+  const sig=m.length+'|'+(m[0].textContent||'').slice(0,40);if(t.__sig!==sig){t.__sig=sig;t.__p=0}
+  if(nav.hidden)nav.hidden=false;show(t)}
+let q=0;const run=()=>{q=0;document.querySelectorAll('[id^=pane-] table').forEach(pg)};
+new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});run();
+})();</script>
 </body>
 </html>
