@@ -1417,7 +1417,7 @@ function renderDash(){
   <section class="card"><h2>${ic('minus')}ตัดยอดวันล่าสุด <span class="note">${dNice(last)}</span></h2>
     ${issued.length?`<ul class="lots">${issued.map(([it,q])=>`<li><span>${esc(it.name)}</span><b>${fmt(q)} ${esc(it.unit)}</b></li>`).join('')}</ul>`:'<p class="muted">วันนี้ยังไม่มีการตัดยอด</p>'}
     ${DATA.SES[last]?`<p class="muted">ฟอก ${DATA.SES[last][0]} ครั้ง</p>`:''}</section></div>
-  <section class="card" id="valCard"><h2>${ic('wallet')}ต้นทุนและมูลค่าคงเหลือ <span class="note"><span class="lvkey">น้อย<i></i>มาก</span></span></h2>
+  <section class="card" id="valCard"><h2>${ic('wallet')}ต้นทุนและมูลค่าคงเหลือ</h2>
     ${VL.length?`<div class="tblwrap"><table class="sugt valt"><thead><tr><th>รายการ</th><th class="n">คงเหลือ</th><th class="n">ทุน/หน่วย</th><th class="n">มูลค่า (บาท)</th><th></th></tr></thead><tbody>
     ${VL.map(x=>`<tr><td><b>${esc(x.it.name)}</b></td><td class="n">${fmt(x.c.bal)} ${esc(x.it.unit)}</td><td class="n">${x.p!=null?baht(x.p):'<small class="muted">ยังไม่มี</small>'}</td>
       <td class="n">${x.v!=null&&x.p!=null?`<span class="vbar"><i data-lv="${lvOf(x.v,vs)}" style="width:${vmx?x.v/vmx*100:0}%"></i></span><b>${baht(x.v)}</b>`:'<small class="muted">–</small>'}</td>
