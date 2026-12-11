@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="meya-logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เวชระเบียน · ต้นแบบ</title>
+<script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
+try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
+const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
+if(a&&Date.now()-a.t<=18e5&&U.some(u=>u.id===a.id&&u.active!==false))return;sessionStorage.removeItem('hdAuth');out()}catch(e){out()}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#2E74B5;--olive-50:#F2F7FC;--olive-100:#E3EFFA;--olive-200:#C9DFF3;--olive-600:#255F96;--olive-700:#1E4F7E;--olive-900:#243447;
+  --cream:#F5F7FA;--white:#fff;--ink:#1F2933;--ink-2:#4A5563;--muted:#6B7480;--line:#E2E7ED;--lime:#8CC4F0;
+  --warn-bg:#FFF4D6;--warn-ink:#6B5413;--warn-line:#E5C66E;
+  --bad-bg:#FBE9E4;--bad-ink:#8A2E1A;
+  --r:14px;--r-lg:20px;--shadow:0 1px 2px rgba(31,41,51,.06),0 8px 24px -12px rgba(31,41,51,.18);
+  --rail:96px;--top:64px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Sarabun",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--cream)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:8px}
+
+/* ---------- rail (PC / iPad) ---------- */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--olive-900);color:#E5EAF0;display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px;z-index:30}
+.rail .logo{width:44px;height:44px;border-radius:14px;background:var(--olive);display:grid;place-items:center;color:#fff;margin-bottom:14px}
+.rail .logo .ic{width:24px;height:24px}
+.rail .logo{width:60px;height:60px;background:none;border-radius:0;margin-bottom:10px;flex:none}.rail .logo img{width:100%;height:100%;display:block}
+.rail a{width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;text-decoration:none;color:inherit;font-size:.875rem;font-weight:500;opacity:.78}
+.rail a:hover{background:rgba(255,255,255,.07);opacity:1}
+.rail a[aria-current]{background:var(--olive);color:#fff;opacity:1}
+.rail a .ic{width:24px;height:24px}
+.rail .spacer{flex:1}
+.rail .store{font-size:.8125rem;opacity:.7;text-align:center;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:4px}
+
+.app{margin-left:var(--rail);min-height:100vh;display:flex;flex-direction:column}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;height:var(--top);background:rgba(245,247,250,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px}
+.top h1{font-size:1.125rem;margin:0;font-weight:700;white-space:nowrap}
+.seg{display:flex;background:var(--olive-100);border-radius:12px;padding:3px}
+.seg a,.seg button{border:0;background:none;padding:6px 14px;border-radius:9px;font-weight:500;color:var(--ink-2);white-space:nowrap;text-decoration:none;text-align:center}
+.seg [aria-current],.seg button[aria-pressed="true"]{background:#fff;color:var(--olive-700);box-shadow:0 1px 3px rgba(31,41,51,.12)}
+.top .grow{flex:1}
+.proto{font-size:.8125rem;font-weight:600;color:var(--warn-ink);background:var(--warn-bg);border:1px solid var(--warn-line);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;height:44px;padding:0 16px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--olive-200);background:var(--olive-50)}
+.btn.primary{background:var(--olive-600);border-color:var(--olive-600);color:#fff}
+.btn.primary:hover{background:var(--olive-700)}
+.btn.icon{width:44px;padding:0}
+.btn.ghost{border-color:transparent;background:none}
+.btn.ghost:hover{background:var(--olive-100)}
+
+/* menu */
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:240px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:6px;z-index:60}
+.menu.up{top:auto;bottom:calc(100% + 6px);left:0;right:auto}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px}
+.menu button:hover{background:var(--olive-50)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.menu .danger{color:var(--bad-ink)}
+.menu small{display:block;color:var(--muted);font-size:.8125rem}
+
+main{padding:24px 28px 40px;max-width:1320px;width:100%;margin:0 auto}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kpi{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 20px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.kpi:hover{border-color:var(--olive-200);box-shadow:var(--shadow)}
+.kpi[aria-pressed="true"]{border-color:var(--olive);box-shadow:0 0 0 2px var(--olive-200)}
+.kpi .lbl{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-weight:500;font-size:1rem}
+.kpi .lbl .ic{color:var(--olive)}
+.kpi .val{font-size:1.5rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:1rem;font-weight:500;color:var(--muted);margin-left:4px}
+.kpi.warn .lbl .ic{color:#B8860B}
+.kpi.warn .val{color:var(--warn-ink)}
+.kpi .sub{font-size:.875rem;color:var(--muted)}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--olive-50);margin-top:6px}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.875rem;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend b{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+/* ---------- toolbar ---------- */
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search{position:relative;flex:1 1 280px;max-width:420px}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 44px 0 42px}
+.search input:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-100)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+kbd{font-family:inherit;font-size:.8125rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--cream);color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;height:36px;padding:0 14px;font-size:.875rem;font-weight:500;color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--olive-900);border-color:var(--olive-900);color:#fff}
+.chip .n{opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+.fstate{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--muted)}
+.fstate select{height:36px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 8px}
+.active-filter{display:inline-flex;align-items:center;gap:6px;background:var(--olive-100);color:var(--olive-900);border-radius:99px;padding:4px 6px 4px 12px;font-size:.875rem;font-weight:500}
+.active-filter button{border:0;background:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.active-filter button:hover{background:var(--olive-200)}
+.active-filter .ic{width:14px;height:14px}
+
+/* ---------- table ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)}
+table{width:100%;border-collapse:separate;border-spacing:0}
+thead th{position:sticky;top:var(--top);z-index:5;background:var(--olive-50);text-align:left;font-size:.875rem;font-weight:600;color:var(--ink-2);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th:first-child{border-top-left-radius:var(--r-lg)}
+thead th:last-child{border-top-right-radius:var(--r-lg)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--olive-50)}
+tbody tr:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+td.hn{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:500}
+.nm{font-weight:600}
+.nm small{display:block;font-weight:400;color:var(--muted);font-size:.875rem}
+.badge{display:inline-block;font-size:.875rem;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.s-SOCD{background:var(--olive-100);color:var(--olive-700)}
+.s-COCD{background:#E2F3EF;color:#22675C}
+.s-UC{background:#F4EADC;color:#7A4B1E}
+.s-CASH{background:#EEF1F4;color:var(--ink-2)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.ok{background:#8FAE3A}
+.dot.warn{background:#E0A82E}
+.dot.off{background:#C3CAD2}
+.last{font-variant-numeric:tabular-nums;white-space:nowrap}
+.last.late{color:var(--warn-ink);font-weight:600}
+td.go{width:40px;color:var(--muted)}
+td.go .ic{width:18px;height:18px}
+.empty{padding:48px 16px;text-align:center;color:var(--muted)}
+.empty .ic{width:36px;height:36px;color:var(--olive-200);margin-bottom:8px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
+.pager .pg{display:flex;gap:4px}
+.pager button{min-width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:600;display:grid;place-items:center}
+.pager button[aria-current]{background:var(--olive-600);border-color:var(--olive-600);color:#fff}
+.pager button:disabled{opacity:.4;cursor:default}
+.hint{margin-top:14px;font-size:.875rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(31,41,51,.38);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:var(--cream);z-index:50;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 40px -20px rgba(31,41,51,.35)}
+.drawer.on{transform:none}
+.dh{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px 0}
+.dh .row1{display:flex;align-items:center;gap:12px}
+.av{width:48px;height:48px;border-radius:16px;background:var(--olive-100);color:var(--olive-700);display:grid;place-items:center;font-weight:700;font-size:1.125rem;flex:none}
+.dh h2{margin:0;font-size:1.125rem;line-height:1.3}
+.dh .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
+.dh .close{margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--olive-50);border-radius:12px;padding:8px 12px}
+a.stat.go:hover{background:var(--olive-100)}a.stat.go:focus-visible{outline:3px solid var(--lime)}a.stat.go{text-decoration:none;color:inherit;cursor:pointer}
+.stat b{display:block;font-size:1.125rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8125rem;color:var(--muted)}
+.jump{display:flex;gap:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;text-decoration:none;color:var(--ink-2);font-size:.875rem;font-weight:500;padding:8px 12px;border-bottom:3px solid transparent}
+.jump a.on{color:var(--olive-700);border-color:var(--olive)}
+.db{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 24px;scroll-padding-top:12px}
+.alert{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:var(--r);padding:12px 14px;margin-bottom:16px;font-size:1rem}
+.alert .ic{margin-top:2px}
+.alert button{border:0;background:none;padding:0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:12px}
+.sec>summary,.sec>.sh{list-style:none;display:flex;align-items:center;gap:12px;padding:16px;font-weight:600}
+.sec>summary{cursor:pointer;white-space:nowrap}
+.sec>summary::-webkit-details-marker{display:none}
+.sec .shi{width:36px;height:36px;border-radius:11px;background:var(--olive-50);color:var(--olive);display:grid;place-items:center;flex:none}
+.sec .sum{margin-left:auto;font-weight:400;font-size:.875rem;color:var(--muted);text-align:right;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec .sum.miss{color:var(--warn-ink);font-weight:600}
+.sec .chev{transition:transform .2s;color:var(--muted)}
+.sec[open] .chev{transform:rotate(180deg)}
+.fields{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 12px;padding:0 16px 16px}
+.f{display:flex;flex-direction:column;gap:4px;grid-column:span 3;font-size:.875rem;font-weight:500;color:var(--ink-2)}
+.f.s2{grid-column:span 2}.f.s4{grid-column:span 4}.f.s6{grid-column:span 6}
+.f input,.f select,.f textarea{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:1rem;font-weight:400;color:var(--ink);width:100%}
+.f textarea{height:auto;padding:10px 12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-100)}
+.f .req{color:#B5541C}
+.f.err input,.f.err select{border-color:#C0563A;box-shadow:0 0 0 3px var(--bad-bg)}
+.f .em{color:var(--bad-ink);font-size:.8125rem;display:none}
+.f.err .em{display:block}
+.f .hn2{font-size:.8125rem;color:var(--muted);font-weight:400}
+.sub-h{grid-column:span 6;font-size:.875rem;color:var(--muted);font-weight:600;margin-top:4px;display:flex;align-items:center;gap:8px}
+.sub-h::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.status{grid-column:span 6;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.status label{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;background:#fff}
+.status input{position:absolute;opacity:0}
+.status label:has(input:checked){border-color:var(--olive);background:var(--olive-50);color:var(--olive-700);box-shadow:0 0 0 2px var(--olive-200)}
+.status label:has(input:focus-visible){outline:3px solid var(--lime)}
+.df{background:#fff;border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.df .dirty{font-size:.875rem;color:var(--warn-ink);display:none;align-items:center;gap:6px}
+.df .dirty.on{display:inline-flex}
+.df .grow{flex:1}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--olive-900);color:#fff;padding:12px 18px;border-radius:14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);z-index:80;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .ic{color:var(--lime)}
+
+/* shortcut popover */
+.keys{position:fixed;left:calc((var(--rail) - 44px)/2);bottom:92px;z-index:35}
+.keys>.btn{background:transparent;border-color:rgba(255,255,255,.18);color:#E5EAF0}
+.keys>.btn:hover{background:rgba(255,255,255,.08)}
+.keys .menu{left:calc(100% + 12px);right:auto;bottom:0;top:auto;min-width:260px;padding:12px 14px}
+.keys dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.875rem;align-items:center}
+.keys dt{text-align:right}
+
+/* bottom nav (phone) */
+.bnav{display:none}
+
+/* ---------- iPad ---------- */
+@media (max-width:1199px){
+  :root{--rail:84px}
+  .rail a{width:68px;font-size:.8125rem}
+  .top{padding:0 20px;gap:12px}
+  main{padding:20px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col-doc{display:none}
+  .fstate{margin-left:0}
+  .top .newtxt{display:none}
+  .top .btn.primary{width:44px;padding:0}
+  .drawer{width:min(620px,88%)}
+}
+@media (min-width:768px) and (max-width:1199px){ .proto{display:none} }
+
+/* ---------- phone ---------- */
+@media (max-width:767px){
+  :root{--rail:0px;--top:56px}
+  .rail{display:none}
+  .app{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .top{padding:0 14px;gap:8px}
+  .top h1{font-size:1.125rem}
+  .top .seg{display:none}
+  .phone-seg{display:flex!important;margin-bottom:14px}
+  .phone-seg a{flex:1}
+  main{padding:14px}
+  .kpis{gap:10px;margin-bottom:16px}
+  .kpi{padding:12px 14px;border-radius:16px}
+  .kpi .val{font-size:1.5rem}
+  .kpi .lbl{font-size:.875rem}
+  .kpi.mix .legend{font-size:.8125rem;gap:2px 8px}
+  .tools{gap:8px}
+  .search{flex-basis:100%;max-width:none}
+  .search kbd{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;width:calc(100% + 28px)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .fstate{width:100%;justify-content:space-between}
+  /* table → cards */
+  .card{background:none;border:0}
+  thead{display:none}
+  tbody{display:flex;flex-direction:column;gap:10px}
+  tbody tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"dot nm go" "dot meta go";align-items:center;column-gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  tbody tr:hover td{background:none}
+  td{border:0;padding:0}
+  td.st{grid-area:dot}
+  td.nmcell{grid-area:nm}
+  td.go{grid-area:go}
+  td.hn,td.col-sch,td.col-drug,td.col-doc,td.col-last{display:none}
+  td.mcell{display:flex!important;grid-area:meta;gap:8px;align-items:center;flex-wrap:wrap;font-size:.875rem;color:var(--muted);margin-top:4px}
+  .pager{border:0;padding:14px 0 0;flex-direction:column}
+  .hint{display:none}
+  .keys{display:none}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:.8125rem;font-weight:600;padding:6px 0;border-radius:12px}
+  .bnav a[aria-current]{color:var(--olive-700);background:var(--olive-50)}
+  .bnav .ic{width:24px;height:24px}
+  .drawer{width:100%}
+  .dh{padding:12px 14px 0}
+  .db{padding:14px}
+  .df{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .fields{grid-template-columns:1fr 1fr;grid-auto-flow:dense;padding:0 14px 14px}
+  .f,.f.s2,.f.s4,.f.s6{grid-column:span 2}
+  .f.half{grid-column:span 1}
+  .sub-h,.status{grid-column:span 2}
+  .sec .sum{max-width:42%}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+td.mcell{display:none}
+.phone-seg{display:none}
+
+/* ---- pickers ---- */
+.dp{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-size:1rem;font-weight:400;color:var(--ink);min-width:0}
+.dp>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dp .ic{color:var(--olive)}
+.dp .ph{color:var(--muted)}
+.dp .sub{color:var(--muted);font-size:.875rem;margin-left:4px}
+.dp .chev{margin-left:auto;color:var(--muted)}
+.dp:hover{border-color:var(--olive-200)}
+.dp:focus-visible,.dp[aria-expanded="true"]{border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-100);outline:none}
+.f.err .dp{border-color:#C0563A;box-shadow:0 0 0 3px var(--bad-bg)}
+.pop{position:fixed;z-index:70;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px -12px rgba(31,41,51,.35);padding:12px;width:320px}
+.popscrim{position:fixed;inset:0;z-index:65;background:rgba(31,41,51,.3)}
+.pop.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:100%!important;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:78vh;display:flex;flex-direction:column}
+.pop.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:-6px auto 10px}
+.cal-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.cal-h select{height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 6px;font-weight:600;flex:1;min-width:0}
+.cal-h button{width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center}
+.cal-h button:hover{background:var(--olive-50)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-g .wd{font-size:.8125rem;color:var(--muted);font-weight:600;padding:4px 0}
+.cal-g button{position:relative;height:40px;border:0;background:none;border-radius:10px;font-variant-numeric:tabular-nums;font-size:1rem;color:var(--ink)}
+.cal-g button:hover:not(:disabled){background:var(--olive-50)}
+.cal-g button:disabled{color:#CBD2DA;cursor:default}
+.cal-g button.today{font-weight:700;color:var(--olive-700);box-shadow:inset 0 0 0 1px var(--olive-200)}
+.cal-g button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--olive)}
+.cal-g button[aria-selected="true"]{background:var(--olive-600);color:#fff;font-weight:700;box-shadow:none}
+.cal-g button[aria-selected="true"]::after{background:#fff}
+.cal-g button:focus-visible{outline:3px solid var(--lime);outline-offset:0}
+.cal-f{display:flex;align-items:center;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted);flex-wrap:wrap}
+.cal-f .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--olive);margin-right:6px;vertical-align:middle}
+.cal-f .sp{flex:1}
+.cal-f button{border:0;background:none;color:var(--olive-700);font-weight:600;padding:6px 8px;border-radius:8px;font-size:.875rem}
+.cal-f button:hover{background:var(--olive-50)}
+@media (max-width:767px){.cal-g button{height:46px;font-size:1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/*theme-light*/.rail{background:#fff;color:var(--ink-2);border-right:1px solid var(--line)}.rail a:hover{background:var(--olive-50)}.rail a[aria-current]{background:var(--olive-100);color:var(--olive-700)}.keys>.btn{background:#fff;border-color:var(--line);color:var(--ink-2)}.keys>.btn:hover{background:var(--olive-50)}
+
+/*ui-common-css*/
+.card.fx>h2{cursor:pointer;user-select:none}
+.card.fx>h2 .fold{all:unset;box-sizing:border-box;width:32px;height:32px;margin-left:auto;display:grid;place-items:center;border-radius:9px;color:var(--muted);flex:none;cursor:pointer}
+.card.fx>h2 .note~.fold,.card.fx>h2 .btn~.fold,.card.fx>h2 .grow~.fold,.card.fx>h2 [class*="pc"]~.fold{margin-left:6px}
+.card.fx>h2 .fold:hover{background:var(--olive-50);color:var(--olive-700)}
+.card.fx>h2 .fold:focus-visible{outline:3px solid var(--lime)}
+.card.fx>h2 .fold .ic{width:18px;height:18px;transition:transform .15s}
+.card.fx.folded>h2 .fold .ic{transform:rotate(-90deg)}
+.card.fx.folded>:not(h2){display:none!important}
+.card.fx.folded>h2{margin-bottom:0!important}
+.vm{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:8px}
+.vm>span{font-size:.8125rem;color:var(--muted)}
+.vm .vmb{display:flex;gap:2px;background:var(--olive-50);border-radius:10px;padding:2px}
+.vm button{all:unset;width:24px;height:26px;display:grid;place-items:center;border-radius:8px;color:var(--ink-2);cursor:pointer}
+.vm button:hover{background:#fff}.vm button[aria-pressed="true"]{background:#fff;color:var(--olive-700);box-shadow:0 1px 2px rgba(31,41,51,.12)}
+.vm button:focus-visible{outline:2px solid var(--lime)}
+.vm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.inframe .vm{display:none}
+
+/*pt-hd*/
+.hdw{padding:0 16px 16px}
+.tblw{overflow-x:auto}
+.hdt{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+.hdt thead{display:table-header-group!important}.hdt tbody{display:table-row-group!important}.hdt tr{display:table-row!important;cursor:default;background:none;border:0;padding:0}.hdt td{display:table-cell!important}.hdt tbody tr:hover td{background:none}
+.hdt th{position:static;background:none;border-radius:0!important;font-size:.8125rem;color:var(--muted);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.hdt td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.hdt .n{text-align:right}.hdt .bad{color:#9B2C2C;font-weight:700}
+.hdt small{color:var(--muted);font-size:.8125rem}.hdt small.ok{color:var(--olive-700);font-weight:600}
+.hdn{display:flex;gap:6px;align-items:flex-start;font-size:.875rem;color:var(--muted);margin:10px 0 0}.hdn .ic{width:16px;height:16px;flex:none;margin-top:2px}
+.hdn a{color:var(--olive-700);font-weight:600}
+/*palette*/
+:root{--q1:#D6E6F5;--q2:#A9C8E8;--q3:#6FA3D6;--q4:#2E74B5;--q5:#1E4F7E}
+.s-SOCD{background:#D6E6F5;color:#1E4F7E}.s-COCD{background:#E3EEF8;color:#255F96}.s-UC{background:#EAF2FA;color:#2E6A9F}.s-CASH{background:#F0F3F6;color:#4A5563}.s-OTHER{background:#F0F3F6;color:#6B7480}
+.f-SOCD{background:var(--q5)}.f-COCD{background:var(--q4)}.f-UC{background:var(--q3)}.f-CASH{background:var(--q2)}.f-OTHER{background:var(--q1)}
+[data-lv="0"]{background:var(--q1)!important}[data-lv="1"]{background:var(--q2)!important}[data-lv="2"]{background:var(--q3)!important}[data-lv="3"]{background:var(--q4)!important}[data-lv="4"]{background:var(--q5)!important}
+.lvkey{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--muted);font-weight:500}.lvkey i{display:inline-flex;height:8px;width:48px;border-radius:4px;background:linear-gradient(90deg,var(--q1),var(--q3),var(--q5))}
+/*gnav*/
+nav.gnav{display:flex!important;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
+nav.gnav::-webkit-scrollbar{display:none}
+nav.gnav a{flex:none;height:40px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:10px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap;background:none;box-shadow:none}
+nav.gnav a:hover{background:var(--olive-50)}
+nav.gnav a[aria-current]{background:var(--olive);color:#fff}
+nav.gnav a.lk::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:6px;opacity:.45}
+@media(max-width:640px){nav.gnav{width:100%}nav.gnav a{flex:1 0 auto;padding:0 10px;font-size:.875rem}}
+/*whoall*/
+.whoall{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;position:relative}
+.whoall .whoc{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;white-space:nowrap;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:default}
+.whoall .whoc .ic{width:18px;height:18px;color:var(--olive)}
+.whoall .rp{display:inline-block;font-size:.8125rem;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--olive-100);color:var(--olive-700)}
+.whoall .rp.god{background:#E9E4F5;color:#4B3F7A}.whoall .rp.staff{background:#E3F4EA;color:#2E6B4A}
+.whoall .wbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.875rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.whoall .wbtn:hover{background:var(--olive-50)}.whoall .wbtn .ic{width:16px;height:16px}
+.whoall .wmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(16,24,40,.16);padding:12px;display:flex;flex-direction:column;gap:10px}
+.whoall .wmenu b{display:block}.whoall .wmenu .wbtn{justify-content:center}
+@media(max-width:640px){
+  .whoall .whoc{width:38px;height:38px;border-radius:50%;justify-content:center;background:var(--olive-100);cursor:pointer}
+  .whoall .whoc b,.whoall .whoc .rp,.whoall>.wout{display:none}.whoall .whoc .ic{display:block}
+  .whoall>.wbtn.win span{display:none}.whoall>.wbtn.win{width:38px;padding:0;justify-content:center}
+  .top .proto{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top>.btn,.top .menuwrap{flex:none}
+}
+/*nav-unify*/
+.top .seg{display:none!important}
+.top h1{display:block!important}
+.mseg,.phone-seg{display:flex!important;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
+.mseg::-webkit-scrollbar,.phone-seg::-webkit-scrollbar{display:none}
+.mseg a,.phone-seg a{flex:none;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:10px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap;background:none;box-shadow:none}
+.mseg a:hover,.phone-seg a:hover{background:var(--olive-50)}
+.mseg a[aria-current],.phone-seg a[aria-current]{background:var(--olive);color:#fff;box-shadow:none}
+@media(max-width:640px){.mseg,.phone-seg{width:100%}.mseg a,.phone-seg a{flex:1 0 auto;padding:0 8px;font-size:.875rem}}
+@media print{.mseg,.phone-seg{display:none!important}}
+/*sugg*/
+.cardrow{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}.cardrow .btn{height:40px}.cardrow .ic{width:20px;height:20px}
+.cdslot{width:84px;height:56px;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);margin:4px auto 10px}.cdslot .ic{width:30px;height:30px}
+/*refer*/
+.rfl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rfl li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.rfl li.off{opacity:.6}
+.rft{font-weight:700;font-size:.8125rem;border-radius:8px;padding:4px 8px;background:var(--olive-50);color:var(--olive-700);white-space:nowrap}
+.rfl .m b{display:block}.rfl .m small{display:block;color:var(--muted)}
+.rfs{font-size:.8125rem;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}.rfs.ok{background:#E3F4EA;color:#2E6B4A}.rfs.wn{background:var(--warn-bg);color:var(--warn-ink)}.rfs.bad{background:var(--bad-bg);color:var(--bad-ink)}.rfs.na{background:#EEF1F4;color:var(--muted)}
+.rfa{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap}.rfa .btn{height:36px;padding:0 12px;font-size:.875rem}
+.rfadd{margin-top:10px}
+dialog#refDlg{border:0;border-radius:18px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(20,40,60,.25);color:var(--ink)}
+dialog#refDlg::backdrop{background:rgba(20,32,45,.45)}
+#rfForm{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+.rfh{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 20px;border-bottom:1px solid var(--line)}.rfh h2{flex:1;margin:0;font-size:1.125rem;display:flex;align-items:center;gap:8px}.rfh h2 .ic{width:22px;height:22px;color:var(--olive)}
+.rfb{padding:14px 20px 18px;overflow:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.rfb .f{grid-column:span 3}.rfb .f.s6{grid-column:span 6}.rfb .f.s2{grid-column:span 2}.rfb .f.s4{grid-column:span 4}
+.rfb .sub-h{grid-column:span 6;margin:4px 0 -4px}
+.rfb .f em{font-style:normal;font-weight:400;color:var(--muted);font-size:.8125rem}
+.rftypes{grid-column:span 6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rftypes label{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.rftypes input{position:absolute;opacity:0;pointer-events:none}
+.rftypes b{font-size:1rem}.rftypes small{color:var(--muted);font-size:.8125rem}
+.rftypes label:has(input:checked){border-color:var(--olive);background:var(--olive-50);box-shadow:0 0 0 2px var(--olive-100)}
+.rftypes label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.rftypes label:has(input:focus-visible){outline:2px solid var(--olive);outline-offset:2px}
+.rfdays,.rfqs{display:flex;flex-wrap:wrap;gap:6px}
+.rfdays label,.rfqs button{border:1px solid var(--line);border-radius:99px;min-width:44px;height:38px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;color:var(--ink-2);cursor:pointer;background:#fff;font:inherit;font-size:.875rem}
+.rfdays input{position:absolute;opacity:0;pointer-events:none}
+.rftypes input,.rfdays input,.f .rfdays input{width:1px!important;height:1px!important;padding:0;border:0}
+.rfdays label{position:relative}
+.rfdays label:has(input:checked){background:var(--olive-600);border-color:var(--olive-600);color:#fff}
+.rfnote{grid-column:span 6;font-size:.875rem;color:var(--warn-ink);background:var(--warn-bg);border-radius:10px;padding:8px 12px;display:flex;gap:8px;align-items:flex-start}.rfnote .ic{flex:none;width:16px;height:16px;margin-top:3px}
+.rfb .f.err input{border-color:#D98A7A;box-shadow:0 0 0 3px #F6DDD6}
+.rff{display:flex;gap:8px;justify-content:flex-end;padding:12px 20px;border-top:1px solid var(--line)}
+#refPrint{display:none}
+@media(max-width:640px){.rfl li{grid-template-columns:auto minmax(0,1fr)}.rfl .rfs{grid-column:2;justify-self:start}.rfa .btn{height:34px;padding:0 10px}.rfb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px 14px;overflow-x:hidden}.rfb .f{min-width:0}.rfb .f input{min-width:0}.rfdays{gap:4px}.rfdays label{min-width:0;flex:1;padding:0 4px}.rfb .f,.rfb .f.s4{grid-column:span 2}.rfb .f.s2{grid-column:span 1}.rfb .sub-h,.rftypes,.rfnote,.rfb .f.s6{grid-column:span 2}.rftypes{grid-template-columns:1fr}.rff .btn{flex:1}}
+@media print{body.prref>*:not(#refPrint){display:none!important}body.prref #refPrint{display:block!important}
+  #refPrint{font-family:'Sarabun',sans-serif;color:#000;font-size:16px;line-height:1.55}
+  #refPrint h1{font-size:19px;text-align:center;margin:0 0 4px}#refPrint .c{text-align:center;margin:0 0 14px}
+  #refPrint table{width:100%;border-collapse:collapse;margin:8px 0}#refPrint td{border:1px solid #999;padding:6px 8px;vertical-align:top}#refPrint td.k{width:32%;background:#f3f3f3}
+  #refPrint .sg{display:flex;justify-content:flex-end;margin-top:36px}#refPrint .sg div{text-align:center;min-width:260px}
+  #refPrint .pf{margin-top:22px;font-size:13px;color:#555}
+  @page{size:A4;margin:16mm}}
+
+.legend .lgb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;cursor:pointer;border-radius:8px;padding:2px 6px;margin:-2px -2px}.legend .lgb:hover{background:var(--olive-50)}.legend .lgb[aria-pressed="true"]{background:var(--olive-100);font-weight:600}.legend .lgb:focus-visible{outline:3px solid var(--lime)}
+/*mob59*/@media(max-width:640px){nav.gnav a{padding:0 7px!important}}nav.gnav.mr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}nav.gnav.ml{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 32px),transparent)}nav.gnav.ml.mr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}@media(min-width:768px) and (max-width:1023px){.tools .search{flex:1 1 100%}.tools .fstate{margin-left:auto}}
+/*flow61*/.rxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rxg .f{grid-column:auto}.rxg .f input{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:1rem;color:var(--ink);width:100%}.rxg .f input[hidden]{display:none}.rxg .f input:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-100)}.rxn{margin:10px 0 0;font-size:.875rem;color:var(--muted)}@media(max-width:560px){.rxg{grid-template-columns:1fr}}
+
+/*hcode65*/.f.s1{grid-column:span 1}.f.s3c{grid-column:span 3}.f.s1 input{padding:0 8px;text-align:center}@media(max-width:767px){.f.s3c{grid-column:span 2}}
+/*gutter67*/html:not(.inframe):not(.embed){scrollbar-gutter:stable}
+/*rxpad69*/#rxW{padding:0 16px 16px}@media(max-width:767px){#rxW{padding:0 14px 14px}}
+/*ds68 กฎกลาง: ปุ่มและช่องกรอกขนาดเท่ากันทุกหน้า*/
+:root{--ctl-h:44px;--ctl-r:12px}
+.btn{height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:600!important;line-height:1.2}
+.btn.icon{width:var(--ctl-h)!important;min-width:var(--ctl-h)!important;padding:0!important}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn[aria-busy="true"]{pointer-events:none;opacity:.7}
+.btn.danger{color:#A33A2B;border-color:#E8C3B8;background:#fff}
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]):not([type=color]):not(.wi input):not(td input),select:not(td select){height:var(--ctl-h)!important;min-height:var(--ctl-h);border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:500}
+.wi:not(.hctw){height:var(--ctl-h)!important;border-radius:var(--ctl-r)!important}
+.wi:not(.hctw) input{font-size:1rem!important}
+textarea{border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:400}
+button.dp{min-height:var(--ctl-h);border-radius:var(--ctl-r)!important;font-size:1rem}
+.chip,.fchip{min-height:40px!important;height:auto!important;border-radius:999px!important;font-size:.9375rem!important;font-weight:600!important}
+/*sheet70 มือถือ: ป๊อปอัปเด้งขึ้นจากด้านล่าง*/
+@media(max-width:767px){.drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-height:94dvh!important;height:auto;border-radius:20px 20px 0 0!important;overflow:hidden;transform:translateY(100%)!important;visibility:hidden;box-shadow:0 -12px 40px rgba(20,30,45,.22)!important;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s!important}
+.drawer.on{transform:none!important;visibility:visible;transition:transform .26s cubic-bezier(.2,.8,.2,1)!important}
+.drawer>.db,.drawer .db{min-height:0}
+.drawer::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(31,41,51,.18);z-index:2}}
+/*rsp70 ตารางบนมือถือ/iPad เป็นการ์ด ไม่ล้นจอ*/
+@media(max-width:767px){table.rsp,table.rsp>tbody,table.rsp>tfoot{display:block;width:100%!important;min-width:0!important}
+table.rsp>thead{display:none}
+table.rsp>tbody>tr,table.rsp>tfoot>tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fff}
+table.rsp>tbody>tr:nth-child(even){background:#FAFBFC}
+table.rsp>tfoot>tr{background:var(--olive-50,#EEF4FA);font-weight:700}
+table.rsp>*>tr>td,table.rsp>*>tr>th{display:block;padding:0!important;border:0!important;text-align:left!important;white-space:normal!important;min-width:0!important;width:auto!important;position:static!important;background:none!important;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.rsp>*>tr>[data-l]:not(.rsp-t)::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:500;color:var(--muted,#6B7785);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.rsp>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-size:1rem;font-weight:700}
+table.rsp>*>tr>[colspan]{grid-column:1/-1}
+table.rsp>*>tr>[data-l=""]::before,table.rsp>*>tr>.rsp-e{display:none}
+.tblwrap:has(>table.rsp),div:has(>table.rsp){overflow:visible!important}}
+@media(min-width:768px) and (max-width:1023px){table.rsp-md,table.rsp-md>tbody,table.rsp-md>tfoot{display:block;width:100%!important;min-width:0!important}
+table.rsp-md>thead{display:none}
+table.rsp-md>tbody>tr,table.rsp-md>tfoot>tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 16px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff}
+table.rsp-md>tbody>tr:nth-child(even){background:#FAFBFC}
+table.rsp-md>*>tr>td,table.rsp-md>*>tr>th{display:block;padding:0!important;border:0!important;text-align:left!important;white-space:normal!important;min-width:0!important;width:auto!important;position:static!important;background:none!important;font-variant-numeric:tabular-nums}
+table.rsp-md>*>tr>[data-l]:not(.rsp-t)::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:500;color:var(--muted,#6B7785)}
+table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
+.tblwrap:has(>table.rsp-md),div:has(>table.rsp-md){overflow:visible!important}}
+@media(max-width:767px){.card>h2:has(>.note){flex-wrap:wrap;row-gap:2px}.card>h2>.note{order:9;flex-basis:100%;margin-left:0!important;white-space:normal}}
+/*cols71 เวชระเบียนจอกว้าง: 2 คอลัมน์สมดุล เปิดทุกหัวข้อ*/
+@media(min-width:1100px){.db:has(>#s-main){display:block!important;column-count:2;column-gap:16px;column-fill:balance}
+.db:has(>#s-main)>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 12px!important;width:100%}
+.db:has(>#s-main)>.alert{column-span:all}
+.db:has(>#s-main)>details.sec>summary{cursor:default}
+.db:has(>#s-main)>details.sec>summary .chev,.db:has(>#s-main)>details.sec>summary>svg:last-child{display:none}}
+/*space72 ระยะห่างเวชระเบียนให้สม่ำเสมอ*/
+.db>.sec{margin-bottom:16px!important}
+.db:has(>#s-main)>*{margin-bottom:16px!important}
+.sec>summary,.sec>.sh{padding:16px!important}
+.sec>.fields,.sec>.hdw,.sec>#rxW{padding:0 16px 16px!important}
+.sec .fields{row-gap:12px!important}
+.fields>.sub-h{margin-top:12px!important;margin-bottom:0!important}
+.fields>.sub-h:first-child{margin-top:0!important}
+.rxn{margin:16px 0 0!important;line-height:1.65!important;font-size:.875rem}
+.hdw .hdn,.hdw p{line-height:1.65}
+.sec .sum{padding-right:0}
+.hdt{width:100%;border-collapse:collapse}.hdt th,.hdt td{padding:8px 10px!important;white-space:nowrap}
+.hdt th.n,.hdt td.n{min-width:64px;text-align:right}.hdt th:first-child,.hdt td:first-child{padding-left:0!important}.hdt th:last-child,.hdt td:last-child{padding-right:0!important;text-align:right}
+.sec>.hdw>:first-child,.sec>#rxW>:first-child{margin-top:0!important}
+/*end73*/@media(min-width:768px){#form.w71{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;column-count:auto;align-items:stretch;align-content:start}
+#form.w71>.alert{grid-column:1/-1;margin:0 0 16px!important}
+#form.w71>.c71{display:flex;flex-direction:column;gap:16px;min-width:0}
+#form.w71 .c71>.sec{margin:0!important}
+#form.w71{align-items:start!important}#form.w71 .c71>.sec:last-child{flex:none}
+#form.w71 details.sec>summary{cursor:default}#form.w71 details.sec>summary .chev{display:none}}
+/*all74*/details.sec>summary{cursor:default}details.sec>summary .chev{display:none}
+/*cq74 คอลัมน์แคบ (iPad): ช่องกรอกเรียง 2 ช่องต่อแถวเหมือนมือถือ*/
+#form.w71 .sec{container-type:inline-size}
+@container (max-width:460px){.fields{grid-template-columns:1fr 1fr!important;grid-auto-flow:dense}
+.fields>.f,.fields>.f.s2,.fields>.f.s3,.fields>.f.s3c,.fields>.f.s4,.fields>.f.s6,.fields>.cardrow{grid-column:span 2!important}
+.fields>.f.half,.fields>.f.s1{grid-column:span 1!important}
+.fields>.sub-h,.fields>.status{grid-column:span 2!important}
+.sec>summary{white-space:normal!important}.sec .sum{max-width:45%!important}}
+/*note75 การ์ดจบหลังช่องหมายเหตุ เว้นล่าง 20px*/#s-status>.fields{padding-bottom:20px!important}#s-status textarea{min-height:88px;resize:vertical}
+</style><script>/*cols71*/function W71(){return true}/*all74 เปิดทุกหัวข้อทุกจอ*/
+function WC74(){return matchMedia('(min-width:768px)').matches}
+
+document.addEventListener('toggle',e=>{const d=e.target;if(W71()&&d.matches&&d.matches('details.sec')&&!d.open)d.open=true},true);
+matchMedia('(min-width:1100px)').addEventListener('change',q=>{if(q.matches)document.querySelectorAll('details.sec').forEach(d=>d.open=true);lay71()});
+/*end73 จอกว้าง: 2 คอลัมน์ การ์ดท้ายยาวจบตรงกัน*/
+function lay71(){const f=document.getElementById('form');if(!f)return;const L=['s-main','s-contact','s-ec'],R=['s-rx','s-hd','s-ref','s-status'];let a=f.querySelector(':scope>.c71a'),b=f.querySelector(':scope>.c71b');
+  if(WC74()){if(!a){a=document.createElement('div');a.className='c71 c71a';b=document.createElement('div');b.className='c71 c71b';f.append(a,b)}L.forEach(i=>{const e=document.getElementById(i);if(e)a.append(e)});R.forEach(i=>{const e=document.getElementById(i);if(e)b.append(e)});f.classList.add('w71')}
+  else if(a){[...L,...R].forEach(i=>{const e=document.getElementById(i);if(e)f.insertBefore(e,a)});a.remove();b.remove();f.classList.remove('w71')}}
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('details.sec').forEach(d=>d.open=true);lay71()});matchMedia('(min-width:768px)').addEventListener('change',lay71);addEventListener('resize',()=>{const f=document.getElementById('form');if(f&&WC74()!==f.classList.contains('w71'))lay71()});</script>
+
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M5 16.5c.6-1.3 1.7-2 3-2s2.4.7 3 2M14 10h5M14 13.5h4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-toggle" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="16" cy="12" r="2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-hdd" viewBox="0 0 24 24"><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 17h.01M10 17h.01M5.5 13 8 4h8l2.5 9"/></symbol>
+  <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+</svg>
+
+<!-- ===== rail (PC/iPad) ===== -->
+<nav class="rail" aria-label="เมนูหลัก">
+  <div class="logo" title="มียา.com · ระบบบันทึกฟอกเลือด"><img src="meya-logo.png" alt="มียา.com"></div>
+  <a href="hd-today-prototype.html"><svg class="ic"><use href="#i-drop"/></svg>คิวฟอก</a>
+  <a href="#" aria-current="page"><svg class="ic"><use href="#i-users"/></svg>คนไข้</a>
+  <a href="hd-report-prototype.html"><svg class="ic"><use href="#i-chart"/></svg>รายงาน</a>
+  <a href="hd-stock-prototype.html"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>สต็อก</a>
+  <a href="hd-settings-prototype.html"><svg class="ic"><use href="#i-sliders"/></svg>ตั้งค่า</a>
+  <a href="hd-admin-prototype.html"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>แอดมิน</a>
+  <div class="spacer"></div>
+  <div class="store" title="ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น"><svg class="ic"><use href="#i-hdd"/></svg>เก็บใน<br>เครื่องนี้</div>
+</nav>
+
+<div class="app">
+  <header class="top">
+    <h1>คนไข้</h1>
+    <nav class="seg" aria-label="หน้าย่อย">
+      <a href="hd-patients-prototype.html" aria-current="page">เวชระเบียน</a>
+      <a href="hd-qi-prototype.html">ตัวชี้วัด</a>
+      <a href="#" data-soon>ประวัติฟอก</a>
+    </nav>
+    <div class="grow"></div>
+    <span class="proto" title="ข้อมูลฟอกล่าสุด 11 พ.ย. 2569 · การบันทึกในหน้านี้ไม่เก็บจริง">ต้นแบบ · ข้อมูลถึง 11 พ.ย. 2569</span>
+    <div class="menuwrap">
+      <button class="btn icon ghost" type="button" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-label="เมนูเพิ่มเติม"><svg class="ic"><use href="#i-more"/></svg></button>
+      <div class="menu" id="moreMenu" role="menu" hidden>
+        <button role="menuitem" data-soon><svg class="ic"><use href="#i-up"/></svg><span>นำเข้า Excel<small>เพิ่มคนไข้หลายคนพร้อมกัน</small></span></button>
+        <button role="menuitem" data-soon><svg class="ic"><use href="#i-file"/></svg><span>ไฟล์ตัวอย่าง (Template)</span></button>
+        <button role="menuitem" data-soon><svg class="ic"><use href="#i-dl"/></svg><span>ส่งออก Excel</span></button>
+        <hr>
+        <button role="menuitem" data-soon><svg class="ic"><use href="#i-pill"/></svg><span>รายการยา EPO<small>ย้ายไปอยู่ใน ตั้งค่า</small></span></button>
+        <button role="menuitem" data-soon><svg class="ic"><use href="#i-steth"/></svg><span>รายชื่อแพทย์<small>ย้ายไปอยู่ใน ตั้งค่า</small></span></button>
+      </div>
+    </div>
+    <button class="btn primary" type="button" id="newBtn" aria-label="เพิ่มคนไข้ใหม่"><svg class="ic"><use href="#i-plus"/></svg><span class="newtxt">คนไข้ใหม่</span></button>
+  </header>
+
+  <main>
+    <nav class="seg phone-seg" aria-label="หน้าย่อย">
+      <a href="hd-patients-prototype.html" aria-current="page">เวชระเบียน</a>
+      <a href="hd-qi-prototype.html">ตัวชี้วัด</a>
+      <a href="#" data-soon>ประวัติ</a>
+    </nav>
+
+    <section class="kpis" aria-label="สรุป">
+      <button class="kpi" type="button" data-kpi="all" aria-pressed="false">
+        <span class="lbl"><svg class="ic"><use href="#i-users"/></svg>ใช้งานอยู่</span>
+        <span class="val" id="kActive">0<small>คน</small></span>
+        <span class="sub" id="kActiveSub"></span>
+      </button>
+      <button class="kpi warn" type="button" data-kpi="incomplete" aria-pressed="false">
+        <span class="lbl"><svg class="ic"><use href="#i-warn"/></svg>ข้อมูลไม่ครบ</span>
+        <span class="val" id="kInc">0<small>คน</small></span>
+        <span class="sub">กดเพื่อดูรายชื่อ</span>
+      </button>
+      <button class="kpi warn" type="button" data-kpi="absent" aria-pressed="false">
+        <span class="lbl"><svg class="ic"><use href="#i-clock"/></svg>ไม่มาฟอก &gt; 7 วัน</span>
+        <span class="val" id="kAbs">0<small>คน</small></span>
+        <span class="sub">กดเพื่อดูรายชื่อ</span>
+      </button>
+      <div class="kpi mix" role="group" aria-label="สัดส่วนสิทธิ์" style="cursor:default">
+        <span class="lbl"><svg class="ic"><use href="#i-shield"/></svg>สิทธิ์ที่ใช้</span>
+        <div class="bar" id="kBar"></div>
+        <div class="legend" id="kLegend"></div>
+      </div>
+    </section>
+
+    <div class="tools">
+      <label class="search"><span class="sr">ค้นหา</span><svg class="ic"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="ค้นหา HN · ชื่อ · เลขบัตร" autocomplete="off"><kbd>/</kbd></label>
+      <div class="chips" id="chips" role="group" aria-label="กรองสิทธิ์"></div>
+      <div class="fstate">
+        <span id="flagPill"></span>
+        <select id="fActive" aria-label="สถานะ"><option value="1">ใช้งานอยู่</option><option value="0">ปิดใช้งาน</option><option value="">ทั้งหมด</option></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead><tr>
+          <th style="width:28px"><span class="sr">สถานะ</span></th><th>HN</th><th>ชื่อ-สกุล</th><th>สิทธิ์</th><th>ยา EPO</th><th class="col-doc">แพทย์</th><th>ฟอกล่าสุด</th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="pager" id="pager"></div>
+    </div>
+    <div class="hint"><span><span class="dot ok"></span> ครบ</span><span><span class="dot warn"></span> ข้อมูลไม่ครบ</span><span><span class="dot off"></span> ปิดใช้งาน</span></div>
+  </main>
+</div>
+
+<!-- bottom nav (phone) -->
+<nav class="bnav" aria-label="เมนูหลัก">
+  <a href="hd-today-prototype.html"><svg class="ic"><use href="#i-drop"/></svg>คิวฟอก</a>
+  <a href="#" aria-current="page"><svg class="ic"><use href="#i-users"/></svg>คนไข้</a>
+  <a href="hd-report-prototype.html"><svg class="ic"><use href="#i-chart"/></svg>รายงาน</a>
+  <a href="hd-stock-prototype.html"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>สต็อก</a>
+  <a href="hd-settings-prototype.html"><svg class="ic"><use href="#i-sliders"/></svg>ตั้งค่า</a>
+  <a href="hd-admin-prototype.html"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>แอดมิน</a>
+</nav>
+
+<!-- shortcut help -->
+<div class="keys menuwrap">
+  <button class="btn icon" type="button" id="keysBtn" aria-label="ปุ่มลัดคีย์บอร์ด" aria-expanded="false"><svg class="ic"><use href="#i-kbd"/></svg></button>
+  <div class="menu" id="keysMenu" hidden>
+    <dl>
+      <dt><kbd>/</kbd></dt><dd style="margin:0">ค้นหา</dd>
+      <dt><kbd>N</kbd></dt><dd style="margin:0">คนไข้ใหม่</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd style="margin:0">หน้าก่อน / ถัดไป</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd style="margin:0">บันทึก</dd>
+      <dt><kbd>Esc</kbd></dt><dd style="margin:0">ปิด</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ===== drawer ===== -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="dh">
+    <div class="row1">
+      <div class="av" id="dAv"></div>
+      <div style="min-width:0">
+        <h2 id="dTitle"></h2>
+        <div class="meta" id="dMeta"></div>
+      </div>
+      <button class="btn icon ghost close" type="button" id="dClose" aria-label="ปิด"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="stats" id="dStats"></div>
+    <nav class="jump" id="jump" aria-label="ไปยังหัวข้อ">
+      <a href="#s-main" class="on">ข้อมูลหลัก</a>
+      <a href="#s-contact">ติดต่อ</a>
+      <a href="#s-ec">ฉุกเฉิน</a>
+      <a href="#s-hd">การฟอก</a>
+      <a href="#s-ref">ส่งตัว</a>
+      <a href="#s-status">สถานะ</a>
+    </nav>
+  </div>
+
+  <form class="db" id="form" novalidate>
+    <div class="alert" id="dAlert" hidden></div>
+
+    <section class="sec" id="s-main">
+      <div class="sh"><span class="shi"><svg class="ic"><use href="#i-user"/></svg></span>ข้อมูลหลัก</div>
+      <div class="fields">
+        <div class="cardrow"><button type="button" class="btn" id="pCard"><svg class="ic"><use href="#i-card"/></svg>อ่านบัตรประชาชน</button><span>เติมคำนำหน้า ชื่อ เลขบัตร และวันเกิดให้</span></div>
+        <label class="f s1 half">รหัส รพ.<input name="hcode" inputmode="numeric" maxlength="9" autocomplete="off"></label>
+        <label class="f s2 half"><span>HN <b class="req">*</b></span><input name="hn" inputmode="numeric" autocomplete="off"><span class="em">ใส่ HN</span></label>
+        <label class="f s3c">เลขบัตรประชาชน<input name="cid" inputmode="numeric" maxlength="17" placeholder="13 หลัก" autocomplete="off"></label>
+        <label class="f s2 half">คำนำหน้า<input name="prefix" list="dlPrefix" autocomplete="off"></label>
+        <label class="f s2"><span>ชื่อ <b class="req">*</b></span><input name="fname" autocomplete="off"><span class="em">ใส่ชื่อ</span></label>
+        <label class="f s2">นามสกุล<input name="lname" autocomplete="off"></label>
+        <label class="f s3">วันเกิด<input type="hidden" name="dob"><button type="button" class="dp" data-date="dob" aria-haspopup="dialog" aria-expanded="false"></button><span class="hn2" id="age"></span></label>
+        <div class="sub-h">การรักษา</div>
+        <label class="f s3"><span>สิทธิ์ <b class="req">*</b></span><select name="scheme"></select></label>
+        <label class="f s3">ยา EPO<select name="drug"></select></label>
+        <label class="f s6">แพทย์ประจำตัว<select name="doc"></select></label>
+      </div>
+    </section>
+
+    <details class="sec" id="s-contact">
+      <summary><span class="shi"><svg class="ic"><use href="#i-phone"/></svg></span>ติดต่อ<span class="sum" data-sum="contact"></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
+      <div class="fields">
+        <label class="f s6">เบอร์คนไข้<input name="phone" inputmode="tel" autocomplete="off"></label>
+      </div>
+    </details>
+
+    <details class="sec" id="s-ec">
+      <summary><span class="shi"><svg class="ic"><use href="#i-heart"/></svg></span>ผู้ติดต่อฉุกเฉิน<span class="sum" data-sum="ec"></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
+      <div class="fields">
+        <div class="sub-h">คนที่ 1</div>
+        <label class="f s2">ชื่อ<input name="ec1Name" autocomplete="off"></label>
+        <label class="f s2 half">ความสัมพันธ์<input name="ec1Rel" list="dlRel" autocomplete="off"></label>
+        <label class="f s2 half">เบอร์<input name="ec1Phone" inputmode="tel" autocomplete="off"></label>
+        <div class="sub-h">คนที่ 2</div>
+        <label class="f s2">ชื่อ<input name="ec2Name" autocomplete="off"></label>
+        <label class="f s2 half">ความสัมพันธ์<input name="ec2Rel" list="dlRel" autocomplete="off"></label>
+        <label class="f s2 half">เบอร์<input name="ec2Phone" inputmode="tel" autocomplete="off"></label>
+      </div>
+    </details>
+
+    <details class="sec" id="s-rx">
+      <summary><span class="shi"><svg class="ic"><use href="#i-drop"/></svg></span>ค่าตั้งต้นการฟอก (HD)<span class="sum" id="rxSum"></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
+      <div id="rxW"></div>
+    </details>
+
+    <details class="sec" id="s-hd">
+      <summary><span class="shi"><svg class="ic"><use href="#i-drop"/></svg></span>น้ำหนักและการฟอก<span class="sum" data-sum="hd"></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
+      <div class="hdw" id="hdW"></div>
+    </details>
+
+    <details class="sec" id="s-ref">
+      <summary><span class="shi"><svg class="ic"><use href="#i-file"/></svg></span>ใบส่งตัว (Refer)<span class="sum" data-sum="ref"></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
+      <div class="hdw" id="refW"></div>
+    </details>
+    <details class="sec" id="s-status">
+      <summary><span class="shi"><svg class="ic"><use href="#i-toggle"/></svg></span>สถานะและหมายเหตุ<span class="sum" data-sum="status"></span><svg class="ic chev"><use href="#i-down"/></svg></summary>
+      <div class="fields">
+        <div class="status" role="radiogroup" aria-label="สถานะ">
+          <label><input type="radio" name="status" value="active">ใช้งาน</label>
+          <label><input type="radio" name="status" value="inactive">ปิดใช้งาน</label>
+          <label><input type="radio" name="status" value="dead">เสียชีวิต</label>
+        </div>
+        <label class="f s3 death">วันที่เสียชีวิต<input type="hidden" name="deathDate"><button type="button" class="dp" data-date="deathDate" aria-haspopup="dialog" aria-expanded="false"></button></label>
+        <label class="f s3 death">สถานที่<input name="deathPlace" autocomplete="off"></label>
+        <label class="f s6 death">สาเหตุ<textarea name="deathCause" rows="2"></textarea></label>
+        <label class="f s6">หมายเหตุ<textarea name="note" rows="2"></textarea></label>
+      </div>
+    </details>
+  </form>
+
+  <div class="df">
+    <div class="menuwrap">
+      <button class="btn icon" type="button" id="dMoreBtn" aria-label="เพิ่มเติม" aria-expanded="false"><svg class="ic"><use href="#i-more"/></svg></button>
+      <div class="menu up" id="dMoreMenu" hidden>
+        <button type="button" data-soon><svg class="ic"><use href="#i-print"/></svg>พิมพ์ประวัติ</button>
+        <hr>
+        <button type="button" class="danger" id="dDelete"><svg class="ic"><use href="#i-trash"/></svg>ลบคนไข้</button>
+      </div>
+    </div>
+    <span class="dirty" id="dirty"><svg class="ic" style="width:16px;height:16px"><use href="#i-warn"/></svg>ยังไม่บันทึก</span>
+    <span class="grow"></span>
+    <button class="btn" type="button" id="dCancel">ปิด</button>
+    <button class="btn primary" type="button" id="dSave"><svg class="ic"><use href="#i-check"/></svg>บันทึก</button>
+  </div>
+</aside>
+
+<dialog id="refDlg" aria-labelledby="rfT"><form method="dialog" id="rfForm" novalidate>
+  <div class="rfh"><h2 id="rfT"><svg class="ic"><use href="#i-file"/></svg>ออกใบส่งตัว</h2><button class="btn icon ghost" type="button" id="rfX" aria-label="ปิด"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="rfb" id="rfB"></div>
+  <div class="rff"><button class="btn" type="button" id="rfCancel">ยกเลิก</button><button class="btn primary" type="button" id="rfSave"><svg class="ic"><use href="#i-check"/></svg>บันทึกใบส่งตัว</button></div>
+</form></dialog>
+<div id="refPrint" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span></span></div>
+
+<datalist id="dlPrefix"><option value="นาย"><option value="นาง"><option value="นางสาว"></datalist>
+<datalist id="dlRel"><option value="บุตร"><option value="สามี"><option value="ภรรยา"><option value="บิดา"><option value="มารดา"><option value="พี่"><option value="น้อง"><option value="ผู้ดูแล"></datalist>
+
+<script>
+/* ===== ข้อมูลจากไฟล์ Backup (เก็บในไฟล์นี้เท่านั้น ห้ามเผยแพร่) ===== */
+const DATA={"P": [{"id": 1, "hn": "043120009", "cid": "", "prefix": "นาย", "fname": "ชนาธิป", "lname": "จ้อยสำเภา", "dob": "", "scheme": "CASH", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 4, "total": 28}, {"id": 2, "hn": "044030009", "cid": "", "prefix": "น.ส.", "fname": "ศิริพร", "lname": "สุกใส", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 5, "total": 132}, {"id": 3, "hn": "044101616", "cid": "", "prefix": "นาย", "fname": "วรวัฒน์", "lname": "บางพระ", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 5, "total": 131}, {"id": 4, "hn": "045041112", "cid": "", "prefix": "นาย", "fname": "ณัฐ", "lname": "ทองอยู่", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 4, "total": 9}, {"id": 5, "hn": "045100085", "cid": "", "prefix": "นาย", "fname": "มานะ", "lname": "จันทร์ฉวี", "dob": "", "scheme": "COCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 5, "total": 117}, {"id": 6, "hn": "045101291", "cid": "", "prefix": "นาย", "fname": "วิเชียร", "lname": "อ้นเปรม", "dob": "", "scheme": "CASH", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 3, "month": 2, "total": 2}, {"id": 7, "hn": "046020750", "cid": "", "prefix": "นาย", "fname": "ชนะกร", "lname": "มิ่งศิริ", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 1, "month": 4, "total": 32}, {"id": 8, "hn": "046110657", "cid": "", "prefix": "นาง", "fname": "นิภา", "lname": "พัฒนา", "dob": "", "scheme": "COCD", "drug": 1, "doc": 4, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 5, "total": 93}, {"id": 9, "hn": "047011326", "cid": "", "prefix": "นาง", "fname": "วารี", "lname": "พรงาม", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 112, "month": 0, "total": 58}, {"id": 10, "hn": "049041777", "cid": "", "prefix": "นาย", "fname": "วัลลภ", "lname": "จั่นพา", "dob": "", "scheme": "CASH", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 4, "total": 11}, {"id": 11, "hn": "049082017", "cid": "", "prefix": "นาย", "fname": "สมพล", "lname": "เก๊อะเจริญ", "dob": "", "scheme": "CASH", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 306, "month": 0, "total": 2}, {"id": 12, "hn": "098040293", "cid": "", "prefix": "นาย", "fname": "เนตร", "lname": "แสงวัฒน์", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 3, "month": 3, "total": 91}, {"id": 13, "hn": "099090586", "cid": "", "prefix": "นาง", "fname": "บุญเลี้ยง", "lname": "ทองมาลัย", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 1, "month": 3, "total": 93}, {"id": 14, "hn": "099100211", "cid": "", "prefix": "นางสาว", "fname": "จารุวรรณ์", "lname": "เมืองสำนัก", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 3, "month": 3, "total": 10}, {"id": 15, "hn": "511200819", "cid": "", "prefix": "น.ส.", "fname": "พรพักตร์", "lname": "เดชฤทธิชัย", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 5, "total": 134}, {"id": 16, "hn": "521200372", "cid": "", "prefix": "น.ส.", "fname": "MR.TAKEHITO", "lname": "HORIKOSHI", "dob": "", "scheme": "CASH", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 2, "month": 2, "total": 31}, {"id": 17, "hn": "530100758", "cid": "", "prefix": "นาง", "fname": "ศิราณี", "lname": "จินดาวัลย์", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 2, "month": 3, "total": 91}, {"id": 18, "hn": "530600591", "cid": "", "prefix": "นาย", "fname": "นาวิน", "lname": "ไพเราะ", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 3, "month": 3, "total": 94}, {"id": 19, "hn": "540100447", "cid": "", "prefix": "นาย", "fname": "จิรวัฒน์", "lname": "วงษ์แก้ว", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 5, "total": 121}, {"id": 20, "hn": "540300381", "cid": "", "prefix": "น.ส.", "fname": "บุญเหลือ", "lname": "แตงกระโทก", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 4, "total": 89}, {"id": 21, "hn": "550501261", "cid": "", "prefix": "นาย", "fname": "ไกรวัลย์", "lname": "ดำดง", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 250, "month": 0, "total": 24}, {"id": 22, "hn": "560300244", "cid": "", "prefix": "นาย", "fname": "วิรุฬห์", "lname": "เรืองฤทธิ์", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 1, "month": 4, "total": 91}, {"id": 23, "hn": "561000770", "cid": "", "prefix": "นาย", "fname": "พงษ์พันธ์", "lname": "นันท์โพธิเดช", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 3, "month": 3, "total": 91}, {"id": 24, "hn": "580400585", "cid": "", "prefix": "นาย", "fname": "ศิริศักดิ์", "lname": "เนตรอำพร", "dob": "", "scheme": "CASH", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 282, "month": 0, "total": 5}, {"id": 25, "hn": "580600211", "cid": "", "prefix": "นาย", "fname": "นิรันดร์", "lname": "จิตร์สุข", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 3, "month": 3, "total": 90}, {"id": 26, "hn": "580800789", "cid": "", "prefix": "นางสาว", "fname": "นริศดี", "lname": "แซ่เฮง", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 4, "total": 105}, {"id": 27, "hn": "580900572", "cid": "", "prefix": "นาย", "fname": "อนนท์", "lname": "บุราณ", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 1, "month": 5, "total": 91}, {"id": 28, "hn": "590301454", "cid": "", "prefix": "นาง", "fname": "สิรินดา", "lname": "ลือลั่น", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 3, "month": 3, "total": 89}, {"id": 29, "hn": "600100811", "cid": "", "prefix": "นาย", "fname": "สกลวรรณ", "lname": "ไตรพิษ", "dob": "", "scheme": "SOCD", "drug": 0, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 19, "month": 0, "total": 6}, {"id": 30, "hn": "600501023", "cid": "", "prefix": "นาง", "fname": "นิตยา", "lname": "ชอบดี", "dob": "", "scheme": "COCD", "drug": 1, "doc": 3, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 185, "month": 0, "total": 49}, {"id": 31, "hn": "620100805", "cid": "", "prefix": "นาย", "fname": "พันธ์ลพ", "lname": "จินกาง", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 5, "total": 47}, {"id": 32, "hn": "621100579", "cid": "", "prefix": "นาย", "fname": "พรเทพ", "lname": "วงษ์วิลา", "dob": "", "scheme": "CASH", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 122, "month": 0, "total": 2}, {"id": 33, "hn": "640200496", "cid": "", "prefix": "นาย", "fname": "จรัส", "lname": "วงษ์เทพ", "dob": "", "scheme": "SOCD", "drug": 0, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 40, "month": 0, "total": 6}, {"id": 34, "hn": "641000700", "cid": "", "prefix": "นาย", "fname": "ฐาณุพงศ์", "lname": "นุชเทียน", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 2, "month": 3, "total": 89}, {"id": 35, "hn": "650400752", "cid": "", "prefix": "นาย", "fname": "พรชัย", "lname": "นาคเงิน", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 2, "month": 3, "total": 89}, {"id": 36, "hn": "650401921", "cid": "", "prefix": "นาย", "fname": "วสันต์", "lname": "กระบัตรทอง", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 115, "month": 0, "total": 32}, {"id": 37, "hn": "650900705", "cid": "", "prefix": "นาง", "fname": "วันเพ็ญ", "lname": "ขำใบ", "dob": "", "scheme": "CASH", "drug": 0, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 63, "month": 0, "total": 1}, {"id": 38, "hn": "660301148", "cid": "", "prefix": "นางสาว", "fname": "ธีราพร", "lname": "สรวมศิริ", "dob": "", "scheme": "CASH", "drug": 0, "doc": 2, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 4, "total": 5}, {"id": 39, "hn": "660700139", "cid": "", "prefix": "นาง", "fname": "นที", "lname": "บัณฑกุล", "dob": "", "scheme": "COCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 1, "month": 5, "total": 115}, {"id": 40, "hn": "670301418", "cid": "", "prefix": "น.ส.", "fname": "สุดารัตน์", "lname": "นคลังสุ", "dob": "", "scheme": "CASH", "drug": 0, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 0, "month": 4, "total": 5}, {"id": 41, "hn": "670400746", "cid": "", "prefix": "น.ส.", "fname": "ปริณดา", "lname": "ฟุ้งพิมาย", "dob": "", "scheme": "SOCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 2, "month": 3, "total": 81}, {"id": 42, "hn": "690501049", "cid": "", "prefix": "นาง", "fname": "เทวี", "lname": "สมบัติพล", "dob": "", "scheme": "COCD", "drug": 1, "doc": 1, "phone": "", "ec1Name": "", "ec1Rel": "", "ec1Phone": "", "ec2Name": "", "ec2Rel": "", "ec2Phone": "", "status": "active", "note": "", "deathDate": "", "deathPlace": "", "deathCause": "", "lastDays": 159, "month": 0, "total": 9}], "DOCS": ["— ยังไม่ระบุ —", "นัฐวุฒิ อังคณาวิศัลย์", "ปิยะวัฒน์ คัจฉวารี", "สราพร มัทยาท", "พงศักดิ์"], "DRUGS": ["— ไม่ใช้ —", "Hemax 4000"], "ref": [2026, 10, 11], "refLabel": "11 พ.ย. 2569", "monLabel": "พ.ย."};
+const SCHEMES={SOCD:{n:'ปกส.',c:'#1E4F7E'},COCD:{n:'ขรก.',c:'#2E74B5'},UC:{n:'สปสช.',c:'#6FA3D6'},CASH:{n:'เงินสด',c:'#A9C8E8'},OTHER:{n:'อื่นๆ',c:'#7A6F9B'}};
+const DRUGS=DATA.DRUGS,DOCS=DATA.DOCS,TODAY=new Date(...DATA.ref),MON=DATA.monLabel;
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+let P=DATA.P;
+const missing=p=>{const m=[];if(!p.cid)m.push(['เลขบัตร','s-main']);if(!p.phone)m.push(['เบอร์คนไข้','s-contact']);if(!p.ec1Name||!p.ec1Phone)m.push(['ผู้ติดต่อฉุกเฉิน','s-ec']);return m};
+const age=dob=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dob||'');if(!m)return '';const y=+m[3]-543;let a=TODAY.getFullYear()-y;if(TODAY.getMonth()+1<+m[2]||(TODAY.getMonth()+1==+m[2]&&TODAY.getDate()<+m[1]))a--;return a>0&&a<130?a:''};
+const MONS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const rel=d=>{if(d==null)return 'ยังไม่มีประวัติ';const t=new Date(TODAY);t.setDate(t.getDate()-d);return `${t.getDate()} ${MONS[t.getMonth()]}`+(t.getFullYear()!==TODAY.getFullYear()?` ${t.getFullYear()+543}`:'')};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===== state ===== */
+const S={q:'',scheme:'',flag:'',active:'1',page:1,per:12};
+{const h0=location.hash.slice(1);if(h0==='absent'||h0==='incomplete')S.flag=h0}
+const isPhone=()=>matchMedia('(max-width:767px)').matches;
+
+function filtered(){
+  const q=S.q.trim().toLowerCase().replace(/-/g,'');
+  return P.filter(p=>{
+    if(S.active==='1'&&p.status!=='active')return false;
+    if(S.active==='0'&&p.status==='active')return false;
+    if(S.scheme&&p.scheme!==S.scheme)return false;
+    if(S.flag==='incomplete'&&!missing(p).length)return false;
+    if(S.flag==='absent'&&!(p.status==='active'&&(p.lastDays==null||p.lastDays>7)))return false;
+    if(q){const hay=(p.hn+p.prefix+p.fname+' '+p.lname+p.cid.replace(/-/g,'')).toLowerCase();if(!hay.includes(q))return false}
+    return true});
+}
+
+function renderKpi(){
+  const act=P.filter(p=>p.status==='active');
+  $('#kActive').innerHTML=`${act.length}<small>คน</small>`;
+  $('#kActiveSub').textContent=`ฟอก ${MON} ${act.reduce((s,p)=>s+p.month,0)} ครั้ง`;
+  $('#kInc').innerHTML=`${act.filter(p=>missing(p).length).length}<small>คน</small>`;
+  $('#kAbs').innerHTML=`${act.filter(p=>p.lastDays==null||p.lastDays>7).length}<small>คน</small>`;
+  const cnt=k=>act.filter(p=>p.scheme===k).length;
+  $('#kBar').innerHTML=Object.keys(SCHEMES).map(k=>`<i style="width:${cnt(k)/act.length*100}%;background:${SCHEMES[k].c}" title="${SCHEMES[k].n} ${cnt(k)}"></i>`).join('');
+  $('#kLegend').innerHTML=Object.keys(SCHEMES).filter(k=>cnt(k)).map(k=>`<button type="button" class="lgb" data-ls="${k}" aria-pressed="${S.scheme===k&&S.active==='1'&&!S.flag&&!S.q}" title="กดเพื่อดูรายชื่อ"><b style="background:${SCHEMES[k].c}"></b>${SCHEMES[k].n} ${cnt(k)}</button>`).join('');
+  $$('.kpi[data-kpi]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.kpi==='all'&&!S.flag&&!S.scheme&&!S.q&&S.active==='1')||b.dataset.kpi===S.flag)));
+}
+function renderChips(){
+  const base=P.filter(p=>S.active===''||(S.active==='1')===(p.status==='active'));
+  $('#chips').innerHTML=[['','ทั้งหมด',base.length],...Object.keys(SCHEMES).map(k=>[k,SCHEMES[k].n,base.filter(p=>p.scheme===k).length]).filter(x=>x[2]||S.scheme===x[0])]
+    .map(([k,n,c])=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${S.scheme===k}">${n}<span class="n">${c}</span></button>`).join('');
+  $('#flagPill').innerHTML=S.flag?`<span class="active-filter">${S.flag==='incomplete'?'ข้อมูลไม่ครบ':'ไม่มาฟอก > 7 วัน'}<button type="button" id="clearFlag" aria-label="ล้างตัวกรอง">${ic('x')}</button></span>`:'';
+}
+function renderRows(){
+  const list=filtered(),pages=Math.max(1,Math.ceil(list.length/S.per));
+  S.page=Math.min(S.page,pages);
+  const slice=list.slice((S.page-1)*S.per,S.page*S.per);
+  $('#rows').innerHTML=slice.length?slice.map(p=>{
+    const m=missing(p),st=p.status!=='active'?'off':m.length?'warn':'ok';
+    const stT=st==='off'?'ปิดใช้งาน':st==='warn'?'ขาด: '+m.map(x=>x[0]).join(', '):'ข้อมูลครบ';
+    const late=p.status==='active'&&(p.lastDays==null||p.lastDays>7);
+    return `<tr tabindex="0" data-id="${p.id}">
+      <td class="st"><span class="dot ${st}" title="${stT}"></span><span class="sr">${stT}</span></td>
+      <td class="hn">${p.hn}</td>
+      <td class="nmcell"><div class="nm">${esc(p.prefix+p.fname)} ${esc(p.lname)}<small>${age(p.dob)?age(p.dob)+' ปี':''}${p.cid?' · '+p.cid:''}</small></div></td>
+      <td class="col-sch"><span class="badge s-${p.scheme}">${SCHEMES[p.scheme].n}</span></td>
+      <td class="col-drug">${p.drug?esc(DRUGS[p.drug]):'<span style="color:var(--muted)">—</span>'}</td>
+      <td class="col-doc">${esc(DOCS[p.doc])}</td>
+      <td class="col-last"><span class="last ${late?'late':''}">${rel(p.lastDays)}</span></td>
+      <td class="mcell"><span>HN ${p.hn}</span><span class="badge s-${p.scheme}">${SCHEMES[p.scheme].n}</span><span class="last ${late?'late':''}">${rel(p.lastDays)}</span></td>
+      <td class="go">${ic('right')}</td></tr>`}).join('')
+    :`<tr style="cursor:default"><td colspan="9"><div class="empty">${ic('search')}<div>ไม่พบคนไข้ที่ตรงกับตัวกรอง</div></div></td></tr>`;
+  const from=list.length?(S.page-1)*S.per+1:0,to=Math.min(S.page*S.per,list.length);
+  let nums='';for(let i=1;i<=pages;i++)nums+=`<button type="button" data-p="${i}" ${i===S.page?'aria-current="page"':''}>${i}</button>`;
+  $('#pager').innerHTML=`<span>${from}–${to} จาก ${list.length} คน</span><div class="pg"><button type="button" data-p="${S.page-1}" ${S.page<=1?'disabled':''} aria-label="หน้าก่อน">${ic('left')}</button>${nums}<button type="button" data-p="${S.page+1}" ${S.page>=pages?'disabled':''} aria-label="หน้าถัดไป">${ic('right')}</button></div>`;
+}
+const render=()=>{renderKpi();renderChips();renderRows()};
+
+/* ===== events: list ===== */
+$('#q').addEventListener('input',e=>{S.q=e.target.value;S.page=1;render()});
+$('#fActive').addEventListener('change',e=>{S.active=e.target.value;S.page=1;render()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.scheme=b.dataset.s;S.page=1;render()});
+$('.tools').addEventListener('click',e=>{if(e.target.closest('#clearFlag')){S.flag='';S.page=1;render()}});
+$('#kLegend').addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(!b)return;const k=b.dataset.ls,on=!(S.scheme===k&&S.active==='1'&&!S.flag&&!S.q);Object.assign(S,{q:'',flag:'',active:'1',page:1,scheme:on?k:''});$('#q').value='';$('#fActive').value='1';render();document.querySelector('.tools').scrollIntoView({behavior:'smooth',block:'start'})});
+$$('.kpi[data-kpi]').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.kpi;
+  if(k==='all'){Object.assign(S,{q:'',scheme:'',flag:'',active:'1',page:1});$('#q').value='';$('#fActive').value='1'}
+  else{const on=S.flag!==k;S.flag=on?k:'';S.active='1';$('#fActive').value='1';S.page=1;if(on){S.scheme='';S.q='';$('#q').value=''}}
+  render();document.querySelector('.tools').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+$('#pager').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;goPage(+b.dataset.p)});
+function goPage(n){const pages=Math.max(1,Math.ceil(filtered().length/S.per));if(n<1||n>pages)return;S.page=n;renderRows();
+  const t=$('.card').getBoundingClientRect().top+scrollY-parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top'))-12;if(scrollY>t)scrollTo({top:t,behavior:'smooth'})}
+$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(+tr.dataset.id)});
+$('#rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('tr[data-id]');if(tr){e.preventDefault();openDrawer(+tr.dataset.id)}}});
+$('#newBtn').addEventListener('click',()=>openDrawer(null));
+
+/* ===== menus ===== */
+function bindMenu(btn,menu){btn.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;closeMenus();menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))})}
+function closeMenus(){$$('.menu').forEach(m=>m.hidden=true);$$('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+bindMenu($('#moreBtn'),$('#moreMenu'));bindMenu($('#dMoreBtn'),$('#dMoreMenu'));bindMenu($('#keysBtn'),$('#keysMenu'));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ต้นแบบ: ส่วนนี้ยังไม่ได้ทำ',true)}});
+
+/* ===== drawer ===== */
+const form=$('#form');let cur=null,dirty=false,closeArmed=false,lastFocus=null;
+form.scheme.innerHTML=Object.keys(SCHEMES).map(k=>`<option value="${k}">${SCHEMES[k].n}</option>`).join('');
+form.drug.innerHTML=DRUGS.map((d,i)=>`<option value="${i}">${d}</option>`).join('');
+form.doc.innerHTML=DOCS.map((d,i)=>`<option value="${i}">${d}</option>`).join('');
+const FIELDS=['hn','cid','prefix','hcode','fname','lname','dob','scheme','drug','doc','phone','ec1Name','ec1Rel','ec1Phone','ec2Name','ec2Rel','ec2Phone','deathDate','deathPlace','deathCause','note'];
+
+function openDrawer(id){
+  lastFocus=document.activeElement;
+  cur=id?P.find(p=>p.id===id):{id:null,hcode:'',hn:'',cid:'',prefix:'',fname:'',lname:'',dob:'',scheme:'SOCD',drug:0,doc:0,phone:'',ec1Name:'',ec1Rel:'',ec1Phone:'',ec2Name:'',ec2Rel:'',ec2Phone:'',status:'active',note:'',deathDate:'',deathPlace:'',deathCause:'',lastDays:null,month:0,total:0};
+  FIELDS.forEach(k=>form[k].value=cur[k]??'');refreshDP();
+  form.querySelector(`input[name=status][value=${cur.status}]`).checked=true;
+  $$('.f.err').forEach(f=>f.classList.remove('err'));
+  $('#dDelete').closest('.menuwrap').style.visibility=id?'visible':'hidden';
+  // sections: เปิดเฉพาะส่วนที่ยังขาด (คนไข้เดิม) / ปิดทั้งหมด (คนไข้ใหม่)
+  const m=id?missing(cur):[];
+  $$('details.sec').forEach(d=>d.open=W71()||m.some(x=>x[1]===d.id));
+  if(cur.status==='dead')$('#s-status').open=true;
+  header();syncDeath();sums();setDirty(false);renderHd();renderRef();renderRx();
+  $('.db').scrollTop=0;
+  $('#scrim').classList.add('on');$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>(id?$('#dClose'):form.hn).focus(),260);
+}
+function header(){
+  const nm=(form.prefix.value+form.fname.value+' '+form.lname.value).trim();
+  $('#dTitle').textContent=cur.id?nm||'ไม่มีชื่อ':'คนไข้ใหม่';
+  $('#dAv').innerHTML=cur.id?esc((form.fname.value||'?').slice(0,1)):ic('plus');
+  const a=age(form.dob.value);
+  $('#dMeta').innerHTML=cur.id?`<span>${form.hcode.value.trim()?'รพ. '+esc(form.hcode.value.trim())+' · ':''}HN ${esc(form.hn.value)}</span>${a?`<span>· ${a} ปี</span>`:''}<span class="badge s-${form.scheme.value}">${SCHEMES[form.scheme.value].n}</span>`:'<span>กรอกช่องที่มี * ก็บันทึกได้ ที่เหลือเพิ่มทีหลังได้</span>';
+  $('#dStats').hidden=!cur.id;
+  if(cur.id)$('#dStats').innerHTML=`<a class="stat go" href="hd-report-prototype.html?hn=${encodeURIComponent(cur.hn||'')}#visits" title="ดูการเข้ารับบริการรายเดือน"><b>${cur.month}</b><span>ครั้ง ใน ${MON}</span></a><div class="stat"><b>${rel(cur.lastDays)}</b><span>ฟอกล่าสุด</span></div><a class="stat go" href="hd-report-prototype.html?hn=${encodeURIComponent(cur.hn||'')}#visits" title="ดูการเข้ารับบริการรายเดือน"><b>${cur.total||0}</b><span>ครั้ง ทั้งหมด ›</span></a>`;
+  $('#age').textContent=a?`อายุ ${a} ปี`:'';
+  const m=cur.id?missing(Object.fromEntries(FIELDS.map(k=>[k,form[k].value]))):[];
+  $('#dAlert').hidden=!m.length;
+  if(m.length)$('#dAlert').innerHTML=`${ic('warn')}<div>ยังขาด ${m.map(x=>`<button type="button" data-go="${x[1]}">${x[0]}</button>`).join(' · ')}</div>`;
+}
+
+/* ===== ใบส่งตัว (Refer) — อ้างอิงคู่มือ HD 2.2 (2553) · ต้นแบบ: เก็บในเครื่องนี้ ยังไม่ได้ขอเลขอนุมัติจาก สกส. ===== */
+const RFT={HE:{n:'ชั่วคราว',d:'อายุ 7 วัน นับจากวันออกหนังสือ',ok:['COCD','UC'],exp:i=>addD(i,7)},
+  HR:{n:'ประจำ (CS)',d:'อายุ 6 เดือน · รพ.รัฐส่งไปฟอก รพ.เอกชน',ok:['COCD'],exp:i=>addM(i,6)},
+  HD:{n:'ร่วมดูแล (UC)',d:'ฟอกมากกว่า 1 แห่ง · ไม่มีวันหมดอายุ',ok:['UC'],exp:()=>''},
+  HT:{n:'โอนย้าย',d:'ย้ายไปฟอกที่อื่น ทะเบียนที่นี่ถูกยกเลิก · ไม่มีวันหมดอายุ',ok:['UC'],exp:()=>''}};
+const RDAYS=['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'];
+const RQS=['เดินทางไปต่างจังหวัดชั่วคราว','ย้ายที่อยู่','ขอฟอกใกล้บ้าน'];
+const isoD=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addD=(i,n)=>{const d=new Date(i+'T00:00');d.setDate(d.getDate()+n);return isoD(d)};
+const addM=(i,n)=>{const d=new Date(i+'T00:00');d.setMonth(d.getMonth()+n);return isoD(d)};
+const thL=i=>{if(!i)return '–';const[y,m,d]=i.split('-').map(Number);return `${d} ${MONS[m-1]} ${y+543}`};
+const nowIso=()=>isoD(new Date());
+let RF;try{RF=JSON.parse(localStorage.getItem('hdRefer')||'null')}catch(e){RF=null}if(!RF||!Array.isArray(RF.r))RF={v:1,r:[]};
+const saveRF=()=>{try{localStorage.setItem('hdRefer',JSON.stringify(RF));return true}catch(e){toast('บันทึกในเครื่องไม่สำเร็จ',true);return false}};
+const meName=()=>{try{const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),L=JSON.parse(localStorage.getItem('hdAdmin')||'null');const u=((L&&L.users)||[]).find(x=>a&&x.id===a.id);return u?u.user:''}catch(e){return ''}};
+const unitName=()=>{try{const S=JSON.parse(localStorage.getItem('hdSettings')||'null'),a=S&&S.U&&S.U.find(t=>t[0]==='A');if(a){const r=a[2].find(x=>x[0]==='ชื่อสถานพยาบาล')||a[2].find(x=>x[0]==='ชื่อหน่วยไตเทียม');if(r&&r[1])return r[1]}}catch(e){}return ''};
+function rfState(x){if(x.cancel)return ['ยกเลิกแล้ว','na'];if(!x.exp)return ['ไม่มีวันหมดอายุ','ok'];const t=nowIso();if(x.exp<t)return ['หมดอายุ '+thL(x.exp),'bad'];
+  const left=Math.round((new Date(x.exp+'T00:00')-new Date(t+'T00:00'))/864e5);return x.type==='HR'&&left<=21?[`เหลือ ${left} วัน · ควรต่ออายุ`,'wn']:[`ใช้ได้ถึง ${thL(x.exp)}${left<=7?` (อีก ${left} วัน)`:''}`,'ok']}
+function renderRef(){const hn=cur&&cur.hn,L=hn?RF.r.filter(x=>x.hn===hn).sort((a,b)=>a.at<b.at?1:-1):[];
+  const act=L.filter(x=>!x.cancel&&rfState(x)[1]!=='bad'),sm=$('[data-sum=ref]');
+  sm.textContent=act.length?`${act.length} ใบที่ใช้อยู่ · ${RFT[act[0].type].n} ไป ${act[0].to}`:L.length?'ไม่มีใบที่ใช้อยู่':'ยังไม่เคยออก';sm.classList.toggle('miss',act.some(x=>rfState(x)[1]==='wn'));
+  if(!cur||!cur.id){$('#refW').innerHTML=`<p class="hdn">${ic('file')}<span>บันทึกคนไข้ก่อน แล้วจึงออกใบส่งตัวได้</span></p>`;return}
+  $('#refW').innerHTML=(L.length?`<ul class="rfl">${L.map(x=>{const st=rfState(x);return `<li class="${x.cancel?'off':''}"><span class="rft">${x.type}</span><span class="m"><b>${esc(RFT[x.type].n)} → ${esc(x.to)}</b><small>เลขที่ ${esc(x.no)} · ออก ${thL(x.date)}${x.appr?' · อนุมัติ '+esc(x.appr):''}</small></span><span class="rfs ${st[1]}">${st[0]}</span>
+      <span class="rfa"><button class="btn" type="button" data-rp="${x.id}">${ic('print')}พิมพ์</button>${!x.cancel&&st[1]!=='bad'?`<button class="btn" type="button" data-rr="${x.id}">${ic('plus')}ออกใบใหม่จากใบนี้</button><button class="btn ghost" type="button" data-rc="${x.id}">ยกเลิกใบ</button>`:''}</span></li>`}).join('')}</ul>`:'')
+    +`<button class="btn rfadd" type="button" id="rfNew">${ic('plus')}ออกใบส่งตัว</button>
+    <p class="hdn">${ic('file')}<span>ต้นแบบ: เก็บในเครื่องนี้ ยังไม่ได้ส่งข้อมูลหรือขอเลขอนุมัติจาก สกส. · ประเภทและอายุใบตามคู่มือ HD 2.2 (2553) ควรตรวจกับระเบียบปัจจุบัน</span></p>`;
+  $('#rfNew').onclick=()=>refOpen();
+  $$('#refW [data-rp]').forEach(b=>b.onclick=()=>refPrint(RF.r.find(x=>x.id===b.dataset.rp)));
+  $$('#refW [data-rr]').forEach(b=>b.onclick=()=>refOpen(RF.r.find(x=>x.id===b.dataset.rr)));
+  $$('#refW [data-rc]').forEach(b=>b.onclick=()=>{const x=RF.r.find(y=>y.id===b.dataset.rc);hdAsk('ยกเลิกใบส่งตัว',`<p>ยกเลิกใบ <b>${esc(x.no)}</b> (${esc(RFT[x.type].n)} → ${esc(x.to)})?</p><p class="hw">ยกเลิกแล้วนำกลับมาใช้ไม่ได้ ต้องออกใบใหม่</p>`,[{label:'ไม่ยกเลิก',value:false},{label:'ยกเลิกใบนี้',value:true,cls:'danger'}]).then(ok=>{if(!ok)return;x.cancel=new Date().toISOString();saveRF();toast(`ยกเลิกใบ ${x.no} แล้ว`,true);renderRef()})})}
+/* ข้อมูลคลินิกล่าสุดจากบันทึกคิวฟอก */
+function lastClin(hn){let R={};try{R=(JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{}}catch(e){}
+  const L=Object.entries(R).filter(([k])=>k.split('|')[1]===hn).map(([k,v])=>({d:k.split('|')[0],...v})).sort((a,b)=>a.d<b.d?1:-1);
+  const o={};const hd=L.find(x=>x.wPost!=null||x.tS);if(hd)o.lastHd=hd.d;const epo=L.find(x=>x.lot);if(epo)o.epoDate=epo.d;const h=L.find(x=>x.hct!=null);if(h){o.hctDate=h.d;o.hct=h.hct}
+  const c=L.find(x=>x.acc||x.dz||x.bf);if(c){const t=[];if(c.acc)t.push('เส้นฟอกเลือด '+({AVF:'AVF',AVG:'AVG',DLC:'สายสวน DLC',PERM:'Perm cath'}[c.acc]||c.acc));if(c.dz)t.push('ตัวกรอง '+c.dz+(c.reuse==='reuse'?' (ใช้ซ้ำ)':''));if(c.bf)t.push('Blood flow '+c.bf+' ml/นาที');if(c.route)t.push('ให้ EPO ทาง '+c.route);o.clin=t.join(' · ')}
+  if(!o.lastHd&&cur.lastDays!=null){const t=new Date(TODAY);t.setDate(t.getDate()-cur.lastDays);o.lastHd=isoD(t)}
+  return o}
+const nextNo=t=>{const yy=String(new Date().getFullYear()+543).slice(2),pre=t+yy,n=RF.r.filter(x=>x.no.startsWith(pre)).length+1;return pre+pad(n,4)};
+let rfFrom=null;
+function refOpen(from){rfFrom=from||null;const sch=form.scheme.value,ok=Object.keys(RFT).filter(k=>RFT[k].ok.includes(sch));
+  const c=from?{...from}:{...lastClin(cur.hn),days:[],doc:+form.doc.value||0,pos:'แพทย์ผู้รักษา',date:nowIso()};
+  const type=from&&ok.includes(from.type)?from.type:ok[0]||'';
+  const tos=[...new Set(RF.r.map(x=>x.to))];
+  $('#rfB').innerHTML=`<div class="sub-h">ประเภทการส่งต่อ <small style="font-weight:400">สิทธิ์ ${SCHEMES[sch].n}</small></div>
+    <div class="rftypes" role="radiogroup" aria-label="ประเภทการส่งต่อ">${Object.entries(RFT).map(([k,t])=>`<label><input type="radio" name="rfType" value="${k}" ${k===type?'checked':''} ${t.ok.includes(sch)?'':'disabled'}><b>${k} · ${t.n}</b><small>${t.ok.includes(sch)?t.d:'ใช้กับสิทธิ์ '+t.ok.map(s=>SCHEMES[s].n).join(', ')+' เท่านั้น'}</small></label>`).join('')}</div>
+    ${ok.length?'':`<div class="rfnote">${ic('warn')}<span>คู่มือ HD 2.2 กำหนดใบส่งตัวไว้เฉพาะสิทธิ์ ขรก. และ สปสช. สิทธิ์ ${SCHEMES[sch].n} ยังไม่มีแบบให้เลือก</span></div>`}
+    <label class="f"><span>เลขที่หนังสือ <em>ระบบตั้งให้ แก้ได้</em></span><input id="rfNo" autocomplete="off" value="${esc(from&&from.type===type?nextNo(type):type?nextNo(type):'')}"></label>
+    <label class="f"><span>วันที่ออกหนังสือ</span><input id="rfDate" type="date" value="${nowIso()}"></label>
+    <label class="f s4"><span>ส่งไปที่ (สถานพยาบาล) <b class="req">*</b></span><input id="rfTo" list="rfToL" autocomplete="off" value="${esc(c.to||'')}"><datalist id="rfToL">${tos.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>
+    <label class="f s2"><span>วันที่คาดว่าจะไปฟอก</span><input id="rfStart" type="date" value="${esc(from?'':'')}"></label>
+    <label class="f s6"><span>เหตุผลการส่งต่อ</span><textarea id="rfWhy" rows="2">${esc(c.why||'')}</textarea><span class="rfqs">${RQS.map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</span></label>
+    <label class="f s6"><span>ข้อมูลทางคลินิกที่สำคัญ <em>${!from&&c.clin?'ดึงจากบันทึกการฟอกล่าสุด แก้ได้':''}</em></span><textarea id="rfClin" rows="2">${esc(c.clin||'')}</textarea></label>
+    <div class="sub-h">รอบฟอกปกติ</div>
+    <div class="f s6"><span class="rfdays" role="group" aria-label="วันฟอกปกติ">${RDAYS.map((d,i)=>`<label><input type="checkbox" value="${i}" ${(c.days||[]).includes(i)?'checked':''}>${d}</label>`).join('')}</span></div>
+    <div class="sub-h">ครั้งล่าสุด <small style="font-weight:400">${!from&&(c.lastHd||c.epoDate||c.hctDate)?'ดึงจากบันทึกคิวฟอก แก้ได้':''}</small></div>
+    <label class="f s2"><span>ฟอกครั้งสุดท้าย</span><input id="rfLast" type="date" value="${c.lastHd||''}"></label>
+    <label class="f s2"><span>ฉีด EPO ครั้งสุดท้าย</span><input id="rfEpoD" type="date" value="${c.epoDate||''}"></label>
+    <label class="f s2"><span>EPO (unit)</span><input id="rfEpoU" inputmode="numeric" autocomplete="off" value="${esc(c.epoUnit||'')}"></label>
+    <label class="f s2"><span>ตรวจ Hct ครั้งสุดท้าย</span><input id="rfHctD" type="date" value="${c.hctDate||''}"></label>
+    <label class="f s2"><span>Hct (%)</span><input id="rfHct" inputmode="numeric" autocomplete="off" value="${c.hct??''}"></label>
+    <span class="f s2"></span>
+    <div class="sub-h">ผู้ออกหนังสือ</div>
+    <label class="f s4"><span>แพทย์</span><select id="rfDoc">${DOCS.map((d,i)=>i?`<option value="${i}" ${i===c.doc?'selected':''}>${esc(d)}</option>`:'<option value="0">– เลือกแพทย์ –</option>').join('')}</select></label>
+    <label class="f s2"><span>ตำแหน่ง</span><input id="rfPos" autocomplete="off" value="${esc(c.pos||'')}"></label>
+    <label class="f s6"><span>เลขอนุมัติจาก สกส. <em>ถ้ามี ใส่ทีหลังได้</em></span><input id="rfAppr" autocomplete="off" value="${esc(c.appr&&!from?c.appr:'')}"></label>`;
+  $('#rfSave').disabled=!ok.length;
+  $$('#rfB input[name=rfType]').forEach(r=>r.onchange=()=>{$('#rfNo').value=nextNo(r.value)});
+  $$('#rfB [data-q]').forEach(b=>b.onclick=()=>{const t=$('#rfWhy');t.value=t.value.trim()?t.value.trim()+' · '+b.dataset.q:b.dataset.q;t.focus()});
+  $('#refDlg').showModal();setTimeout(()=>$('#rfTo').focus(),60)}
+function refSave(){const g=id=>$('#'+id).value.trim(),type=($('#rfB input[name=rfType]:checked')||{}).value;
+  $$('#rfB .f.err').forEach(f=>f.classList.remove('err'));
+  const bad=[];if(!type)bad.push(null);if(!g('rfTo'))bad.push('rfTo');if(!g('rfNo'))bad.push('rfNo');if(!g('rfDate'))bad.push('rfDate');
+  if(RF.r.some(x=>x.no===g('rfNo')))bad.push('rfNo');
+  if(bad.length){bad.filter(Boolean).forEach(id=>$('#'+id).closest('.f').classList.add('err'));const f=bad.find(Boolean);if(f){$('#'+f).focus();$('#'+f).scrollIntoView({block:'center',behavior:'smooth'})}
+    toast(bad.includes('rfNo')&&g('rfNo')?'เลขที่หนังสือนี้ใช้แล้ว':!type?'เลือกประเภทการส่งต่อ':'กรอกช่องที่มีกรอบแดง',true);return}
+  const date=g('rfDate'),x={id:'RF'+Date.now().toString(36),hn:cur.hn,name:(form.prefix.value+form.fname.value+' '+form.lname.value).trim(),cid:form.cid.value.trim(),sch:form.scheme.value,
+    type,no:g('rfNo'),date,exp:RFT[type].exp(date),to:g('rfTo'),start:g('rfStart'),why:g('rfWhy'),clin:g('rfClin'),days:$$('#rfB .rfdays input:checked').map(i=>+i.value),
+    lastHd:g('rfLast'),epoDate:g('rfEpoD'),epoUnit:g('rfEpoU'),hctDate:g('rfHctD'),hct:g('rfHct'),doc:+$('#rfDoc').value,pos:g('rfPos'),appr:g('rfAppr'),by:meName(),at:new Date().toISOString()};
+  if(rfFrom&&!rfFrom.cancel)rfFrom.cancel=x.at;
+  RF.r.push(x);if(!saveRF())return;$('#refDlg').close();$('#s-ref').open=true;renderRef();toast(`บันทึกใบส่งตัว ${x.no} แล้ว`)}
+function refPrint(x){const u=unitName(),doc=x.doc?DOCS[x.doc]:'',t=RFT[x.type];
+  const row=(k,v)=>`<tr><td class="k">${k}</td><td>${v||'–'}</td></tr>`;
+  $('#refPrint').innerHTML=`<h1>หนังสือส่งตัวผู้ป่วยรักษาต่อเนื่อง กรณีทดแทนไต</h1><p class="c">เลขที่ ${esc(x.no)}${x.appr?` · เลขอนุมัติ ${esc(x.appr)}`:''}</p>
+    <table>${row('จาก',esc(u)||'<span style="color:#888">(ยังไม่ได้ตั้งชื่อสถานพยาบาลในหน้าตั้งค่า)</span>')}${row('ถึง',esc(x.to))}${row('ประเภทการส่งต่อ',`${x.type} · ${esc(t.n)}${x.exp?` (ใช้ได้ถึง ${thL(x.exp)})`:' (ไม่มีวันหมดอายุ)'}`)}${row('วันที่ออกหนังสือ',thL(x.date))}${row('วันที่คาดว่าจะไปรับบริการ',x.start?thL(x.start):'')}</table>
+    <table>${row('ชื่อ - สกุล',esc(x.name))}${row('HN',esc(x.hn))}${row('เลขบัตรประชาชน',esc(x.cid))}${row('สิทธิ์',SCHEMES[x.sch]?SCHEMES[x.sch].n:'')}</table>
+    <table>${row('เหตุผลการส่งต่อ',esc(x.why))}${row('ข้อมูลทางคลินิกที่สำคัญ',esc(x.clin))}${row('รอบฟอกปกติ',(x.days||[]).map(i=>RDAYS[i]).join(' '))}${row('ฟอกครั้งสุดท้าย',x.lastHd?thL(x.lastHd):'')}${row('ฉีด EPO ครั้งสุดท้าย',x.epoDate?thL(x.epoDate)+(x.epoUnit?` · ${esc(x.epoUnit)} unit`:''):'')}${row('Hct ครั้งสุดท้าย',x.hctDate?thL(x.hctDate)+(x.hct?` · ${esc(x.hct)}%`:''):'')}</table>
+    <div class="sg"><div>ลงชื่อ ......................................................<br>( ${esc(doc)||'......................................................'} )<br>${esc(x.pos)||'ตำแหน่ง ..........................'}</div></div>
+    <p class="pf">พิมพ์จากระบบต้นแบบ ${thL(nowIso())} · ยังไม่ใช่แบบฟอร์มทางการของ สกส.</p>`;
+  document.body.classList.add('prref');const done=()=>{document.body.classList.remove('prref');removeEventListener('afterprint',done)};addEventListener('afterprint',done);window.print();setTimeout(done,1500)}
+$('#rfSave').addEventListener('click',refSave);$('#rfCancel').addEventListener('click',()=>$('#refDlg').close());$('#rfX').addEventListener('click',()=>$('#refDlg').close());
+
+/* ===== น้ำหนักและการฟอก: อ่านจากบันทึกที่หน้าคิวฟอก (ต้นแบบ: เก็บในเครื่องนี้) ===== */
+const HSCH={SOCD:'ปกส.',COCD:'ขรก.',UC:'สปสช.',CASH:'เงินสด',OTHER:'อื่นๆ'};
+const thD=i=>{const[y,m,d]=i.split('-').map(Number);return `${d} ${['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m-1]} ${String(y+543).slice(2)}`};
+const f1=v=>v==null?'–':(+v).toFixed(1);
+function renderHd(){
+  let R={};try{R=(JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{}}catch(e){}
+  const hn=cur&&cur.hn,L=hn?Object.entries(R).filter(([k])=>k.split('|')[1]===hn).map(([k,v])=>({d:k.split('|')[0],...v})).sort((a,b)=>a.d<b.d?1:-1):[];
+  const el=$('[data-sum=hd]'),last=L.find(x=>x.wPost!=null||x.wPre!=null);
+  el.textContent=last?`ล่าสุด ${thD(last.d)} · ${f1(last.wPre)} → ${f1(last.wPost)} กก.`:'ยังไม่มีบันทึก';el.classList.remove('miss');
+  $('#s-hd').open=W71()||!!L.length;
+  $('#hdW').innerHTML=L.length?`<div class="tblw"><table class="hdt"><thead><tr><th>วันที่</th><th class="n">ก่อน</th><th class="n">หลัง</th><th class="n">ลดลง</th><th>ยา · ล็อต</th></tr></thead><tbody>${L.slice(0,12).map(x=>{const dd=x.wPre!=null&&x.wPost!=null?Math.round((x.wPre-x.wPost)*10)/10:null;
+      return `<tr><td>${thD(x.d)}${x.auth?` <small class="ok">ยืนยัน ${x.auth==='thaid'?'ThaiD':'User/Pass'}</small>`:''}</td><td class="n">${f1(x.wPre)}</td><td class="n">${f1(x.wPost)}</td><td class="n${dd!=null&&dd<0?' bad':''}">${dd==null?'–':dd.toFixed(1)}</td><td>${x.lot?`${esc(x.lot)}${x.exp?` <small>หมด ${thD(x.exp)}</small>`:''}`:'–'}</td></tr>`}).join('')}</tbody></table></div>
+    <p class="hdn">${ic('file')}<span>กรอกที่หน้า <a href="hd-today-prototype.html">คิวฟอก</a> เมื่อคนไข้มาฟอก · แสดง ${Math.min(12,L.length)} ครั้งล่าสุด</span></p>`
+    :`<p class="hdn">${ic('file')}<span>ยังไม่มีน้ำหนักที่บันทึกไว้ กรอกที่หน้า <a href="hd-today-prototype.html">คิวฟอก</a> เมื่อคนไข้มาฟอก ข้อมูลเก่าในไฟล์ Backup ไม่มีน้ำหนัก</span></p>`;
+}
+function sums(){
+  const v=k=>form[k].value.trim();
+  const set=(k,t,miss)=>{const el=$(`[data-sum=${k}]`);el.textContent=t;el.classList.toggle('miss',!!miss)};
+  set('contact',v('phone')||'ยังไม่กรอก',!v('phone'));
+  set('ec',v('ec1Name')?`${v('ec1Name')}${v('ec1Phone')?' · '+v('ec1Phone'):''}${v('ec2Name')?' +1':''}`:'ยังไม่กรอก',!v('ec1Name')||!v('ec1Phone'));
+  const st=form.querySelector('input[name=status]:checked').value;
+  set('status',{active:'ใช้งาน',inactive:'ปิดใช้งาน',dead:'เสียชีวิต'}[st]+(v('note')?' · มีหมายเหตุ':''),false);
+}
+function syncDeath(){const dead=form.querySelector('input[name=status]:checked').value==='dead';$$('.death').forEach(e=>e.hidden=!dead)}
+function setDirty(on){dirty=on;closeArmed=false;$('#dirty').classList.toggle('on',on)}
+form.addEventListener('input',e=>{setDirty(true);header();sums();if(e.target.name==='status')syncDeath();e.target.closest('.f')?.classList.remove('err')});
+form.addEventListener('change',e=>{if(e.target.name==='status'){syncDeath();sums();setDirty(true)}});
+$('#dAlert').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goSec(b.dataset.go,true)});
+
+function goSec(id,focusFirst){const s=document.getElementById(id);if(s.tagName==='DETAILS')s.open=true;
+  $('.db').scrollTo({top:s.offsetTop-$('.db').offsetTop-8,behavior:'smooth'});
+  if(focusFirst){const f=[...s.querySelectorAll('input,select,textarea')].find(x=>!x.value&&!x.closest('[hidden]'))||s.querySelector('input,select');setTimeout(()=>f&&f.focus({preventScroll:true}),350)}}
+$('#jump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();goSec(a.getAttribute('href').slice(1))});
+$('.db').addEventListener('scroll',()=>{const db=$('.db'),y=db.scrollTop+40;let on='s-main';
+  ['s-main','s-contact','s-ec','s-hd','s-ref','s-status'].forEach(id=>{if(document.getElementById(id).offsetTop-db.offsetTop<=y)on=id});
+  if(db.scrollTop+db.clientHeight>=db.scrollHeight-4)on='s-status';
+  $$('#jump a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on))});
+
+function closeDrawer(force){
+  if(dirty&&!force&&!closeArmed){closeArmed=true;toast('ยังไม่ได้บันทึก กดปิดอีกครั้งเพื่อทิ้งการแก้ไข',true);return}
+  $('#scrim').classList.remove('on');$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');
+  document.body.style.overflow='';closeMenus();closePop();setDirty(false);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});
+}
+$('#dClose').addEventListener('click',()=>closeDrawer());$('#dCancel').addEventListener('click',()=>closeDrawer());$('#scrim').addEventListener('click',()=>closeDrawer());
+
+function save(){
+  let bad=null;
+  [['hn'],['fname']].forEach(([k])=>{const f=form[k].closest('.f');const miss=!form[k].value.trim();f.classList.toggle('err',miss);if(miss&&!bad)bad=form[k]});
+  if(!bad&&P.some(p=>p.hn===form.hn.value.trim()&&p.id!==cur.id)){const f=form.hn.closest('.f');f.querySelector('.em').textContent='HN นี้มีในระบบแล้ว';f.classList.add('err');bad=form.hn}
+  if(bad){goSec('s-main');bad.focus({preventScroll:true});return}
+  form.hn.closest('.f').querySelector('.em').textContent='ใส่ HN';
+  FIELDS.forEach(k=>cur[k]=['drug','doc'].includes(k)?+form[k].value:form[k].value.trim());
+  cur.status=form.querySelector('input[name=status]:checked').value;
+  if(!cur.id){cur.id=Math.max(0,...P.map(p=>p.id))+1;P.unshift(cur)}
+  setDirty(false);render();closeDrawer(true);toast('บันทึกแล้ว (ต้นแบบ: ไม่ได้เก็บจริง)');
+}
+$('#dSave').addEventListener('click',save);
+$('#dDelete').addEventListener('click',async()=>{closeMenus();if(!cur||!cur.id)return;if(!hdNeedAdmin('ลบคนไข้',toast))return;
+  const nm=esc((cur.prefix+cur.fname+' '+cur.lname).trim()),nRef=RF.r.filter(x=>x.hn===cur.hn).length;let nRec=0;try{nRec=Object.keys((JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{}).filter(k=>k.split('|')[1]===cur.hn).length}catch(e){}
+  if(cur.total>0||nRec||nRef){const r=await hdAsk('ลบคนไข้นี้ไม่ได้',`<p><b>${nm}</b> มีประวัติอยู่ในระบบ${cur.total?` · ฟอก ${cur.total} ครั้ง`:''}${nRec?` · บันทึกการฟอก ${nRec} วัน`:''}${nRef?` · ใบส่งตัว ${nRef} ใบ`:''}</p><p>ลบแล้วประวัติจะตามหาไม่ได้ ให้ตั้งสถานะเป็น "ปิดใช้งาน" แทน</p>`,[{label:'ปิด',value:false},{label:'ตั้งเป็นปิดใช้งาน',value:true,cls:'primary'}]);
+    if(r){form.querySelector('input[name=status][value=inactive]').checked=true;syncDeath();sums();setDirty(true);$('#s-status').open=true;goSec('s-status');toast('ตั้งเป็นปิดใช้งานแล้ว กดบันทึกเพื่อยืนยัน',true)}return}
+  if(!(await hdConfirm('ลบคนไข้',`<p>ลบ <b>${nm}</b> (HN ${esc(cur.hn)}) ออกจากเวชระเบียน?</p><p class="hw">ลบแล้วกู้คืนไม่ได้</p>`,'ลบคนไข้')))return;
+  const gone=cur.fname||'คนไข้';P=P.filter(p=>p!==cur);setDirty(false);render();closeDrawer(true);toast(`ลบ ${gone} แล้ว (ต้นแบบ: ไม่ได้เก็บจริง)`,true)});
+/* อ่านบัตรประชาชนตอนลงทะเบียน — ต้นแบบ: ยังไม่ได้ต่อเครื่องอ่านบัตร */
+$('#pCard').addEventListener('click',async()=>{
+  const r=await hdAsk('อ่านบัตรประชาชน',`<div class="cdslot">${ic('card')}</div><p style="text-align:center"><b>เสียบบัตรประชาชนที่เครื่องอ่านบัตร</b><br>ระบบจะเติมคำนำหน้า ชื่อ นามสกุล เลขบัตร และวันเกิดให้</p><p class="hw">ต้นแบบ: ยังไม่ได้ต่อเครื่องอ่านบัตรจริง กด "ลองด้วยข้อมูลตัวอย่าง" เพื่อดูว่าระบบเติมช่องไหนให้ ข้อมูลตัวอย่างไม่ใช่คนจริง</p>`,[{label:'ปิด',value:false},{label:'ลองด้วยข้อมูลตัวอย่าง',value:true,cls:'primary'}]);
+  if(!r)return;const S={prefix:'นาย',fname:'ตัวอย่าง',lname:'ทดสอบระบบ',cid:'0-0000-00000-00-0',dob:'01/01/2510'};
+  const has=['prefix','fname','lname','cid','dob'].filter(k=>form[k].value.trim());
+  if(has.length&&!(await hdAsk('เขียนทับข้อมูลเดิม?','<p>ช่องชื่อ เลขบัตร หรือวันเกิดมีข้อมูลอยู่แล้ว ต้องการแทนที่ด้วยข้อมูลจากบัตรหรือไม่</p>',[{label:'ไม่แทนที่',value:false},{label:'แทนที่',value:true,cls:'primary'}])))return;
+  Object.entries(S).forEach(([k,v])=>form[k].value=v);refreshDP();setDirty(true);header();sums();toast('เติมข้อมูลจากบัตรแล้ว (ข้อมูลตัวอย่าง)');form.hn.value?form.scheme.focus():form.hn.focus()});
+
+
+/* ===== ปฏิทินเลือกวันที่ ===== */
+const WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const NOW=new Date();NOW.setHours(0,0,0,0);
+const dpParse=v=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((v||'').trim());if(!m)return null;let y=+m[3];if(y>2400)y-=543;const d=new Date(y,+m[2]-1,+m[1]);return d.getMonth()===+m[2]-1?d:null};
+const dpFmt=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()+543}`;
+const dkey=d=>d.getFullYear()*10000+d.getMonth()*100+d.getDate();
+const longD=d=>`วัน${['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'][d.getDay()]}ที่ ${d.getDate()} ${MONS[d.getMonth()]} ${d.getFullYear()+543}`;
+const DP_CFG={dob:{back:110,start:()=>NOW,label:'วันเกิด'},deathDate:{back:10,start:()=>NOW,label:'วันที่เสียชีวิต'}};
+const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','เลือกวันที่');document.body.appendChild(pop);
+const popScrim=document.createElement('div');popScrim.className='popscrim';popScrim.hidden=true;document.body.appendChild(popScrim);
+let popAnchor=null,cal=null;
+function refreshDP(){$$('#form .dp[data-date]').forEach(b=>{const d=dpParse(form[b.dataset.date].value);
+  b.innerHTML=`${ic('cal')}${d?`<span>${d.getDate()} ${MONS[d.getMonth()]} ${d.getFullYear()+543}</span>`:'<span class="ph">เลือกวันที่</span>'}`;
+  b.setAttribute('aria-label',DP_CFG[b.dataset.date].label+' '+(d?longD(d):'ยังไม่เลือก'))})}
+function closePop(focus){if(pop.hidden)return;pop.hidden=true;popScrim.hidden=true;if(popAnchor){popAnchor.setAttribute('aria-expanded','false');if(focus)popAnchor.focus({preventScroll:true})}popAnchor=null}
+function placePop(){
+  if(!popAnchor||pop.hidden)return;
+  if(isPhone()){pop.classList.add('sheet');popScrim.hidden=false;pop.style.left=pop.style.top=pop.style.width='';return}
+  pop.classList.remove('sheet');popScrim.hidden=true;
+  const r=popAnchor.getBoundingClientRect(),w=Math.max(r.width,320);
+  pop.style.width=w+'px';pop.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+  const h=pop.offsetHeight;let top=r.bottom+6;if(top+h>innerHeight-8)top=r.top-h-6>8?r.top-h-6:Math.max(8,innerHeight-h-8);
+  pop.style.top=top+'px';
+}
+function openCal(btn){
+  const name=btn.dataset.date,cfg=DP_CFG[name],cur0=dpParse(form[name].value),base=cur0||cfg.start();
+  cal={name,cfg,y:base.getFullYear(),m:base.getMonth(),focus:new Date(base),sel:cur0};
+  popAnchor=btn;btn.setAttribute('aria-expanded','true');pop.hidden=false;renderCal(true);
+}
+function renderCal(focus){
+  const {y,m}=cal,start=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),maxK=dkey(NOW),fk=dkey(cal.focus),sk=cal.sel?dkey(cal.sel):-1;
+  const yrs=[];for(let k=NOW.getFullYear();k>=NOW.getFullYear()-cal.cfg.back;k--)yrs.push(k);if(!yrs.includes(y))yrs.push(y);
+  let g=WD.map(w=>`<span class="wd" aria-hidden="true">${w}</span>`).join('')+'<span></span>'.repeat(start);
+  for(let d=1;d<=dim;d++){const dt=new Date(y,m,d),k=dkey(dt);
+    g+=`<button type="button" data-d="${d}" tabindex="${k===fk?0:-1}" aria-selected="${k===sk}" class="${k===maxK?'today':''}" ${k>maxK?'disabled':''} aria-label="${longD(dt)}">${d}</button>`}
+  pop.innerHTML=`<div class="cal-h"><button type="button" data-nav="-1" aria-label="เดือนก่อน">${ic('left')}</button><select data-cm aria-label="เดือน">${MONS.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n}</option>`).join('')}</select><select data-cy aria-label="ปี พ.ศ.">${yrs.map(k=>`<option value="${k}" ${k===y?'selected':''}>${k+543}</option>`).join('')}</select><button type="button" data-nav="1" aria-label="เดือนถัดไป">${ic('right')}</button></div><div class="cal-g">${g}</div><div class="cal-f">${cal.name==='dob'?'<span>เลือกปีก่อนได้เลย</span>':''}<span class="sp"></span>${cal.name==='deathDate'?'<button type="button" data-q="today">วันนี้</button>':''}<button type="button" data-q="clear">ล้าง</button></div>`;
+  placePop();
+  if(focus)(pop.querySelector(cal.name==='dob'&&!cal.sel?'[data-cy]':`.cal-g button[data-d="${cal.focus.getDate()}"]:not(:disabled)`)||pop.querySelector('.cal-g button:not(:disabled)')||pop.querySelector('[data-nav]')).focus({preventScroll:true});
+}
+function clampFocus(){const d=Math.min(cal.focus.getDate(),new Date(cal.y,cal.m+1,0).getDate());cal.focus=new Date(cal.y,cal.m,d)}
+function moveMonth(k){const d=new Date(cal.y,cal.m+k,1);cal.y=d.getFullYear();cal.m=d.getMonth();clampFocus();renderCal(false)}
+function pickDate(d){const el=form[cal.name];el.value=d?dpFmt(d):'';el.dispatchEvent(new Event('input',{bubbles:true}));refreshDP();closePop(true)}
+form.addEventListener('click',e=>{const b=e.target.closest('.dp[data-date]');if(!b)return;e.preventDefault();if(popAnchor===b){closePop();return}closePop();openCal(b)});
+pop.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-nav]');if(nav){moveMonth(+nav.dataset.nav);return}
+  const q=e.target.closest('[data-q]');if(q){pickDate(q.dataset.q==='today'?NOW:null);return}
+  const b=e.target.closest('.cal-g button[data-d]');if(b&&!b.disabled)pickDate(new Date(cal.y,cal.m,+b.dataset.d));
+});
+pop.addEventListener('change',e=>{if(e.target.matches('[data-cm],[data-cy]')){const which=e.target.matches('[data-cy]')?'[data-cy]':'[data-cm]';cal.m=+pop.querySelector('[data-cm]').value;cal.y=+pop.querySelector('[data-cy]').value;clampFocus();renderCal(false);pop.querySelector(which).focus()}});
+pop.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();closePop(true);return}
+  if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();moveMonth(e.key==='PageUp'?-1:1);pop.querySelector('.cal-g button[tabindex="0"]')?.focus();return}
+  const b=e.target.closest('.cal-g button[data-d]');if(!b)return;
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+  if(step){e.preventDefault();const t=new Date(cal.y,cal.m,+b.dataset.d+step);if(dkey(t)>dkey(NOW))return;cal.focus=t;cal.y=t.getFullYear();cal.m=t.getMonth();renderCal(true)}
+});
+document.addEventListener('mousedown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('.dp'))closePop()},true);
+popScrim.addEventListener('click',()=>closePop(true));
+$('.db').addEventListener('scroll',()=>{if(!isPhone())placePop()});
+addEventListener('resize',placePop);
+
+/* ===== keyboard ===== */
+document.addEventListener('keydown',e=>{
+  const open=$('#drawer').classList.contains('on'),typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&open){e.preventDefault();save();return}
+  if(e.key==='Escape'){if(!pop.hidden){closePop(true);return}if(!$$('.menu').every(m=>m.hidden)){closeMenus();return}if(open){closeDrawer();return}}
+  if(open){ if(e.key==='Tab'){const f=[...$('#drawer').querySelectorAll('button,input,select,textarea,a[href],summary')].filter(x=>x.offsetParent&&!x.disabled);const a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}} return}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();$('#q').focus()}
+  else if(e.key==='n'||e.key==='N'){e.preventDefault();openDrawer(null)}
+  else if(e.key==='ArrowRight'){goPage(S.page+1)}
+  else if(e.key==='ArrowLeft'){goPage(S.page-1)}
+});
+
+let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+render();
+</script>
+
+<script>/*ui-common*/
+(()=>{
+const PG=(location.pathname.split('/').pop()||'').replace('-prototype.html','');
+const DEF={'hd-report':['ตารางรายเดือน','ผลตรวจรายเดือน','Statement ที่ตรวจแล้ว'],'hd-admin':['รอบ 1','รอบ 2','รอบ 3','รอบ 4','การลา','รหัสการลา (พนักงานประจำ)','วันหยุดนักขัตฤกษ์','สิทธิ์การใช้งาน','การหัก'],'hd-settings':['ส่งออกแยกส่วน'],'hd-stock':[]}[PG]||[];
+let ST={};try{ST=JSON.parse(localStorage.getItem('hdFold')||'{}')}catch(e){}
+const keyOf=h=>h.dataset.fk||[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()||(h.querySelector('b,span')||h).textContent.trim().slice(0,30);
+const isF=k=>{const v=ST[PG+'|'+k];return v==null?DEF.includes(k):!!v};
+const CH='<svg class="ic" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="m6 9 6 6 6-6"/></svg>';
+function proc(){document.querySelectorAll('main .card:not([data-fx])').forEach(c=>{const h=c.querySelector(':scope>h2');c.dataset.fx='1';if(!h||c.matches('.login,.lockc,.nofold'))return;
+  const k=keyOf(h);if(!k)return;c.classList.add('fx');c.dataset.fk=k;const b=document.createElement('button');b.type='button';b.className='fold';b.innerHTML=CH;h.appendChild(b);
+  const f=isF(k);c.classList.toggle('folded',f);b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',(f?'เปิด ':'ย่อ ')+k)})}
+function tog(c){const f=!c.classList.contains('folded');c.classList.toggle('folded',f);const b=c.querySelector(':scope>h2>.fold');b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',(f?'เปิด ':'ย่อ ')+c.dataset.fk);
+  ST[PG+'|'+c.dataset.fk]=f?1:0;try{localStorage.setItem('hdFold',JSON.stringify(ST))}catch(e){}}
+document.addEventListener('click',e=>{const h=e.target.closest('main .card.fx>h2');if(!h)return;const fb=e.target.closest('.fold');
+  if(!fb&&e.target.closest('button,a,input,select,label,textarea'))return;e.preventDefault();tog(h.parentElement)});
+new MutationObserver(proc).observe(document.body,{childList:true,subtree:true});proc();
+/* มุมมอง คอม / iPad / มือถือ */
+const inF=window.top!==window.self;if(inF)document.documentElement.classList.add('inframe');
+const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=document.createElement('div');v.className='vm';
+  const I={pc:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',ipad:'<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>',phone:'<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>'};
+  v.innerHTML='<span>มุมมอง</span><div class="vmb" role="group" aria-label="เลือกมุมมอง">'+[['pc','คอมพิวเตอร์'],['ipad','iPad'],['phone','มือถือ']].map(([k,t])=>`<button type="button" data-vm="${k}" aria-pressed="${k==='pc'}" title="${t}" aria-label="ดูแบบ${t}">${I[k]}</button>`).join('')+'</div>';
+  rail.after(v);v.addEventListener('click',e=>{const b=e.target.closest('[data-vm]');if(!b||b.dataset.vm==='pc')return;location.href='hd-preview.html?d='+b.dataset.vm+'&u='+encodeURIComponent(location.pathname.split('/').pop()+location.hash)})}
+})();
+</script>
+<script>/*hdxlsx*/
+(()=>{
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date();
+  const tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const f of files){const nm=enc.encode(f.name),c=crc32(f.data),n=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,n,true);h.setUint32(22,n,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.data);
+    const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(10,0,true);e.setUint16(12,tm,true);e.setUint16(14,dt,true);e.setUint32(16,c,true);e.setUint32(20,n,true);e.setUint32(24,n,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+    cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+n}
+  const size=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));
+  z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,size,true);z.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function makeXlsx(sheets){
+  const x=s=>String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const col=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='http://schemas.openxmlformats.org';
+  const sheetXml=rows=>`${X}<worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetData>${rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>v==null||v===''?'':typeof v==='number'&&isFinite(v)?`<c r="${col(ci)}${ri+1}"${ri?'':' s="1"'}><v>${v}</v></c>`:`<c r="${col(ci)}${ri+1}" t="inlineStr"${ri?'':' s="1"'}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  const enc=new TextEncoder(),F=(name,s)=>({name,data:enc.encode(s)});
+  return zipStore([
+    F('[Content_Types].xml',`${X}<Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`),
+    F('_rels/.rels',`${X}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="rId1" Type="${NS}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`),
+    F('xl/workbook.xml',`${X}<workbook xmlns="${NS}/spreadsheetml/2006/main" xmlns:r="${NS}/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${x(s.name.replace(/[\[\]:*?\/\\]/g,' ').slice(0,31))}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`),
+    F('xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="${NS}/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${NS}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${NS}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`),
+    F('xl/styles.xml',`${X}<styleSheet xmlns="${NS}/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`),
+    ...sheets.map((s,i)=>F(`xl/worksheets/sheet${i+1}.xml`,sheetXml(s.rows)))])}
+
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+
+const stamp=()=>{const d=new Date();return `${d.getFullYear()+543}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
+const nm=(a,i)=>{const v=a&&a[i];return typeof v==='string'?v:(v&&(v.name||v.n||v[0]))||''};
+const say=(m,bad)=>{try{toast(m,bad)}catch(e){}};
+const run=()=>{try{const L=filtered();if(!L.length){say('ไม่มีรายชื่อให้ส่งออก',true);return}
+const ST={active:'ใช้งานอยู่',dead:'เสียชีวิต'};
+const rows=[['HN','คำนำหน้า','ชื่อ','นามสกุล','วันเกิด','สิทธิ์','แพทย์ประจำ','ยา EPO','สถานะ','ฟอกเดือน '+MON+' (ครั้ง)','ฟอกสะสม (ครั้ง)','ไม่มาฟอก (วัน)','ข้อมูลที่ยังขาด'],
+...L.map(p=>[p.hn,p.prefix,p.fname,p.lname,p.dob||'',(SCHEMES[p.scheme]||{}).n||p.scheme,nm(DOCS,p.doc),nm(DRUGS,p.drug),ST[p.status]||'ปิดใช้งาน',p.month||0,p.total||0,p.lastDays==null?'':p.lastDays,missing(p).map(x=>x[0]).join(', ')])];
+download(makeXlsx([{name:'เวชระเบียน',rows}]),`เวชระเบียน_${stamp()}.xlsx`);say(`ดาวน์โหลดรายชื่อ ${L.length} คนแล้ว`)}catch(e){console.error(e);say('ส่งออกไม่สำเร็จ',true)}};
+const css=document.createElement('style');css.textContent='#expBtn{gap:8px}@media(max-width:1099px){#expBtn .newtxt{font-size:0}#expBtn .newtxt::before{content:"Excel";font-size:.875rem;font-weight:600}}@media print{#expBtn{display:none!important}}';document.head.appendChild(css);
+const top=document.querySelector('header.top');if(!top)return;
+const b=document.createElement('button');b.type='button';b.id='expBtn';b.className='btn';b.setAttribute('aria-label','ส่งออก Excel');
+b.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span class="newtxt">ส่งออก Excel</span>';
+b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb);else top.appendChild(b);
+})();
+</script>
+<script>/*gnav*/
+/* เมนูหลักชุดเดียวของทั้งระบบ: จอ PC/iPad เป็นแถบเมนูด้านบน · มือถือเป็นแถบล่าง 4 หน้าที่ใช้บ่อย + ปุ่ม "เมนู" ที่เปิดรายการครบทุกหน้า
+   ทุกหน้ามีชื่อหน้า + คำอธิบายใต้เมนู และมีแท็บย่อยได้ชั้นเดียว (เฉพาะเมนูที่มีหลายหน้า) */
+(()=>{const inF=window.top!==window;if(inF&&new URLSearchParams(location.search).has('embed'))return;
+  const CSS=`html{color-scheme:light}main>*+*:not(.drawer):not(.scrim):not(dialog):not(.toast):not(aside):not(script):not(style):not(.bnav):not(.fab),main .pane>*+*:not(.drawer):not(.scrim):not(dialog):not(.toast):not(aside):not(script):not(style):not(.bnav):not(.fab){margin-top:16px!important}main>*:not(.drawer):not(.scrim):not(dialog):not(.toast):not(aside):not(script):not(style):not(.bnav):not(.fab),main .pane>*:not(.drawer):not(.scrim):not(dialog):not(.toast):not(aside):not(script):not(style):not(.bnav):not(.fab){margin-bottom:0!important}.kpis,.hgrid,#tiles,.tiles,.rtiles,.sdgrid{gap:16px!important}.hgrid>*,.sdgrid>*,.kpis>*{margin:0!important}@media(max-width:767px){.kpis,.hgrid,#tiles,.tiles,.rtiles,.sdgrid{gap:12px!important}}@media(min-width:768px){.drawer{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:min(640px,calc(100% - 48px))!important;max-height:calc(100dvh - 48px);border-radius:16px;overflow:hidden;transform:translate(-50%,-48%)!important;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s!important;box-shadow:0 24px 64px rgba(20,30,45,.28)!important}.drawer.on{transform:translate(-50%,-50%)!important;opacity:1;visibility:visible;transition:opacity .18s,transform .18s!important}.drawer .db{min-height:0}}@media(min-width:1100px){.drawer:has(#bHd),.drawer:has(#s-main),.drawer:has(#secWho){width:min(1000px,calc(100% - 64px))!important}#dBody:has(>#bHd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start;align-content:start;grid-auto-flow:row dense}#dBody:has(>#bHd)>*{grid-column:1;min-width:0}#dBody:has(>#bHd)>.rstat{grid-column:1/-1;order:-3}#dBody:has(>#bHd)>#bW{grid-column:2;order:-2}#dBody:has(>#bHd)>.rnote{grid-column:1/-1}#dBody:has(>#bHd)>#bHd{grid-column:2;grid-row:span 4;order:-1}#dBody:has(>#bHd)>#bBy~.blk{grid-column:1/-1}#dBody:has(>#bHd),.db:has(>#secWho){align-items:stretch}#dBody:has(>#bHd)>.blk,.db:has(>#secWho)>.sec{margin-top:0;margin-bottom:0}#dBody:has(>#bHd),.db:has(>#secWho){row-gap:12px}.db:has(>#s-main){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start;align-content:start;grid-auto-flow:row dense}.db:has(>#s-main)>*{grid-column:2;min-width:0}.db:has(>#s-main)>.alert{grid-column:1/-1;order:-2}.db:has(>#s-main)>#s-main{grid-column:1;grid-row:span 6;order:-1}.db:has(>#secWho){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start;align-content:start;grid-auto-flow:row dense}.db:has(>#secWho)>*{grid-column:1;min-width:0}.db:has(>#secWho)>#details{grid-column:1/-1}.db:has(>#secWho)>#secHow{grid-column:2;grid-row:span 2;order:-1}}@media(min-width:768px){main{padding-left:24px!important;padding-right:24px!important}.mbar{padding:0 16px!important}}@media(min-width:1100px){main{padding-left:32px!important;padding-right:32px!important}.mbar{padding:0 32px!important}}html.inframe,html.inframe *{scrollbar-width:none}html.inframe ::-webkit-scrollbar{display:none}.msheet .ml{scrollbar-width:thin}@media(max-width:767px){input,select,textarea{font-size:16px!important}}.mlogo{display:none}.top h1{display:none!important}.rhead>h2{display:none}
+.proto,header.top .hid,.menu [data-soon],.menu hr{display:none!important}.nox{display:none!important}
+.ptitle{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 14px}.ptitle .ptl{flex:1 1 220px;min-width:0}.ptitle .pact{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}.ptitle .pact:empty{display:none}.ptitle h2{margin:0;font-size:1.5rem;font-weight:700;line-height:1.25;color:var(--ink)}.ptitle p{margin:2px 0 0;color:var(--muted);font-size:.875rem}
+.pback{display:none;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink-2);flex:none;padding:0;cursor:pointer}.pback .ic{width:20px;height:20px}.mtitle{display:none}
+.mbar{display:none}
+@media(min-width:768px){:root{--rail:0px!important;--top:54px!important}nav.rail{display:none!important}header.top{display:none!important}
+.mbar{position:sticky;top:0;z-index:30;height:54px;display:flex;align-items:center;gap:6px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}.mlinks{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.mlinks::-webkit-scrollbar{display:none}
+.mbar img{width:40px;height:40px;flex:none;margin-right:12px}
+.mlinks a{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:10px;font-weight:600;font-size:1rem;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.mlinks a .ic{width:18px;height:18px;flex:none}.mlinks a:hover{background:var(--olive-50)}.mlinks a[aria-current]{background:var(--olive);color:#fff}
+.mbar .mvm{flex:none;display:none;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--ink-2)}.mbar .mvm:hover{background:var(--olive-50)}.mbar .mvm .ic{width:20px;height:20px}
+.mbar .whoall{margin-left:0}.mbar .whoall>.wout{display:none}.mbar .whoall .whoc{height:38px;padding:0 10px;border-radius:10px;cursor:pointer;gap:7px}.mbar .whoall .whoc:hover{background:var(--olive-50)}.mbar .whoall .whoc .rp{display:none}.mbar .whoall .whoc::after{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg) translateY(-2px);margin-left:2px}}
+@media(min-width:1100px){.mbar .mvm{display:grid}}
+@media(min-width:768px) and (max-width:1099px){.mbar{padding:0 12px}.mlinks a{padding:0 8px;font-size:.875rem}.mlinks a .ic{display:none}.mbar img{margin-right:6px}.mbar .whoall .whoc b{display:none}}
+@media(max-width:767px){.pback{display:grid}.mtitle{display:block;flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ptitle h2{font-size:1.25rem}.ptitle .ptl{flex:1 1 auto}.ptitle .ptl p{display:none}.ptitle .pact:has(.datenav){width:100%;justify-content:flex-start}.ptitle .pact .datenav{flex:1 1 0;min-width:0;display:flex}.ptitle .pact .datenav .datebtn .ic{display:none}.ptitle .pact .datenav .datebtn{padding:0 8px;justify-content:center}header.top .whoall>.wout{display:inline-flex!important}header.top .whoall .whoc{background:none!important;cursor:default;width:auto}header.top .whoall .whoc .ic{width:24px;height:24px}header.top .mhome{cursor:pointer}nav.bnav a{min-width:0;padding-left:0!important;padding-right:0!important}nav.bnav a span{font-size:12px!important;white-space:nowrap}main{padding-left:16px!important;padding-right:16px!important}header.top{padding-left:16px!important;padding-right:16px!important}.ptitle .pact .datenav .datebtn{flex:1;max-width:none}}
+dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:86vh;border-radius:20px 20px 0 0;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 -6px 28px rgba(20,30,45,.16);border-top:1px solid var(--line)}dialog.msheet[open]{display:flex;flex-direction:column}dialog.msheet::backdrop{background:transparent}
+.msheet .mh{display:flex;align-items:center;justify-content:space-between;padding:16px 8px;position:sticky;top:0;background:#fff}.msheet .mh b{font-size:1.125rem}.msheet .mh button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;padding:0}.msheet .mh .ic{width:20px;height:20px}
+.msheet .ml{padding:0 10px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;flex:1;min-height:0}.msheet a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}.msheet a .ic{width:22px;height:22px;color:var(--olive);flex:none}
+.msheet a.sub{min-height:42px;padding-left:46px;font-weight:500;color:var(--ink-2)}.msheet a[aria-current]{background:var(--olive-100);color:var(--olive-700)}.msheet a.sub.lk::after{content:"Admin";font-size:.8125rem;border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:auto;color:var(--muted)}`;
+  {const c=document.createElement('style');c.textContent=CSS;document.head.appendChild(c)}
+  const P='hd-today-prototype.html',PT='hd-patients-prototype.html',Q='hd-qi-prototype.html',S='hd-stock-prototype.html',A='hd-admin-prototype.html',R='hd-report-prototype.html',T='hd-settings-prototype.html';
+  const sv=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  /* แต่ละรายการ: [ไฟล์, hash, ชื่อ, เฉพาะแอดมิน, คำอธิบายใต้ชื่อหน้า] · เมนูที่มีรายการเดียวจะไม่มีแท็บย่อย */
+  const G=[
+    {k:'home',t:'ภาพรวม',s:'ภาพรวม',ic:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
+      it:[[R,'home','ภาพรวม',0,'จำนวนครั้งฟอก งานที่ต้องติดตาม และยอดเบิกโดยประมาณ']]},
+    {k:'rec',t:'บันทึกการฟอก',s:'บันทึกฟอก',ic:sv('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
+      it:[[P,'','บันทึกการฟอก',0,'จัดคิวและกรอกข้อมูลการฟอกของแต่ละวัน']]},
+    {k:'pt',t:'เวชระเบียน',s:'เวชระเบียน',ic:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="13" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>'),
+      it:[[PT,'','เวชระเบียน',0,'ข้อมูลคนไข้ สิทธิ์ แพทย์ ยา และใบส่งตัว']]},
+    {k:'qi',t:'ตัวชี้วัด',s:'ตัวชี้วัด',ic:sv('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),
+      it:[[Q,'','ตัวชี้วัดคุณภาพ',0,'จดเหตุการณ์ไม่พึงประสงค์ของคนไข้ แล้วนับรวมรายเดือน']]},
+    {k:'claim',t:'ตรวจเบิก',s:'ตรวจเบิก',ic:sv('<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/>'),
+      it:[[R,'daily','ตรวจรายวัน',0,'ดูว่าแต่ละวันกรอกครบ ส่งเบิก และผ่านแล้วหรือยัง'],[R,'st15','Statement เบิก',0,'รายการเบิกของแต่ละสิทธิ์ตามช่วงวันที่'],[R,'stm','ผลตรวจ STM',0,'เทียบข้อมูลที่กรอกกับ Statement ที่ได้รับกลับมา']]},
+    {k:'st',t:'สต็อก',s:'สต็อก',ic:sv('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
+      it:[[S,'dash','สรุปสต็อก',0,'ของใกล้หมด ใกล้หมดอายุ และมูลค่าคงเหลือ'],[S,'bal','ยาและวัสดุ',0,'ยอดคงเหลือ รับเข้า เบิกออก แยกตามล็อต'],[S,'po','สั่งซื้อ',0,'ใบสั่งซื้อและบริษัทยา'],[S,'hist','ประวัติเคลื่อนไหว',0,'รายการรับเข้าและเบิกออกย้อนหลัง']]},
+    {k:'hr',t:'บุคลากร',s:'บุคลากร',ic:sv('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+      it:[[A,'roster','เวร',0,'จัดเวรพยาบาลและผู้ช่วยรายวัน'],[A,'staff','พนักงาน',1,'รายชื่อและระดับของพนักงาน'],[A,'pay','ค่าแรง',1,'สรุปค่าแรงรายเดือน'],[A,'df','ค่าแพทย์',1,'สรุปค่าตอบแทนแพทย์']]},
+    {k:'rp',t:'รายงาน',s:'รายงาน',ic:sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>'),
+      it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
+    {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
+      it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
+  const BOT=['home','rec','pt','claim','st']; /* แถบล่างบนมือถือ */
+  const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
+  const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
+  const page=location.pathname.split('/').pop()||P;
+  const staff=()=>{try{const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),L=JSON.parse(localStorage.getItem('hdAdmin')||'null');const u=((L&&L.users)||[]).find(x=>a&&x.id===a.id);return !!u&&u.role==='staff'}catch(e){return false}};
+  const where=()=>{const h0=location.hash.slice(1),h=h0;let gi=-1,ii=-1;
+    G.forEach((g,i)=>g.it.forEach((x,j)=>{if(gi<0&&x[0]===page&&(x[1]===h||(!x[1])))gi=i,ii=j}));
+    if(gi<0)G.forEach((g,i)=>g.it.forEach((x,j)=>{if(gi<0&&x[0]===page&&x[1]===DEF[page])gi=i,ii=j}));
+    return [gi,ii]};
+  const href=x=>x[0]===page?(x[1]?'#'+x[1]:x[0]):x[0]+(x[1]?'#'+x[1]:'');
+  const attr=x=>x[0]===page&&x[1]?(page===R?` data-p="${x[1]}"`:` data-pane="${x[1]}"`):'';
+  /* แท็บเก่าที่ฝังในหัวและในหน้า เอาออกให้เหลือเมนูชุดเดียว */
+  const top=document.querySelector('header.top'),main=document.querySelector('main');
+  if(top)top.querySelectorAll(':scope>nav.seg').forEach(n=>n.remove());
+  /* แถบเมนูด้านบน (PC / iPad) */
+  const bar=document.createElement('nav');bar.className='mbar';bar.setAttribute('aria-label','เมนูหลัก');
+  bar.innerHTML='<img src="meya-logo.png" alt="มียา.com"><div class="mlinks">'+G.map(g=>`<a href="${href(g.it[0])}"${attr(g.it[0])} data-g="${g.k}">${g.ic}<span>${g.t}</span></a>`).join('')+'</div>'+(inF?'':`<a class="mvm" href="hd-preview.html" title="ดูแบบมือถือ" aria-label="ดูแบบมือถือ">${sv('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}</a>`);
+  {const v=bar.querySelector('.mvm');if(v)v.onclick=e=>{e.preventDefault();location.href='hd-preview.html?d=phone&u='+encodeURIComponent(page+(/^#[a-z0-9]+$/.test(location.hash)?location.hash:''))}}
+  /* ปุ่มที่ไม่มีประโยชน์: เมนู 3 จุดของหน้าที่เหลือแต่ "พิมพ์หน้านี้" หรือรายการที่ยังไม่ได้ทำ */
+  if(top&&(page===R||page===PT)){const mw=top.querySelector('.menuwrap');if(mw){mw.hidden=true;mw.style.display='none'}}
+  if(top)top.parentNode.insertBefore(bar,top);
+  /* แถบล่าง (มือถือ) */
+  const sheet=document.createElement('dialog');sheet.className='msheet';document.body.appendChild(sheet);sheet.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+  const openSheet=()=>{const [gi,ii]=where(),st=staff();
+    sheet.innerHTML=`<div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.t}</a>`:`<a href="${href(g.it[0])}">${g.ic}${g.t}</a>`+g.it.map((x,j)=>`<a class="sub${x[3]&&st?' lk':''}" href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')).join('')}</div>`;
+    sheet.querySelector('.mh button').onclick=()=>sheet.close();sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sheet.close()));
+    sheet.onclick=e=>{if(e.target===sheet)sheet.close()};sheet.showModal();document.documentElement.style.overflow='hidden'};
+  const bots=[...document.querySelectorAll('nav.bnav')];
+  bots.forEach(b=>{b.querySelectorAll(':scope>a,:scope>button').forEach(a=>a.remove());
+    BOT.forEach(k=>{const g=G.find(x=>x.k===k),a=document.createElement('a');a.href=href(g.it[0]);a.dataset.g=k;a.innerHTML=g.ic+'<span>'+g.s+'</span>';b.appendChild(a)});
+    const m=document.createElement('a');m.href='#';m.dataset.g='menu';m.setAttribute('role','button');m.innerHTML=I_MENU+'<span>เพิ่มเติม</span>';m.onclick=e=>{e.preventDefault();openSheet()};b.appendChild(m)});
+  /* ชื่อหน้า + ปุ่มกลับ (มือถือ) + แท็บย่อย */
+  let nav=main&&main.querySelector('nav.mseg,nav.phone-seg');
+  if(main)main.querySelectorAll('nav.mseg,nav.phone-seg').forEach(n=>{if(n!==nav)n.remove()});
+  if(main&&!nav){nav=document.createElement('nav');main.prepend(nav)}
+  if(nav){nav.className='seg gnav';nav.setAttribute('aria-label','หน้าย่อย')}
+  if(nav){const gfx=()=>{const o=nav.scrollWidth-nav.clientWidth;nav.classList.toggle('ml',o>2&&nav.scrollLeft>2);nav.classList.toggle('mr',o>2&&nav.scrollLeft<o-2)},gct=()=>{const a=nav.querySelector('[aria-current]');if(a&&nav.scrollWidth>nav.clientWidth+2){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=r.left-n.left-(n.width-r.width)/2}gfx()};nav.addEventListener('scroll',gfx,{passive:true});new MutationObserver(gct).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('resize',gct);setTimeout(gct,80)}
+  let pt=null;if(main){pt=document.createElement('div');pt.className='ptitle';pt.innerHTML='<div class="ptl"></div><div class="pact"></div>';main.prepend(pt)}
+  /* มือถือ: ปุ่มกลับ (ไปภาพรวมเสมอ) + ชื่อหน้า อยู่ในหัวจอ */
+  const pb=document.createElement('button');pb.className='pback';pb.type='button';pb.setAttribute('aria-label','กลับไปภาพรวม');pb.innerHTML=I_BACK;pb.onclick=()=>{location.href=href(G[0].it[0])};
+  const mt=document.createElement('b');mt.className='mtitle';const lg=document.createElement('img');lg.className='mhome';lg.src='meya-logo.png';lg.alt='มียา.com';lg.style.cssText='width:40px;height:40px;flex:none';lg.onclick=()=>{location.href=href(G[0].it[0])};
+  /* จอ PC/iPad: ผู้ใช้ไปอยู่ในแถบเมนู ปุ่มของหน้าไปอยู่บรรทัดเดียวกับชื่อหน้า · มือถือ: คงหัวจอเดิม */
+  const mq=matchMedia('(min-width:768px)');let orig=null;
+  const place=()=>{if(!top||!pt)return;if(!orig)orig=[...top.children];const who=top.querySelector('.whoall')||bar.querySelector('.whoall'),pact=pt.querySelector('.pact');
+    if(mq.matches){orig.forEach(e=>{if(e===who)bar.appendChild(e);else if(!e.matches('h1,.grow,.proto,.hid'))pact.appendChild(e)})}
+    else{top.prepend(lg);pt.prepend(pb);let gr=false;orig.forEach(e=>{if(e===who||e.matches('.grow')){top.appendChild(e);if(e!==who)gr=true}else if(!e.matches('h1,.proto,.hid'))pact.appendChild(e)});
+      if(!gr){const s=document.createElement('span');s.className='grow';s.style.flex='1';lg.after(s);orig.splice(0,0,s)}}
+    pt.classList.toggle('pe',!pact.children.length)};
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',place);else setTimeout(place,0);mq.addEventListener('change',place);
+  let cur=-2;
+  const draw=()=>{const [gi,ii]=where();if(gi<0)return;const g=G[gi],st=staff(),x=g.it[ii]||g.it[0];
+    if(pt){pt.querySelector('.ptl').innerHTML=`<h2>${x[2]}</h2><p>${x[4]||''}</p>`;pb.style.display=g.k==='home'?'none':'';mt.textContent=x[2];
+      const eb=document.getElementById('expBtn');if(eb){eb.classList.toggle('nox',g.k==='home');const t=eb.querySelector('.newtxt');if(t)t.textContent='ส่งออก Excel: '+x[2];eb.setAttribute('aria-label','ส่งออก Excel: '+x[2])}}
+    if(gi!==cur){cur=gi;
+      if(nav){nav.innerHTML=g.it.map(y=>`<a href="${href(y)}"${attr(y)}>${y[2]}</a>`).join('');nav.style.setProperty('display',g.it.length>1?'flex':'none','important')}
+      }
+    bar.querySelectorAll('a[data-g]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===g.k));
+    bots.forEach(b=>b.querySelectorAll('a[data-g]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===g.k||(a.dataset.g==='menu'&&!BOT.includes(g.k)))));
+    if(nav)[...nav.children].forEach((a,j)=>{a.toggleAttribute('aria-current',j===ii);a.classList.toggle('lk',!!g.it[j][3]&&st)})};
+  draw();addEventListener('hashchange',()=>setTimeout(draw,0));
+})();
+</script>
+<script>/*whoall*/
+(()=>{const AK='hdAuth',IDLE=18e5,R={god:'God Admin',admin:'Admin',staff:'พนักงาน'};
+  const top=document.querySelector('header.top');if(!top)return;
+  let box=document.getElementById('who');if(!box){box=document.createElement('div');box.id='who';top.appendChild(box)}
+  box.classList.add('whoall');
+  const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const me=touch=>{try{const a=JSON.parse(sessionStorage.getItem(AK)||'null');if(!a||Date.now()-a.t>IDLE)return null;
+    const L=JSON.parse(localStorage.getItem('hdAdmin')||'null'),u=((L&&L.users)||[]).find(x=>x.id===a.id&&x.active!==false);if(!u)return null;
+    if(touch)sessionStorage.setItem(AK,JSON.stringify({id:a.id,t:Date.now()}));return u}catch(e){return null}};
+  const page=location.pathname.split('/').pop(),isAdmin=page==='hd-admin-prototype.html';
+  const inUrl=()=>isAdmin?'#pay':'hd-admin-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:''))+'#pay';
+  const icU='<svg class="ic"><use href="#i-user"/></svg>';const icA='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 8-4.9"/><path d="M17.5 12.5l4 1.5v3c0 2.3-1.6 3.9-4 4.8-2.4-.9-4-2.5-4-4.8v-3z"/><path d="m15.9 17.2 1.2 1.2 2-2.2"/></svg>';
+  let last=null;
+  const draw=force=>{const u=me(),k=u?u.id+u.role+u.user:'';if(!force&&k===last)return;last=k;
+    if(u)box.innerHTML=`<button type="button" class="whoc" aria-label="${E(u.user)} ${R[u.role]||''}" aria-expanded="false">${u.role==='staff'?icU:icA}<b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></button><button class="wbtn wout" type="button">ออกจากระบบ</button><div class="wmenu" hidden><span><b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></span><button class="wbtn wout" type="button">ออกจากระบบ</button></div>`;
+    else{location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
+    box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.replace('hd-login-prototype.html')});
+    const c=box.querySelector('.whoc'),m=box.querySelector('.wmenu');
+    if(c)c.onclick=e=>{{const w=box.querySelector(':scope>.wout');if(w&&getComputedStyle(w).display!=='none')return}e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
+  document.addEventListener('click',e=>{const m=box.querySelector('.wmenu');if(m&&!m.hidden&&!box.contains(e.target)){m.hidden=true;box.querySelector('.whoc').setAttribute('aria-expanded','false')}});
+  ['click','keydown'].forEach(e=>document.addEventListener(e,()=>me(true),{passive:true}));
+  window.hdWho=draw;draw(true);setInterval(()=>draw(),30000);window.addEventListener('pageshow',()=>draw(true));
+})();
+</script>
+<script>/*hdx*/
+(()=>{const J=(s,k)=>{try{return JSON.parse(s.getItem(k)||'null')}catch(e){return null}};
+  window.hdMe=()=>{const a=J(sessionStorage,'hdAuth'),L=J(localStorage,'hdAdmin');return ((L&&L.users)||[]).find(x=>a&&x.id===a.id)||null};
+  window.hdRole=()=>{const u=hdMe();return u?u.role:'staff'};
+  window.hdIsAdmin=()=>hdRole()!=='staff';
+  /* รายชื่อให้เลือกเป็นผู้บันทึก: แพทย์ (จากหน้านี้) + พยาบาล/ผู้ช่วย (จากหน้าพนักงาน) */
+  window.hdPeople=docs=>{const L=J(localStorage,'hdAdmin'),st=((L&&L.staff)||[]).filter(s=>s.active!==false&&s.name);
+    return [['แพทย์',(docs||[]).filter(Boolean)],['พยาบาล',st.filter(s=>s.role!=='aide').map(s=>s.name)],['ผู้ช่วย',st.filter(s=>s.role==='aide').map(s=>s.name)]].filter(g=>g[1].length)};
+  const css=document.createElement('style');css.textContent=`dialog.hdx{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(20,40,60,.25);color:var(--ink,#1c2733);font:inherit}
+dialog.hdx::backdrop{background:rgba(20,32,45,.45)}.hdx h2{margin:0;padding:18px 20px 0;font-size:1.125rem}.hdx .hb{padding:10px 20px 4px;color:var(--ink-2,#445);line-height:1.6}.hdx .hb p{margin:0 0 8px}
+.hdx .ha{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px 18px}.hdx .ha button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line,#dde3ea);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink-2,#445)}
+.hdx .ha button.primary{background:var(--olive-600,#2f5d8a);border-color:var(--olive-600,#2f5d8a);color:#fff}.hdx .ha button.danger{background:#C2483B;border-color:#C2483B;color:#fff}
+.hdx .hw{background:var(--warn-bg,#fdf3d7);color:var(--warn-ink,#7a5a00);border-radius:10px;padding:8px 12px;font-size:.875rem;margin:0 0 8px}
+@media(max-width:520px){.hdx .ha button{flex:1}}`;document.head.appendChild(css);
+  window.hdAsk=(title,html,btns)=>new Promise(res=>{const d=document.createElement('dialog');d.className='hdx';const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    d.innerHTML=`<h2>${E(title)}</h2><div class="hb">${html}</div><div class="ha">${btns.map((b,i)=>`<button type="button" data-i="${i}" class="${b.cls||''}">${E(b.label)}</button>`).join('')}</div>`;
+    document.body.appendChild(d);let done=false;const fin=v=>{if(done)return;done=true;try{d.close()}catch(e){}d.remove();res(v)};
+    d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fin(btns[+b.dataset.i].value));d.addEventListener('click',e=>{if(e.target===d)fin(false)});d.addEventListener('cancel',e=>{e.preventDefault();fin(false)});
+    d.showModal();(d.querySelector('button:not(.danger):not(.primary)')||d.querySelector('button')).focus()});
+  window.hdConfirm=(title,html,label)=>hdAsk(title,html,[{label:'ไม่ลบ',value:false},{label:label||'ลบ',value:true,cls:'danger'}]);
+  window.hdNeedAdmin=(what,toastFn)=>{if(hdIsAdmin())return true;(toastFn||(()=>{}))(`${what}ได้เฉพาะบัญชี Admin`,true);return false};
+})();</script>
+<script>/*flow61*/
+const RXK='hdPtHd';
+const rxAll=()=>{try{const o=JSON.parse(localStorage.getItem(RXK)||'null');return o&&o.p?o:{v:1,p:{}}}catch(e){return {v:1,p:{}}}};
+const rxDz=()=>{const s=new Set();try{const o=JSON.parse(localStorage.getItem('hdDz')||'null');(o&&o.l||[]).forEach(v=>s.add(v))}catch(e){}try{const R=(JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{};for(const k in R)if(R[k].dz)s.add(R[k].dz)}catch(e){}const P=rxAll().p;for(const h in P)if(P[h].dz)s.add(P[h].dz);return [...s].sort((a,b)=>a.localeCompare(b,'th'))};
+function renderRx(){const w=document.getElementById('rxW'),sm=document.getElementById('rxSum');if(!w)return;const hn=cur&&cur.id?cur.hn:'';
+  if(!hn){w.innerHTML='<p class="rxn">บันทึกคนไข้ก่อน แล้วจึงตั้งค่านี้ได้</p>';if(sm)sm.textContent='';return}
+  const r=rxAll().p[hn]||{},op=(L,v)=>L.map(([k,t])=>`<option value="${esc(k)}"${k===(v??'')?' selected':''}>${esc(t)}</option>`).join('');
+  w.innerHTML=`<div class="rxg">
+    <label class="f"><span>membrane type</span><select data-rx="mem">${op([['','– ยังไม่ตั้ง –'],['U','unsub cellul'],['S','sub cellul'],['Y','synthetic']],r.mem)}</select></label>
+    <label class="f"><span>dialyzer type</span><select data-rx="dzt">${op([['','– ยังไม่ตั้ง –'],['L','low flux'],['H','high flux'],['D','dbl hi flux']],r.dzt)}</select></label>
+    <label class="f"><span>Bld Flow Rate (ml/min)</span><input data-rx="bf" inputmode="numeric" autocomplete="off" placeholder="400" value="${r.bf??''}"></label>
+    <label class="f"><span>new dialyzer</span><select data-rx="reuse">${op([['','– ยังไม่ตั้ง –'],['new','Y ใหม่'],['reuse','N ใช้ซ้ำ']],r.reuse)}</select></label>
+    <label class="f"><span>HD mode</span><select data-rx="mode">${op([['','– ยังไม่ตั้ง –'],['C','Chronic'],['A','Acute']],r.mode)}</select></label>
+    <label class="f"><span>รุ่นตัวกรอง</span><select data-rx="dz">${op([['','– ยังไม่ตั้ง –'],...rxDz().map(v=>[v,v]),['__new','+ เพิ่มรุ่นใหม่…']],r.dz)}</select><input data-rxnew placeholder="พิมพ์ชื่อรุ่นตัวกรองใหม่" aria-label="ชื่อรุ่นตัวกรองใหม่" hidden></label>
+    <label class="f"><span>เส้นฟอกเลือด (VA)</span><select data-rx="acc">${op([['','– ยังไม่ตั้ง –'],['AVF','AVF'],['AVG','AVG'],['DLC','สายสวน DLC'],['PERM','Perm cath']],r.acc)}</select></label></div>
+    <p class="rxn">ใช้เป็นค่าเริ่มต้นตอนเปิดบันทึกการฟอกครั้งถัดไป แก้เฉพาะครั้งได้ และไม่เปลี่ยนบันทึกครั้งก่อน · บันทึกทันที เก็บในเครื่องนี้ (ต้นแบบ)</p>`;
+  if(sm)sm.textContent=Object.keys(r).length?'ตั้งไว้แล้ว':'ยังไม่ตั้ง'}
+(()=>{const w=document.getElementById('rxW');if(!w)return;
+  w.addEventListener('input',e=>e.stopPropagation());
+  w.addEventListener('change',e=>{e.stopPropagation();const hn=cur&&cur.id?cur.hn:'';if(!hn)return;const el=e.target,A=rxAll(),r={...(A.p[hn]||{})};let k=el.dataset.rx,v=el.value.trim();
+    if(el.hasAttribute('data-rxnew')){if(!v)return;k='dz';try{const o=JSON.parse(localStorage.getItem('hdDz')||'null'),l=o&&Array.isArray(o.l)?o.l:[];if(!l.includes(v)){l.push(v);localStorage.setItem('hdDz',JSON.stringify({v:1,l}))}}catch(x){}}
+    else if(k==='dz'&&v==='__new'){const i=w.querySelector('[data-rxnew]');i.hidden=false;i.focus();return}
+    if(!k)return;
+    if(k==='bf'){if(v){const n=+v;if(!(/^\d+$/.test(v)&&n>=50&&n<=600)){toast('Blood flow ต้องเป็นตัวเลข 50–600',true);renderRx();return}v=n}}
+    if(v===''||v==null)delete r[k];else r[k]=v;
+    if(Object.keys(r).length)A.p[hn]=r;else delete A.p[hn];
+    try{localStorage.setItem(RXK,JSON.stringify(A));toast('บันทึกค่าตั้งต้นการฟอกแล้ว')}catch(x){toast('บันทึกในเครื่องไม่สำเร็จ',true)}
+    renderRx()})})();
+</script>
+<script>/*rsp70*/(()=>{const CFG=[['table.st15',2,1],['table.pay',1,0],['table.perm',1,0],['table.yt',1,0],['#pane-home table.rt',1,0]];
+const lab=t=>{const h=t.tHead&&t.tHead.rows[0];if(!h)return;const L=[];[...h.cells].forEach(c=>{for(let i=0;i<c.colSpan;i++)L.push(c.textContent.replace(/\s+/g,' ').trim())});
+  const ti=+t.dataset.rspT||1;[...t.tBodies].concat(t.tFoot?[t.tFoot]:[]).forEach(b=>[...b.rows].forEach(r=>{let k=0;[...r.cells].forEach(c=>{if(c.colSpan===1){c.setAttribute('data-l',L[k]||'');c.classList.toggle('rsp-t',k===ti-1);c.classList.toggle('rsp-e',!c.textContent.trim()&&!c.querySelector('input,select,button,svg'))}k+=c.colSpan})}))};
+let q=0;const run=()=>{q=0;CFG.forEach(([s,ti,md])=>document.querySelectorAll(s).forEach(t=>{t.classList.add('rsp');if(md)t.classList.add('rsp-md');t.dataset.rspT=ti;lab(t)}))};
+const sch=()=>{if(!q)q=requestAnimationFrame(run)};new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',sch);sch()})();</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="meya-logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เข้าสู่ระบบ · ต้นแบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#2E74B5;--olive-50:#F2F7FC;--olive-100:#E3EFFA;--olive-600:#255F96;--olive-700:#1E4F7E;--cream:#F5F7FA;--ink:#1F2933;--ink-2:#4A5563;--muted:#6B7480;--line:#E2E7ED;--lime:#8CC4F0;--warn-bg:#FFF4D6;--warn-ink:#6B5413;--warn-line:#E5C66E;--bad-bg:#FBE9E4;--bad-ink:#8A2E1A}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;font-family:"Sarabun",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--cream)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:8px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1rem;color:var(--ink-2)}
+.brand .logo{width:44px;height:44px;border-radius:14px;background:var(--olive);display:grid;place-items:center;color:#fff}.brand .logo .ic{width:24px;height:24px}
+.brand .logo{width:72px;height:72px;background:none;border-radius:0}.brand .logo img{width:100%;height:100%;display:block}
+.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(31,41,51,.06),0 8px 24px -12px rgba(31,41,51,.18);padding:28px 26px}
+h1{margin:0 0 4px;font-size:1.125rem}
+.sub{margin:0 0 20px;color:var(--muted);font-size:.875rem}
+form{display:flex;flex-direction:column;gap:14px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:.875rem;color:var(--ink-2);font-weight:500}
+label.f input{height:48px;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;font-size:1rem;color:var(--ink);min-width:0}
+label.f input:focus{outline:0;border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-100)}
+.pwrow{position:relative;display:block}.pwrow input{padding-right:50px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:9px;background:none;color:var(--muted);display:grid;place-items:center}
+.eye:hover,.eye[aria-pressed="true"]{background:var(--olive-50);color:var(--olive-700)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;border:1px solid var(--olive-600);background:var(--olive-600);color:#fff;font-weight:700;font-size:1rem}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:#fff;color:var(--ink-2);border-color:var(--line);font-weight:600}
+.hint{margin:-6px 0 0;min-height:0;font-size:.875rem;color:var(--warn-ink)}.hint:empty{display:none}
+.ferr{margin:0;background:var(--bad-bg);color:var(--bad-ink);border-radius:10px;padding:8px 12px;font-size:.875rem}
+.who{display:flex;align-items:center;gap:8px;background:var(--olive-50);border-radius:12px;padding:10px 12px;font-size:.875rem}
+.note{display:flex;gap:6px;align-items:flex-start;justify-content:center;margin:0;max-width:400px;text-align:center;color:var(--muted);font-size:.8125rem}.note .ic{width:16px;height:16px;margin-top:2px}
+.warnbox{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:12px;padding:10px 12px;font-size:.875rem}
+@media(max-width:480px){.card{padding:22px 18px;border-radius:16px}}
+/*gutter67*/html:not(.inframe):not(.embed){scrollbar-gutter:stable}
+/*ds68 กฎกลาง: ปุ่มและช่องกรอกขนาดเท่ากันทุกหน้า*/
+:root{--ctl-h:44px;--ctl-r:12px}
+.btn{height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:600!important;line-height:1.2}
+.btn.icon{width:var(--ctl-h)!important;min-width:var(--ctl-h)!important;padding:0!important}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn[aria-busy="true"]{pointer-events:none;opacity:.7}
+.btn.danger{color:#A33A2B;border-color:#E8C3B8;background:#fff}
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]):not([type=color]):not(.wi input):not(td input),select:not(td select){height:var(--ctl-h)!important;min-height:var(--ctl-h);border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:500}
+.wi:not(.hctw){height:var(--ctl-h)!important;border-radius:var(--ctl-r)!important}
+.wi:not(.hctw) input{font-size:1rem!important}
+textarea{border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:400}
+button.dp{min-height:var(--ctl-h);border-radius:var(--ctl-r)!important;font-size:1rem}
+.chip,.fchip{min-height:40px!important;height:auto!important;border-radius:999px!important;font-size:.9375rem!important;font-weight:600!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+</svg>
+<div class="brand"><span class="logo"><img src="meya-logo.png" alt="มียา.com"></span>ระบบบันทึกฟอกเลือด</div>
+<main class="card" id="card"></main>
+<p class="note"><svg class="ic"><use href="#i-info"/></svg><span>ต้นแบบ: ระบบล็อกอินนี้ทำงานในเบราว์เซอร์เท่านั้น ยังไม่ใช่ระบบความปลอดภัยจริง</span></p>
+<script>
+function sha256hex(str){
+  const b=new TextEncoder().encode(str);const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=0x80;const bits=l*8;for(let i=0;i<4;i++)m[n-1-i]=(bits>>>(8*i))&255;m[n-5]=Math.floor(bits/2**32)&255;
+  const w=new Uint32Array(64);const r=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=(m[o+4*i]<<24)|(m[o+4*i+1]<<16)|(m[o+4*i+2]<<8)|m[o+4*i+3];
+    for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+    let[a,bb,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){const S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+    H=[H[0]+a,H[1]+bb,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x=>x|0)}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+function pwHash(salt,pw){let h=salt+'|'+pw;for(let i=0;i<500;i++)h=sha256hex(h+'|'+salt);return h}
+const AK='hdAuth',IDLE=18e5,HOME='hd-report-prototype.html#home';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ADM=()=>{try{return JSON.parse(localStorage.getItem('hdAdmin')||'null')}catch(e){return null}};
+function pwRule(pw){if(pw!==pw.trim())return 'ห้ามขึ้นต้นหรือลงท้ายด้วยช่องว่าง';if(/[฀-๿]/.test(pw))return 'ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข และสัญลักษณ์เท่านั้น';if(pw.length<8)return 'อย่างน้อย 8 ตัวอักษร';if(!/[A-Za-z]/.test(pw)||!/\d/.test(pw))return 'ต้องมีทั้งตัวอักษรและตัวเลข';return ''}
+const nx=new URLSearchParams(location.search).get('next');
+const NEXT=nx&&/^hd-[a-z]+-prototype\.html(#[a-z]+)?$/.test(nx)&&nx.indexOf('hd-login')<0?nx:HOME;
+const go=()=>location.replace(NEXT);
+const BAD=!/^(https?|file):$/.test(location.protocol);
+function eye(id){const p=$('#'+id),b=p.nextElementSibling;b.onclick=()=>{const on=p.type==='password';p.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'ซ่อนรหัสผ่าน':'แสดงรหัสผ่าน')}}
+const pwBox=(id,lbl,ac)=>`<label class="f">${lbl}<span class="pwrow"><input id="${id}" type="password" autocomplete="${ac}"><button type="button" class="eye" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button></span></label>`;
+function login(){
+  const L=ADM(),n=(L.users||[]).filter(u=>u.active!==false).length;
+  $('#card').innerHTML=`<h1>เข้าสู่ระบบ</h1><p class="sub">ใช้บัญชีพนักงานหรือแอดมิน</p>
+    ${n?`<form id="f" novalidate>
+      <label class="f">ชื่อผู้ใช้<input id="u" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+      ${pwBox('p','รหัสผ่าน','current-password')}
+      <p class="hint" id="hint" aria-live="polite"></p><p class="ferr" id="err" hidden></p>
+      <button class="btn" type="submit" id="go">เข้าสู่ระบบ</button></form>`
+    :`<p class="warnbox">ยังไม่มีบัญชีที่ใช้งานได้ ติดต่อผู้ดูแลระบบ</p>`}`;
+  if(!n)return;
+  const p=$('#p');eye('p');
+  const hint=e=>{const v=p.value,caps=e&&e.getModifierState&&e.getModifierState('CapsLock');$('#hint').textContent=/[฀-๿]/.test(v)?'รหัสผ่านมีตัวอักษรไทย ตรวจว่าแป้นพิมพ์เป็นภาษาอังกฤษ':caps?'เปิด Caps Lock อยู่':''};
+  p.addEventListener('keyup',hint);p.addEventListener('input',hint);
+  $('#u').focus();
+  $('#f').onsubmit=async e=>{e.preventDefault();
+    const err=m=>{$('#err').textContent=m;$('#err').hidden=false;p.value='';p.focus()};
+    const lk=+sessionStorage.getItem('hdLock')||0;if(Date.now()<lk)return err(`ใส่ผิดหลายครั้ง ลองใหม่ในอีก ${Math.ceil((lk-Date.now())/1000)} วินาที`);
+    const name=$('#u').value.trim().toLowerCase();if(!name){$('#u').focus();return err('ใส่ชื่อผู้ใช้')}
+    $('#go').disabled=true;
+    const L=ADM(),raw=p.value,u=L.users.find(x=>x.user.toLowerCase()===name);
+    await new Promise(r=>setTimeout(r,u?50:600));
+    const hs=[pwHash(u?u.salt:'',raw),pwHash(u?u.salt:'',raw.trim())],ok=u&&u.active!==false&&hs.some(h=>h===u.hash||(u.alt&&h===u.alt));
+    $('#go').disabled=false;
+    if(!ok){const f=(+sessionStorage.getItem('hdFails')||0)+1;if(f>=5){sessionStorage.setItem('hdLock',Date.now()+60000);sessionStorage.removeItem('hdFails')}else sessionStorage.setItem('hdFails',f);await new Promise(r=>setTimeout(r,400));return err('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง')}
+    sessionStorage.removeItem('hdFails');u.lastLogin=new Date().toISOString();localStorage.setItem('hdAdmin',JSON.stringify(L));
+    sessionStorage.setItem(AK,JSON.stringify({id:u.id,t:Date.now()}));
+    if(u.mustChange)return newPw(u);go()};
+}
+function newPw(u){
+  $('#card').innerHTML=`<h1>ตั้งรหัสผ่านใหม่</h1><p class="sub">เข้าครั้งแรก ตั้งรหัสผ่านของตัวเองก่อนใช้งาน</p>
+    <form id="f" novalidate><p class="who"><svg class="ic"><use href="#i-user"/></svg><b>${esc(u.user)}</b></p>
+    ${pwBox('n1','รหัสผ่านใหม่','new-password')}${pwBox('n2','ยืนยันรหัสผ่านใหม่','new-password')}
+    <p class="hint">อย่างน้อย 8 ตัว มีทั้งตัวอักษรภาษาอังกฤษและตัวเลข</p><p class="ferr" id="err" hidden></p>
+    <button class="btn" type="submit">บันทึกและเข้าใช้งาน</button><button class="btn ghost" type="button" id="later">ไว้ทีหลัง</button></form>`;
+  eye('n1');eye('n2');$('#n1').focus();
+  $('#later').onclick=go;
+  $('#f').onsubmit=e=>{e.preventDefault();const a=$('#n1').value,m=pwRule(a)||(a!==$('#n2').value?'รหัสผ่านทั้งสองช่องไม่ตรงกัน':'');
+    if(m){$('#err').textContent=m;$('#err').hidden=false;return}
+    const L=ADM(),x=L.users.find(y=>y.id===u.id);const salt=uid()+uid();Object.assign(x,{salt,hash:pwHash(salt,a),mustChange:false});delete x.alt;localStorage.setItem('hdAdmin',JSON.stringify(L));go()};
+}
+/* ยังไม่เคยเปิดระบบในเครื่องนี้: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน แล้วจะกลับมาหน้านี้เอง */
+if(BAD)$('#card').innerHTML=`<h1>เปิดผ่านลิงก์ของระบบ</h1><p class="sub">หน้านี้เปิดเป็นไฟล์ตรง ๆ จึงเชื่อมกับหน้าอื่นไม่ได้</p><a class="btn" href="http://localhost:8765/hd-login-prototype.html" style="text-decoration:none">เปิดหน้าเข้าสู่ระบบ</a>`;
+else if(!ADM())location.replace('hd-admin-prototype.html');
+else{
+  try{const a=JSON.parse(sessionStorage.getItem(AK)||'null'),u=ADM().users.find(x=>a&&x.id===a.id&&x.active!==false);if(u&&Date.now()-a.t<=IDLE)go();else login()}catch(e){login()}
+}
+</script>
+</body>
+</html>

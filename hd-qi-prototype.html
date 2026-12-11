@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="meya-logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ตัวชี้วัดคุณภาพ · ต้นแบบ</title>
+<script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
+try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
+const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
+if(a&&Date.now()-a.t<=18e5&&U.some(u=>u.id===a.id&&u.active!==false))return;sessionStorage.removeItem('hdAuth');out()}catch(e){out()}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#2E74B5;--olive-50:#F2F7FC;--olive-100:#E3EFFA;--olive-200:#C9DFF3;--olive-600:#255F96;--olive-700:#1E4F7E;--olive-900:#243447;
+  --cream:#F5F7FA;--ink:#1F2933;--ink-2:#4A5563;--muted:#6B7480;--line:#E2E7ED;--lime:#8CC4F0;
+  --warn-bg:#FFF4D6;--warn-ink:#6B5413;--warn-line:#E5C66E;--bad-bg:#FBE9E4;--bad-ink:#8A2E1A;
+  --r:14px;--r-lg:20px;--shadow:0 1px 2px rgba(31,41,51,.06),0 8px 24px -12px rgba(31,41,51,.18);
+  --rail:96px;--top:64px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Sarabun",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--cream)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:8px}
+
+/* rail */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--olive-900);color:#E5EAF0;display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:6px;z-index:30}
+.rail .logo{width:44px;height:44px;border-radius:14px;background:var(--olive);display:grid;place-items:center;color:#fff;margin-bottom:14px}
+.rail .logo .ic{width:24px;height:24px}
+.rail .logo{width:60px;height:60px;background:none;border-radius:0;margin-bottom:10px;flex:none}.rail .logo img{width:100%;height:100%;display:block}
+.rail a{width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;text-decoration:none;color:inherit;font-size:.875rem;font-weight:500;opacity:.78}
+.rail a:hover{background:rgba(255,255,255,.07);opacity:1}
+.rail a[aria-current]{background:var(--olive);color:#fff;opacity:1}
+.rail a .ic{width:24px;height:24px}
+.rail .spacer{flex:1}
+.rail .store{font-size:.8125rem;opacity:.7;text-align:center;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:4px}
+.app{margin-left:var(--rail);min-height:100vh;display:flex;flex-direction:column}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;height:var(--top);background:rgba(245,247,250,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px}
+.top h1{font-size:1.125rem;margin:0;font-weight:700;white-space:nowrap}
+.seg{display:flex;background:var(--olive-100);border-radius:12px;padding:3px}
+.seg a,.seg button{border:0;background:none;padding:6px 14px;border-radius:9px;font-weight:500;color:var(--ink-2);white-space:nowrap;text-decoration:none;text-align:center}
+.seg [aria-current],.seg [aria-pressed="true"]{background:#fff;color:var(--olive-700);box-shadow:0 1px 3px rgba(31,41,51,.12)}
+.top .grow{flex:1}
+.proto{font-size:.8125rem;font-weight:600;color:var(--warn-ink);background:var(--warn-bg);border:1px solid var(--warn-line);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;height:44px;padding:0 16px;font-weight:600;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--olive-200);background:var(--olive-50)}
+.btn.primary{background:var(--olive-600);border-color:var(--olive-600);color:#fff}
+.btn.primary:hover{background:var(--olive-700)}
+.btn.icon{width:44px;padding:0}
+.btn.ghost{border-color:transparent;background:none}
+.btn.ghost:hover{background:var(--olive-100)}
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:250px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:6px;z-index:60}
+.menu.up{top:auto;bottom:calc(100% + 6px);left:0;right:auto}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px}
+.menu button:hover{background:var(--olive-50)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.menu .danger{color:var(--bad-ink)}
+.menu small{display:block;color:var(--muted);font-size:.8125rem}
+.menu .on{color:var(--olive-700);font-weight:600}
+
+main{padding:24px 28px 40px;max-width:1320px;width:100%;margin:0 auto}
+.sample-bar{display:flex;align-items:center;gap:10px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:var(--r);padding:10px 14px;margin-bottom:16px;font-size:1rem}
+.sample-bar button{margin-left:auto;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* headline */
+.head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.head .big{display:flex;gap:28px;flex-wrap:wrap}
+.head .big div{display:flex;flex-direction:column}
+.head .big b{font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.head .big span{font-size:.875rem;color:var(--muted)}
+.head .yr{margin-left:auto;display:flex;align-items:center;gap:8px}
+select.sel{height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;font-weight:600}
+
+/* indicator tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;transition:border-color .15s,box-shadow .15s;position:relative}
+.tile:hover{border-color:var(--olive-200);box-shadow:var(--shadow)}
+.tile[aria-pressed="true"]{border-color:var(--olive);background:var(--olive-50);box-shadow:0 0 0 2px var(--olive-200)}
+.tile .ti{grid-row:span 2;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--olive)}
+.tile .ti .ic{width:22px;height:22px}
+.tile .tn{font-weight:600;font-size:1rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tv{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.tile .tv b{font-size:1.5rem;line-height:1.2}
+.tile .tv span{font-size:.875rem;color:var(--muted)}
+.tile.zero .tv b{color:#B3BBC4}
+
+/* month chart */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)}
+.chart{padding:16px 20px 10px;margin-bottom:22px}
+.chart h2,.list-h h2{font-size:1rem;margin:0;display:flex;align-items:center;gap:8px}
+.chart .ch{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.chart .ch .note{font-size:.875rem;color:var(--muted);margin-left:auto}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end}
+.mo{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px}
+.mo:hover{background:var(--olive-50)}
+.mo[aria-pressed="true"]{background:var(--olive-100)}
+.mo[disabled]{cursor:default;opacity:.45}
+.mo .stack{width:min(36px,70%);height:120px;display:flex;flex-direction:column-reverse;background:var(--olive-50);border-radius:8px;overflow:hidden}
+.mo[aria-pressed="true"] .stack i{background:var(--olive-700)!important}
+.mo .stack i{display:block;width:100%}
+.mo .n{font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums;min-height:1.4em}
+.mo .n.z{color:#BCC4CD;font-weight:500}
+.mo .ml{font-size:.875rem;font-weight:600;color:var(--ink-2)}
+.mo .ms{font-size:.8125rem;color:var(--muted);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.875rem;color:var(--ink-2);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:10px;height:10px;border-radius:3px}
+
+/* list */
+.list-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search{position:relative;flex:0 1 320px;margin-left:auto}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 40px 0 42px}
+.search input:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-100)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+kbd{font-family:inherit;font-size:.8125rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--cream);color:var(--muted)}
+.fpill{display:inline-flex;align-items:center;gap:6px;background:var(--olive-100);color:var(--olive-900);border-radius:99px;padding:4px 6px 4px 12px;font-size:.875rem;font-weight:500}
+.fpill button{border:0;background:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.fpill button:hover{background:var(--olive-200)}
+.fpill .ic{width:14px;height:14px}
+.recs{display:flex;flex-direction:column}
+.rec{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto 24px;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.rec:last-child{border-bottom:0}
+.rec:hover{background:var(--olive-50)}
+.rec:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+.dbx{text-align:center;line-height:1.1;background:var(--olive-50);border-radius:12px;padding:8px 0}
+.dbx b{display:block;font-size:1.125rem}
+.dbx span{font-size:.8125rem;color:var(--muted)}
+.rn{min-width:0}
+.rn b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn small{display:block;color:var(--muted);font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.qc{display:inline-flex;align-items:center;gap:5px;font-size:.875rem;font-weight:600;padding:2px 10px 2px 7px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.qc .ic{color:var(--olive)}
+.qc .ic{width:15px;height:15px}
+.rec .go{color:var(--muted)}
+.empty{padding:44px 16px;text-align:center;color:var(--muted)}
+.empty .ei{width:64px;height:64px;border-radius:20px;background:var(--olive-50);color:var(--olive);display:grid;place-items:center;margin:0 auto 12px}
+.empty .ei .ic{width:30px;height:30px}
+.empty b{display:block;color:var(--ink);font-size:1rem;margin-bottom:4px}
+.empty .acts{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
+.pager .pg{display:flex;gap:4px}
+.pager button{min-width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:600;display:grid;place-items:center}
+.pager button[aria-current]{background:var(--olive-600);border-color:var(--olive-600);color:#fff}
+.pager button:disabled{opacity:.4;cursor:default}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(31,41,51,.38);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--cream);z-index:50;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 40px -20px rgba(31,41,51,.35)}
+.drawer.on{transform:none}
+.dh{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;display:flex;align-items:center;gap:12px}
+.dh .av{width:48px;height:48px;border-radius:16px;background:var(--olive-100);color:var(--olive-700);display:grid;place-items:center;flex:none}
+.dh h2{margin:0;font-size:1.125rem;line-height:1.3}
+.dh .meta{font-size:.875rem;color:var(--muted)}
+.dh .close{margin-left:auto}
+.db{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 24px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:12px;padding:16px 16px}
+.sec>h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1rem}
+.sec>h3 .num{width:26px;height:26px;border-radius:50%;background:var(--olive-900);color:#fff;font-size:.875rem;display:grid;place-items:center;flex:none}
+.sec>h3 small{font-weight:400;color:var(--muted);font-size:.875rem;margin-left:auto}
+.sec.err-sec{border-color:#C0563A;box-shadow:0 0 0 3px var(--bad-bg)}
+.fields{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.f{display:flex;flex-direction:column;gap:4px;grid-column:span 3;font-size:.875rem;font-weight:500;color:var(--ink-2)}
+.f.s2{grid-column:span 2}.f.s4{grid-column:span 4}.f.s6{grid-column:span 6}
+.f input,.f select,.f textarea{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:1rem;font-weight:400;color:var(--ink);width:100%}
+.f textarea{height:auto;padding:10px 12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-100)}
+.req{color:#B5541C}
+.f.err input,.f.err select,.f.err textarea{border-color:#C0563A;box-shadow:0 0 0 3px var(--bad-bg)}
+.em{color:var(--bad-ink);font-size:.8125rem;display:none;font-weight:500}
+.f.err .em,.sec.err-sec .em.sec-em{display:block}
+.pat{grid-column:span 6;display:flex;align-items:center;gap:10px;background:var(--olive-50);border-radius:12px;padding:10px 12px;font-size:.875rem}
+.pat .ic{color:var(--olive)}
+.badge{display:inline-block;font-size:.8125rem;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.s-SOCD{background:var(--olive-100);color:var(--olive-700)}.s-COCD{background:#E2F3EF;color:#22675C}.s-UC{background:#F4EADC;color:#7A4B1E}.s-CASH{background:#EEF1F4;color:var(--ink-2)}.s-OTHER{background:#ECE8F3;color:#4B4170}
+.quick{grid-column:span 6;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.875rem;color:var(--muted)}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:99px;height:32px;padding:0 12px;font-size:.875rem;font-weight:600;color:var(--ink-2)}
+.quick button[aria-pressed="true"]{background:var(--olive-900);border-color:var(--olive-900);color:#fff}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:center;padding:10px 6px;font-weight:600;font-size:.875rem;cursor:pointer;color:var(--ink-2)}
+.pk input{position:absolute;opacity:0;pointer-events:none}
+.pk .pi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--olive)}
+.pk:has(input:checked){border-color:var(--olive);background:var(--olive-50);color:var(--ink);box-shadow:0 0 0 2px var(--olive-200)}
+.pk:has(input:checked) .pi{background:var(--olive-600);border-color:var(--olive-600);color:#fff}
+.pk:has(input:focus-visible){outline:3px solid var(--lime);outline-offset:2px}
+.pk .tick{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--olive-600);color:#fff;display:none;place-items:center}
+.pk .tick .ic{width:12px;height:12px;stroke-width:3}
+.pk:has(input:checked) .tick{display:grid}
+.pk[title]{cursor:pointer}
+.dsec{border-left:4px solid var(--olive)}
+.dsec>h3 .num{background:var(--olive-600)}
+.chk{grid-column:span 6;display:flex;align-items:center;gap:10px;font-size:.875rem;font-weight:500;color:var(--ink-2)}
+.chk input{width:20px;height:20px;accent-color:var(--olive-600)}
+.recline{grid-column:span 6;font-size:.875rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.recline button{border:0;background:none;padding:0;color:var(--olive-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.df{background:#fff;border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.df .grow{flex:1}
+.df .dirty{font-size:.875rem;color:var(--warn-ink);display:none;align-items:center;gap:6px}
+.df .dirty.on{display:inline-flex}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--olive-900);color:#fff;padding:12px 18px;border-radius:14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);z-index:80;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .ic{color:var(--lime)}
+.keys{position:fixed;left:calc((var(--rail) - 44px)/2);bottom:92px;z-index:35}
+.keys>.btn{background:transparent;border-color:rgba(255,255,255,.18);color:#E5EAF0}
+.keys>.btn:hover{background:rgba(255,255,255,.08)}
+.keys .menu{left:calc(100% + 12px);right:auto;bottom:0;top:auto;min-width:260px;padding:12px 14px}
+.keys dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.875rem;align-items:center}
+.keys dt{text-align:right}.keys dd{margin:0}
+.bnav{display:none}
+.phone-seg{display:none}
+
+@media (max-width:1199px){
+  :root{--rail:84px}
+  .rail a{width:68px;font-size:.8125rem}
+  .top{padding:0 20px;gap:12px}
+  main{padding:20px}
+  .top .newtxt{display:none}
+  .top .btn.primary{width:44px;padding:0}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile{grid-template-columns:1fr;grid-template-rows:auto;row-gap:6px;padding:12px}
+  .tile .ti{grid-row:auto;width:38px;height:38px}
+  .drawer{width:min(620px,88%)}
+}
+@media (min-width:768px) and (max-width:1199px){ .proto{display:none} }
+@media (max-width:767px){
+  :root{--rail:0px;--top:56px}
+  .rail,.keys{display:none}
+  .app{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .top{padding:0 14px;gap:8px}
+  .top h1{font-size:1.125rem}
+  .top .seg{display:none}
+  .phone-seg{display:flex!important;margin-bottom:14px}
+  .phone-seg a{flex:1}
+  main{padding:14px}
+  .head .big{gap:18px}
+  .head .big b{font-size:1.5rem}
+  .head .yr{margin-left:0}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tile{grid-template-columns:auto 1fr;grid-template-rows:auto auto;padding:10px 12px;column-gap:10px}
+  .tile .ti{grid-row:span 2;width:36px;height:36px}
+  .tile .tn{font-size:.875rem}
+  .tile .tv b{font-size:1.125rem}
+  .chart{padding:14px 10px 8px}
+  .months{gap:2px}
+  .mo{padding:4px 0}
+  .mo .stack{height:90px;width:70%}
+  .mo .ms{display:none}
+  .mo .ml{font-size:.8125rem}
+  .mo .n{font-size:.875rem}
+  .search{flex-basis:100%;margin-left:0}
+  .search kbd{display:none}
+  .rec{grid-template-columns:52px 1fr 20px;grid-template-areas:"d n g" "d c g";row-gap:6px;padding:12px}
+  .rec .dbx{grid-area:d}.rec .rn{grid-area:n}.rec .qchips{grid-area:c;justify-content:flex-start}.rec .go{grid-area:g}
+  .pager{flex-direction:column}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:.8125rem;font-weight:600;padding:6px 0;border-radius:12px}
+  .bnav a[aria-current]{color:var(--olive-700);background:var(--olive-50)}
+  .bnav .ic{width:24px;height:24px}
+  .drawer{width:100%}
+  .dh{padding:12px 14px}
+  .db{padding:14px}
+  .df{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .sec{padding:12px 14px 14px}
+  .fields{grid-template-columns:1fr 1fr}
+  .f,.f.s2,.f.s4,.f.s6{grid-column:span 2}
+  .f.half{grid-column:span 1}
+  .pat,.quick,.chk,.recline{grid-column:span 2}
+  .picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pk{flex-direction:row;justify-content:flex-start;min-height:56px;padding:8px 12px;text-align:left}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+
+/* ---- pickers ---- */
+.dp{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-size:1rem;font-weight:400;color:var(--ink);min-width:0}
+.dp>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dp .ic{color:var(--olive)}
+.dp .ph{color:var(--muted)}
+.dp .sub{color:var(--muted);font-size:.875rem;margin-left:4px}
+.dp .chev{margin-left:auto;color:var(--muted)}
+.dp:hover{border-color:var(--olive-200)}
+.dp:focus-visible,.dp[aria-expanded="true"]{border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-100);outline:none}
+.f.err .dp{border-color:#C0563A;box-shadow:0 0 0 3px var(--bad-bg)}
+.pop{position:fixed;z-index:70;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px -12px rgba(31,41,51,.35);padding:12px;width:320px}
+.popscrim{position:fixed;inset:0;z-index:65;background:rgba(31,41,51,.3)}
+.pop.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:100%!important;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:78vh;display:flex;flex-direction:column}
+.pop.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:-6px auto 10px}
+.cal-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.cal-h select{height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 6px;font-weight:600;flex:1;min-width:0}
+.cal-h button{width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center}
+.cal-h button:hover{background:var(--olive-50)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-g .wd{font-size:.8125rem;color:var(--muted);font-weight:600;padding:4px 0}
+.cal-g button{position:relative;height:40px;border:0;background:none;border-radius:10px;font-variant-numeric:tabular-nums;font-size:1rem;color:var(--ink)}
+.cal-g button:hover:not(:disabled){background:var(--olive-50)}
+.cal-g button:disabled{color:#CBD2DA;cursor:default}
+.cal-g button.today{font-weight:700;color:var(--olive-700);box-shadow:inset 0 0 0 1px var(--olive-200)}
+.cal-g button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--olive)}
+.cal-g button[aria-selected="true"]{background:var(--olive-600);color:#fff;font-weight:700;box-shadow:none}
+.cal-g button[aria-selected="true"]::after{background:#fff}
+.cal-g button:focus-visible{outline:3px solid var(--lime);outline-offset:0}
+.cal-f{display:flex;align-items:center;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted);flex-wrap:wrap}
+.cal-f .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--olive);margin-right:6px;vertical-align:middle}
+.cal-f .sp{flex:1}
+.cal-f button{border:0;background:none;color:var(--olive-700);font-weight:600;padding:6px 8px;border-radius:8px;font-size:.875rem}
+.cal-f button:hover{background:var(--olive-50)}
+.pp-s{position:relative;display:block;margin-bottom:6px}
+.pp-s .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.pp-s input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px 0 40px;background:var(--cream)}
+.pp-s input:focus{outline:none;border-color:var(--olive);background:#fff;box-shadow:0 0 0 3px var(--olive-100)}
+.pp-l{max-height:360px;overflow:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px}
+.pop.sheet .pp-l{max-height:none;flex:1}
+.pp-g{font-size:.8125rem;font-weight:700;color:var(--muted);padding:10px 8px 4px;position:sticky;top:0;background:#fff;z-index:1}
+.pp-o{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:10px;min-height:52px}
+.pp-o:hover,.pp-o:focus-visible{background:var(--olive-50);outline:none}
+.pp-o[aria-selected="true"]{background:var(--olive-100)}
+.pp-o .av{width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--olive-700);display:grid;place-items:center;font-weight:700;flex:none;font-size:.875rem}
+.pp-o b{display:block;font-weight:600;line-height:1.3}
+.pp-o small{color:var(--muted);font-size:.875rem}
+.pp-o .rs{margin-left:auto;font-size:.8125rem;color:var(--olive-700);font-weight:600;white-space:nowrap;background:var(--olive-50);border-radius:99px;padding:2px 10px}
+@media (max-width:767px){.cal-g button{height:46px;font-size:1rem}.pp-o{min-height:56px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/*theme-light*/.rail{background:#fff;color:var(--ink-2);border-right:1px solid var(--line)}.rail a:hover{background:var(--olive-50)}.rail a[aria-current]{background:var(--olive-100);color:var(--olive-700)}.keys>.btn{background:#fff;border-color:var(--line);color:var(--ink-2)}.keys>.btn:hover{background:var(--olive-50)}
+
+/*ui-common-css*/
+.card.fx>h2{cursor:pointer;user-select:none}
+.card.fx>h2 .fold{all:unset;box-sizing:border-box;width:32px;height:32px;margin-left:auto;display:grid;place-items:center;border-radius:9px;color:var(--muted);flex:none;cursor:pointer}
+.card.fx>h2 .note~.fold,.card.fx>h2 .btn~.fold,.card.fx>h2 .grow~.fold,.card.fx>h2 [class*="pc"]~.fold{margin-left:6px}
+.card.fx>h2 .fold:hover{background:var(--olive-50);color:var(--olive-700)}
+.card.fx>h2 .fold:focus-visible{outline:3px solid var(--lime)}
+.card.fx>h2 .fold .ic{width:18px;height:18px;transition:transform .15s}
+.card.fx.folded>h2 .fold .ic{transform:rotate(-90deg)}
+.card.fx.folded>:not(h2){display:none!important}
+.card.fx.folded>h2{margin-bottom:0!important}
+.vm{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:8px}
+.vm>span{font-size:.8125rem;color:var(--muted)}
+.vm .vmb{display:flex;gap:2px;background:var(--olive-50);border-radius:10px;padding:2px}
+.vm button{all:unset;width:24px;height:26px;display:grid;place-items:center;border-radius:8px;color:var(--ink-2);cursor:pointer}
+.vm button:hover{background:#fff}.vm button[aria-pressed="true"]{background:#fff;color:var(--olive-700);box-shadow:0 1px 2px rgba(31,41,51,.12)}
+.vm button:focus-visible{outline:2px solid var(--lime)}
+.vm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.inframe .vm{display:none}
+/*palette*/
+:root{--q1:#D6E6F5;--q2:#A9C8E8;--q3:#6FA3D6;--q4:#2E74B5;--q5:#1E4F7E}
+.s-SOCD{background:#D6E6F5;color:#1E4F7E}.s-COCD{background:#E3EEF8;color:#255F96}.s-UC{background:#EAF2FA;color:#2E6A9F}.s-CASH{background:#F0F3F6;color:#4A5563}.s-OTHER{background:#F0F3F6;color:#6B7480}
+.f-SOCD{background:var(--q5)}.f-COCD{background:var(--q4)}.f-UC{background:var(--q3)}.f-CASH{background:var(--q2)}.f-OTHER{background:var(--q1)}
+[data-lv="0"]{background:var(--q1)!important}[data-lv="1"]{background:var(--q2)!important}[data-lv="2"]{background:var(--q3)!important}[data-lv="3"]{background:var(--q4)!important}[data-lv="4"]{background:var(--q5)!important}
+.lvkey{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--muted);font-weight:500}.lvkey i{display:inline-flex;height:8px;width:48px;border-radius:4px;background:linear-gradient(90deg,var(--q1),var(--q3),var(--q5))}
+/*gnav*/
+nav.gnav{display:flex!important;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
+nav.gnav::-webkit-scrollbar{display:none}
+nav.gnav a{flex:none;height:40px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:10px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap;background:none;box-shadow:none}
+nav.gnav a:hover{background:var(--olive-50)}
+nav.gnav a[aria-current]{background:var(--olive);color:#fff}
+nav.gnav a.lk::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:6px;opacity:.45}
+@media(max-width:640px){nav.gnav{width:100%}nav.gnav a{flex:1 0 auto;padding:0 10px;font-size:.875rem}}
+/*whoall*/
+.whoall{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;position:relative}
+.whoall .whoc{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;white-space:nowrap;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:default}
+.whoall .whoc .ic{width:18px;height:18px;color:var(--olive)}
+.whoall .rp{display:inline-block;font-size:.8125rem;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--olive-100);color:var(--olive-700)}
+.whoall .rp.god{background:#E9E4F5;color:#4B3F7A}.whoall .rp.staff{background:#E3F4EA;color:#2E6B4A}
+.whoall .wbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.875rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.whoall .wbtn:hover{background:var(--olive-50)}.whoall .wbtn .ic{width:16px;height:16px}
+.whoall .wmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(16,24,40,.16);padding:12px;display:flex;flex-direction:column;gap:10px}
+.whoall .wmenu b{display:block}.whoall .wmenu .wbtn{justify-content:center}
+@media(max-width:640px){
+  .whoall .whoc{width:38px;height:38px;border-radius:50%;justify-content:center;background:var(--olive-100);cursor:pointer}
+  .whoall .whoc b,.whoall .whoc .rp,.whoall>.wout{display:none}.whoall .whoc .ic{display:block}
+  .whoall>.wbtn.win span{display:none}.whoall>.wbtn.win{width:38px;padding:0;justify-content:center}
+  .top .proto{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top>.btn,.top .menuwrap{flex:none}
+}
+/*nav-unify*/
+.top .seg{display:none!important}
+.top h1{display:block!important}
+.mseg,.phone-seg{display:flex!important;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
+.mseg::-webkit-scrollbar,.phone-seg::-webkit-scrollbar{display:none}
+.mseg a,.phone-seg a{flex:none;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:10px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap;background:none;box-shadow:none}
+.mseg a:hover,.phone-seg a:hover{background:var(--olive-50)}
+.mseg a[aria-current],.phone-seg a[aria-current]{background:var(--olive);color:#fff;box-shadow:none}
+@media(max-width:640px){.mseg,.phone-seg{width:100%}.mseg a,.phone-seg a{flex:1 0 auto;padding:0 8px;font-size:.875rem}}
+@media print{.mseg,.phone-seg{display:none!important}}
+.qintro{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:.875rem;color:var(--ink-2);line-height:1.6}.qintro .ic{width:20px;height:20px;flex:none;margin-top:3px;color:var(--muted)}.qintro p{margin:0}.qintro b{color:var(--ink);margin-right:6px}.qintro span{display:block;color:var(--muted);font-size:.875rem}
+
+/* ตัวเลือกเหตุการณ์: ชื่อ + คำอธิบายสั้น */
+.picks{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pk{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;min-height:64px!important;padding:8px 12px!important;gap:10px!important}
+.pk .pi{flex:none}.pk .pt{display:flex;flex-direction:column;min-width:0;line-height:1.3}.pk .pt b{font-size:1rem;font-weight:600;color:var(--ink)}.pk .pt small{font-size:.8125rem;font-weight:400;color:var(--muted)}
+@media(max-width:767px){.picks{grid-template-columns:1fr!important}}
+/*mob59*/@media(max-width:640px){nav.gnav a{padding:0 7px!important}}nav.gnav.mr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}nav.gnav.ml{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 32px),transparent)}nav.gnav.ml.mr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}
+/*gutter67*/html:not(.inframe):not(.embed){scrollbar-gutter:stable}
+/*ds68 กฎกลาง: ปุ่มและช่องกรอกขนาดเท่ากันทุกหน้า*/
+:root{--ctl-h:44px;--ctl-r:12px}
+.btn{height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:600!important;line-height:1.2}
+.btn.icon{width:var(--ctl-h)!important;min-width:var(--ctl-h)!important;padding:0!important}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn[aria-busy="true"]{pointer-events:none;opacity:.7}
+.btn.danger{color:#A33A2B;border-color:#E8C3B8;background:#fff}
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]):not([type=color]):not(.wi input):not(td input),select:not(td select){height:var(--ctl-h)!important;min-height:var(--ctl-h);border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:500}
+.wi:not(.hctw){height:var(--ctl-h)!important;border-radius:var(--ctl-r)!important}
+.wi:not(.hctw) input{font-size:1rem!important}
+textarea{border-radius:var(--ctl-r)!important;font-size:1rem!important;font-weight:400}
+button.dp{min-height:var(--ctl-h);border-radius:var(--ctl-r)!important;font-size:1rem}
+.chip,.fchip{min-height:40px!important;height:auto!important;border-radius:999px!important;font-size:.9375rem!important;font-weight:600!important}
+/*sheet70 มือถือ: ป๊อปอัปเด้งขึ้นจากด้านล่าง*/
+@media(max-width:767px){.drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-height:94dvh!important;height:auto;border-radius:20px 20px 0 0!important;overflow:hidden;transform:translateY(100%)!important;visibility:hidden;box-shadow:0 -12px 40px rgba(20,30,45,.22)!important;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s!important}
+.drawer.on{transform:none!important;visibility:visible;transition:transform .26s cubic-bezier(.2,.8,.2,1)!important}
+.drawer>.db,.drawer .db{min-height:0}
+.drawer::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(31,41,51,.18);z-index:2}}
+/*rsp70 ตารางบนมือถือ/iPad เป็นการ์ด ไม่ล้นจอ*/
+@media(max-width:767px){table.rsp,table.rsp>tbody,table.rsp>tfoot{display:block;width:100%!important;min-width:0!important}
+table.rsp>thead{display:none}
+table.rsp>tbody>tr,table.rsp>tfoot>tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fff}
+table.rsp>tbody>tr:nth-child(even){background:#FAFBFC}
+table.rsp>tfoot>tr{background:var(--olive-50,#EEF4FA);font-weight:700}
+table.rsp>*>tr>td,table.rsp>*>tr>th{display:block;padding:0!important;border:0!important;text-align:left!important;white-space:normal!important;min-width:0!important;width:auto!important;position:static!important;background:none!important;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.rsp>*>tr>[data-l]:not(.rsp-t)::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:500;color:var(--muted,#6B7785);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.rsp>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-size:1rem;font-weight:700}
+table.rsp>*>tr>[colspan]{grid-column:1/-1}
+table.rsp>*>tr>[data-l=""]::before,table.rsp>*>tr>.rsp-e{display:none}
+.tblwrap:has(>table.rsp),div:has(>table.rsp){overflow:visible!important}}
+@media(min-width:768px) and (max-width:1023px){table.rsp-md,table.rsp-md>tbody,table.rsp-md>tfoot{display:block;width:100%!important;min-width:0!important}
+table.rsp-md>thead{display:none}
+table.rsp-md>tbody>tr,table.rsp-md>tfoot>tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 16px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff}
+table.rsp-md>tbody>tr:nth-child(even){background:#FAFBFC}
+table.rsp-md>*>tr>td,table.rsp-md>*>tr>th{display:block;padding:0!important;border:0!important;text-align:left!important;white-space:normal!important;min-width:0!important;width:auto!important;position:static!important;background:none!important;font-variant-numeric:tabular-nums}
+table.rsp-md>*>tr>[data-l]:not(.rsp-t)::before{content:attr(data-l);display:block;font-size:.75rem;font-weight:500;color:var(--muted,#6B7785)}
+table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
+.tblwrap:has(>table.rsp-md),div:has(>table.rsp-md){overflow:visible!important}}
+@media(max-width:767px){.card>h2:has(>.note){flex-wrap:wrap;row-gap:2px}.card>h2>.note{order:9;flex-basis:100%;margin-left:0!important;white-space:normal}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-hdd" viewBox="0 0 24 24"><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 17h.01M10 17h.01M5.5 13 8 4h8l2.5 9"/></symbol>
+  <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-q1" viewBox="0 0 24 24"><path d="M22 17 13.5 8.5l-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-q2" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-q3" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-q4" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-q5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+  <symbol id="i-q6" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="m12 13-1-1 2-2-3-3 2-2"/></symbol>
+  <symbol id="i-q7" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol>
+  <symbol id="i-q8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4M12 16h.01"/></symbol>
+</svg>
+
+<nav class="rail" aria-label="เมนูหลัก">
+  <div class="logo" title="มียา.com · ระบบบันทึกฟอกเลือด"><img src="meya-logo.png" alt="มียา.com"></div>
+  <a href="hd-today-prototype.html"><svg class="ic"><use href="#i-drop"/></svg>คิวฟอก</a>
+  <a href="hd-patients-prototype.html" aria-current="page"><svg class="ic"><use href="#i-users"/></svg>คนไข้</a>
+  <a href="hd-report-prototype.html"><svg class="ic"><use href="#i-chart"/></svg>รายงาน</a>
+  <a href="hd-stock-prototype.html"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>สต็อก</a>
+  <a href="hd-settings-prototype.html"><svg class="ic"><use href="#i-sliders"/></svg>ตั้งค่า</a>
+  <a href="hd-admin-prototype.html"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>แอดมิน</a>
+  <div class="spacer"></div>
+  <div class="store" title="ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น"><svg class="ic"><use href="#i-hdd"/></svg>เก็บใน<br>เครื่องนี้</div>
+</nav>
+
+<div class="app">
+  <header class="top">
+    <h1>คนไข้</h1>
+    <nav class="seg" aria-label="หน้าย่อย">
+      <a href="hd-patients-prototype.html">เวชระเบียน</a>
+      <a href="hd-qi-prototype.html" aria-current="page">ตัวชี้วัดคุณภาพ</a>
+      <a href="#" data-soon>ประวัติฟอก</a>
+    </nav>
+    <div class="grow"></div>
+    <span class="proto" id="protoBadge"></span>
+    <div class="menuwrap">
+      <button class="btn icon ghost" type="button" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-label="เมนูเพิ่มเติม"><svg class="ic"><use href="#i-more"/></svg></button>
+      <div class="menu" id="moreMenu" role="menu" hidden>
+        <button role="menuitem" data-soon><svg class="ic"><use href="#i-dl"/></svg><span>ส่งออก Excel<small>สรุปรายเดือน + รายการ</small></span></button>
+        <hr>
+        <button role="menuitem" id="sampleToggle"><svg class="ic"><use href="#i-eye"/></svg><span id="sampleLbl"></span></button>
+      </div>
+    </div>
+    <button class="btn primary" type="button" id="newBtn" aria-label="บันทึกเหตุการณ์"><svg class="ic"><use href="#i-plus"/></svg><span class="newtxt">บันทึกเหตุการณ์</span></button>
+  </header>
+
+  <main>
+    <nav class="seg phone-seg" aria-label="หน้าย่อย">
+      <a href="hd-patients-prototype.html">เวชระเบียน</a>
+      <a href="hd-qi-prototype.html" aria-current="page">ตัวชี้วัดคุณภาพ</a>
+      <a href="#" data-soon>ประวัติ</a>
+    </nav>
+    <div class="sample-bar" id="sampleBar" hidden><svg class="ic"><use href="#i-warn"/></svg><span>กำลังแสดง<b>ข้อมูลตัวอย่าง</b> ชื่อและเหตุการณ์แต่งขึ้น ไม่ใช่ข้อมูลจริง</span><button type="button" id="sampleOff">กลับไปข้อมูลจริง</button></div>
+
+    <div class="qintro"><svg class="ic"><use href="#i-info"/></svg><p><b>หน้านี้ใช้ทำอะไร</b> จดเหตุการณ์ไม่พึงประสงค์ของคนไข้ 8 แบบ เช่น ความดันต่ำหรือสูงระหว่างฟอก ตะคริว ไข้หนาวสั่น ติดเชื้อ นอนโรงพยาบาล ระบบจะนับรวมรายเดือนเทียบกับจำนวนครั้งฟอก ใช้ดูคุณภาพการดูแลของหน่วยและทำรายงานตัวชี้วัด <span>เกิดเหตุการณ์เมื่อไรให้กด "บันทึกเหตุการณ์" วันที่ไม่มีเหตุการณ์ไม่ต้องกรอกอะไร</span></p></div>
+  <section class="head" aria-label="สรุปทั้งปี">
+      <div class="big">
+        <div><b id="hEvents">0</b><span>เหตุการณ์</span></div>
+        <div><b id="hPts">0</b><span>คนไข้ที่เกิดเหตุการณ์</span></div>
+        <div><b id="hSess">0</b><span>ครั้งฟอก</span></div>
+      </div>
+      <label class="yr"><span class="sr">ปี</span><select class="sel" id="year"></select></label>
+    </section>
+
+    <section class="tiles" id="tiles" aria-label="ตัวชี้วัด 8 ข้อ"></section>
+
+    <section class="card chart" aria-label="รายเดือน">
+      <div class="ch"><h2>รายเดือน</h2><span class="note">กดเดือนเพื่อดูรายการ · ตัวเลขใต้แท่ง = ครั้งฟอก</span></div>
+      <div class="months" id="months"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <div class="list-h">
+      <h2 id="listTitle">รายการ</h2>
+      <span id="fpills"></span>
+      <label class="search"><span class="sr">ค้นหา</span><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="ค้นหา HN · ชื่อ" autocomplete="off"><kbd>/</kbd></label>
+    </div>
+    <div class="card">
+      <div class="recs" id="recs"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </main>
+</div>
+
+<nav class="bnav" aria-label="เมนูหลัก">
+  <a href="hd-today-prototype.html"><svg class="ic"><use href="#i-drop"/></svg>คิวฟอก</a>
+  <a href="hd-patients-prototype.html" aria-current="page"><svg class="ic"><use href="#i-users"/></svg>คนไข้</a>
+  <a href="hd-report-prototype.html"><svg class="ic"><use href="#i-chart"/></svg>รายงาน</a>
+  <a href="hd-stock-prototype.html"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>สต็อก</a>
+  <a href="hd-settings-prototype.html"><svg class="ic"><use href="#i-sliders"/></svg>ตั้งค่า</a>
+  <a href="hd-admin-prototype.html"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>แอดมิน</a>
+</nav>
+
+<div class="keys menuwrap">
+  <button class="btn icon" type="button" id="keysBtn" aria-label="ปุ่มลัดคีย์บอร์ด" aria-expanded="false"><svg class="ic"><use href="#i-kbd"/></svg></button>
+  <div class="menu" id="keysMenu" hidden>
+    <dl>
+      <dt><kbd>/</kbd></dt><dd>ค้นหา</dd>
+      <dt><kbd>N</kbd></dt><dd>บันทึกเหตุการณ์</dd>
+      <dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd>กรองตามตัวชี้วัด</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>หน้าก่อน / ถัดไป</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd>บันทึก</dd>
+      <dt><kbd>Esc</kbd></dt><dd>ปิด / ล้างตัวกรอง</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="dh">
+    <div class="av"><svg class="ic"><use href="#i-pulse"/></svg></div>
+    <div><h2 id="dTitle">บันทึกเหตุการณ์</h2><div class="meta" id="dMeta">กรอก 3 ขั้น แล้วกดบันทึก</div></div>
+    <button class="btn icon ghost close" type="button" id="dClose" aria-label="ปิด"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <form class="db" id="form" novalidate>
+    <section class="sec" id="secWho">
+      <h3><span class="num">1</span>ใคร · เมื่อไร</h3>
+      <div class="fields">
+        <label class="f s2"><span>วันที่ <b class="req">*</b></span><input type="hidden" name="date"><button type="button" class="dp" data-date="date" aria-haspopup="dialog" aria-expanded="false"></button><span class="em">เลือกวันที่</span></label>
+        <label class="f s4"><span>ผู้ป่วย <b class="req">*</b></span><input type="hidden" name="pt"><button type="button" class="dp" id="ptBtn" aria-haspopup="listbox" aria-expanded="false"></button><span class="em">เลือกผู้ป่วย</span></label>
+        <div class="pat" id="patInfo" hidden></div>
+        <div class="quick" id="quickDates" hidden></div>
+        <label class="f s6"><span>ครั้งฟอก</span><select name="sess"></select></label>
+      </div>
+    </section>
+    <section class="sec" id="secWhat">
+      <h3><span class="num">2</span>เกิดอะไรขึ้น <small>เลือกได้หลายข้อ</small></h3>
+      <div class="picks" id="picks"></div>
+      <span class="em sec-em" style="margin-top:8px">เลือกอย่างน้อย 1 ข้อ</span>
+    </section>
+    <div id="details"></div>
+    <section class="sec" id="secHow">
+      <h3><span class="num">3</span>การดูแล · ผู้บันทึก</h3>
+      <div class="fields">
+        <label class="f s6">การแก้ไข / การรักษาที่ให้<textarea name="treatment" rows="2"></textarea></label>
+        <label class="f s6">หมายเหตุ<textarea name="note" rows="2"></textarea></label>
+        <label class="f s3"><span>ผู้บันทึก <b class="req">*</b></span><input name="recorder" autocomplete="off"><span class="em">ใส่ชื่อผู้บันทึก</span></label>
+        <div class="recline" id="recLine"></div>
+        <label class="f s3 half" id="recDateBox" hidden>วันที่บันทึก<input type="hidden" name="recDate"><button type="button" class="dp" data-date="recDate" aria-haspopup="dialog" aria-expanded="false"></button></label>
+        <label class="f s3 half" id="recTimeBox" hidden>เวลา<input name="recTime" type="time"></label>
+      </div>
+    </section>
+  </form>
+  <div class="df">
+    <div class="menuwrap" id="dMoreWrap">
+      <button class="btn icon" type="button" id="dMoreBtn" aria-label="เพิ่มเติม" aria-expanded="false"><svg class="ic"><use href="#i-more"/></svg></button>
+      <div class="menu up" id="dMoreMenu" hidden>
+        <button type="button" class="danger" id="dDelete"><svg class="ic"><use href="#i-trash"/></svg>ลบบันทึกนี้</button>
+      </div>
+    </div>
+    <span class="dirty" id="dirty"><svg class="ic" style="width:16px;height:16px"><use href="#i-warn"/></svg>ยังไม่บันทึก</span>
+    <span class="grow"></span>
+    <button class="btn" type="button" id="dCancel">ปิด</button>
+    <button class="btn primary" type="button" id="dSave"><svg class="ic"><use href="#i-check"/></svg>บันทึก</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span></span></div>
+<datalist id="dlPt"></datalist>
+<datalist id="dlAccess"><option value="AVF (Arteriovenous fistula)"><option value="AVG (Arteriovenous graft)"><option value="Double lumen catheter (ชั่วคราว)"><option value="Permanent catheter (tunneled)"></datalist>
+
+<script>
+/* ข้อมูลจากไฟล์ Backup — เก็บในไฟล์นี้เท่านั้น ห้ามเผยแพร่ */
+const DATA={"P":[["043120009","นายชนาธิป จ้อยสำเภา","CASH","active"],["044030009","น.ส.ศิริพร สุกใส","SOCD","active"],["044101616","นายวรวัฒน์ บางพระ","SOCD","active"],["045041112","นายณัฐ ทองอยู่","SOCD","active"],["045100085","นายมานะ จันทร์ฉวี","COCD","active"],["045101291","นายวิเชียร อ้นเปรม","CASH","active"],["046020750","นายชนะกร มิ่งศิริ","SOCD","active"],["046110657","นางนิภา พัฒนา","COCD","active"],["047011326","นางวารี พรงาม","SOCD","active"],["049041777","นายวัลลภ จั่นพา","CASH","active"],["049082017","นายสมพล เก๊อะเจริญ","CASH","active"],["098040293","นายเนตร แสงวัฒน์","SOCD","active"],["099090586","นางบุญเลี้ยง ทองมาลัย","SOCD","active"],["099100211","นางสาวจารุวรรณ์ เมืองสำนัก","SOCD","active"],["511200819","น.ส.พรพักตร์ เดชฤทธิชัย","SOCD","active"],["521200372","น.ส.MR.TAKEHITO HORIKOSHI","CASH","active"],["530100758","นางศิราณี จินดาวัลย์","SOCD","active"],["530600591","นายนาวิน ไพเราะ","SOCD","active"],["540100447","นายจิรวัฒน์ วงษ์แก้ว","SOCD","active"],["540300381","น.ส.บุญเหลือ แตงกระโทก","SOCD","active"],["550501261","นายไกรวัลย์ ดำดง","SOCD","active"],["560300244","นายวิรุฬห์ เรืองฤทธิ์","SOCD","active"],["561000770","นายพงษ์พันธ์ นันท์โพธิเดช","SOCD","active"],["580400585","นายศิริศักดิ์ เนตรอำพร","CASH","active"],["580600211","นายนิรันดร์ จิตร์สุข","SOCD","active"],["580800789","นางสาวนริศดี แซ่เฮง","SOCD","active"],["580900572","นายอนนท์ บุราณ","SOCD","active"],["590301454","นางสิรินดา ลือลั่น","SOCD","active"],["600100811","นายสกลวรรณ ไตรพิษ","SOCD","active"],["600501023","นางนิตยา ชอบดี","COCD","active"],["620100805","นายพันธ์ลพ จินกาง","SOCD","active"],["621100579","นายพรเทพ วงษ์วิลา","CASH","active"],["640200496","นายจรัส วงษ์เทพ","SOCD","active"],["641000700","นายฐาณุพงศ์ นุชเทียน","SOCD","active"],["650400752","นายพรชัย นาคเงิน","SOCD","active"],["650401921","นายวสันต์ กระบัตรทอง","SOCD","active"],["650900705","นางวันเพ็ญ ขำใบ","CASH","active"],["660301148","นางสาวธีราพร สรวมศิริ","CASH","active"],["660700139","นางนที บัณฑกุล","COCD","active"],["670301418","น.ส.สุดารัตน์ นคลังสุ","CASH","active"],["670400746","น.ส.ปริณดา ฟุ้งพิมาย","SOCD","active"],["690501049","นางเทวี สมบัติพล","COCD","active"]],"S":[[21,46026,1,"1"],[22,46026,1,"2"],[14,46026,1,"3"],[8,46026,1,"4"],[18,46026,1,"5"],[1,46026,2,"1"],[24,46026,2,"2"],[11,46026,2,"3"],[27,46026,2,"4"],[17,46026,2,"5"],[20,46027,1,"1"],[12,46027,1,"2"],[34,46027,1,"3"],[29,46027,1,"4"],[4,46027,2,"1"],[16,46027,2,"2"],[33,46027,2,"3"],[2,46027,2,"4"],[10,46027,2,"5"],[19,46029,1,"1"],[25,46029,1,"2"],[20,46029,1,"3"],[8,46029,1,"4"],[38,46029,1,"5"],[7,46029,2,"1"],[4,46029,2,"2"],[26,46029,2,"3"],[2,46029,2,"4"],[14,46029,2,"5"],[29,46030,1,"1"],[18,46030,1,"2"],[22,46030,1,"3"],[21,46030,1,"4"],[27,46030,1,"5"],[17,46030,2,"1"],[24,46030,2,"2"],[33,46030,2,"3"],[11,46030,2,"4"],[1,46030,2,"5"],[20,46031,1,"1"],[12,46031,1,"2"],[34,46031,1,"3"],[38,46031,1,"4"],[4,46031,1,"5"],[16,46031,2,"1"],[2,46031,2,"2"],[14,46031,2,"3"],[10,46031,2,"4"],[25,46033,1,"1"],[29,46033,1,"2"],[27,46033,1,"3"],[19,46033,1,"4"],[8,46033,1,"5"],[17,46033,2,"1"],[14,46033,2,"2"],[22,46033,2,"3"],[1,46033,2,"4"],[26,46033,2,"5"],[18,46033,3,"1"],[11,46033,3,"2"],[24,46033,3,"3"],[21,46033,3,"4"],[20,46034,1,"1"],[12,46034,1,"2"],[34,46034,1,"3"],[4,46034,1,"4"],[38,46034,1,"5"],[16,46034,2,"1"],[33,46034,2,"2"],[2,46034,2,"3"],[26,46035,1,"1"],[1,46035,1,"2"],[24,46035,1,"3"],[29,46035,1,"4"],[18,46035,1,"5"],[19,46036,1,"1"],[25,46036,1,"2"],[4,46036,1,"3"],[8,46036,1,"4"],[14,46036,1,"5"],[7,46036,2,"1"],[2,46036,2,"3"],[34,46037,1,"1"],[18,46037,1,"2"],[22,46037,1,"3"],[21,46037,1,"4"],[27,46037,1,"5"],[17,46037,2,"1"],[11,46037,2,"3"],[1,46037,2,"4"],[24,46037,2,"5"],[4,46038,1,"1"],[16,46038,1,"2"],[2,46038,1,"3"],[14,46038,1,"4"],[33,46038,1,"5"],[20,46038,2,"1"],[12,46038,2,"2"],[29,46038,2,"3"],[26,46038,2,"4"],[38,46038,2,"5"],[25,46040,1,"1"],[18,46040,1,"2"],[27,46040,1,"3"],[19,46040,1,"4"],[8,46040,1,"5"],[17,46040,2,"1"],[21,46040,2,"2"],[14,46040,2,"3"],[7,46040,2,"4"],[22,46040,2,"5"],[24,46040,3,"1"],[11,46040,3,"2"],[20,46041,1,"1"],[12,46041,1,"2"],[34,46041,1,"3"],[29,46041,1,"4"],[38,46041,1,"5"],[4,46041,2,"1"],[16,46041,2,"2"],[33,46041,2,"3"],[2,46041,2,"4"],[1,46041,2,"5"],[19,46043,1,"1"],[25,46043,1,"2"],[20,46043,1,"3"],[8,46043,1,"4"],[14,46043,1,"5"],[23,46043,1,"6"],[4,46043,2,"1"],[18,46043,2,"2"],[2,46043,2,"3"],[12,46043,2,"4"],[29,46044,1,"1"],[22,46044,1,"2"],[21,46044,1,"3"],[27,46044,1,"4"],[17,46044,1,"5"],[1,46044,2,"1"],[11,46044,2,"2"],[24,46044,2,"3"],[33,46044,2,"4"],[7,46044,2,"5"],[20,46045,1,"1"],[12,46045,1,"2"],[34,46045,1,"3"],[4,46045,1,"4"],[38,46045,1,"5"],[23,46045,1,"6"],[16,46045,2,"1"],[2,46045,2,"3"],[18,46045,2,"4"],[14,46045,2,"5"],[27,46047,1,"1"],[14,46047,1,"2"],[21,46047,1,"3"],[25,46047,1,"4"],[29,46047,1,"5"],[8,46047,1,"6"],[7,46047,2,"1"],[17,46047,2,"2"],[1,46047,2,"3"],[19,46047,2,"4"],[22,46047,3,"1"],[11,46047,3,"2"],[24,46047,3,"3"],[18,46047,3,"4"],[20,46048,1,"1"],[12,46048,1,"2"],[34,46048,1,"3"],[4,46048,1,"4"],[38,46048,1,"5"],[23,46048,1,"6"],[16,46048,2,"1"],[33,46048,2,"2"],[2,46048,2,"3"],[19,46050,1,"1"],[25,46050,1,"2"],[8,46050,1,"3"],[29,46050,1,"4"],[14,46050,1,"5"],[26,46050,2,"1"],[4,46050,2,"2"],[18,46050,2,"3"],[2,46050,2,"4"],[1,46050,2,"5"],[12,46050,2,"6"],[22,46051,1,"1"],[17,46051,1,"2"],[21,46051,1,"3"],[33,46051,1,"4"],[27,46051,1,"5"],[7,46051,2,"1"],[24,46051,2,"2"],[11,46051,2,"3"],[23,46051,2,"4"],[20,46052,1,"1"],[12,46052,1,"2"],[34,46052,1,"3"],[29,46052,1,"4"],[38,46052,1,"5"],[8,46052,1,"6"],[16,46052,2,"1"],[1,46052,2,"2"],[14,46052,2,"3"],[4,46052,2,"4"],[2,46052,2,"5"],[18,46052,2,"6"],[27,46054,1,"1"],[25,46054,1,"2"],[14,46054,1,"3"],[19,46054,1,"4"],[22,46054,1,"5"],[21,46054,1,"6"],[7,46054,2,"1"],[17,46054,2,"2"],[24,46054,2,"3"],[26,46054,2,"4"],[11,46054,2,"5"],[4,46055,1,"1"],[16,46055,1,"2"],[2,46055,1,"3"],[1,46055,1,"4"],[18,46055,1,"5"],[33,46055,1,"6"],[29,46055,2,"1"],[38,46055,2,"2"],[20,46055,2,"3"],[12,46055,2,"4"],[34,46055,2,"5"],[23,46055,2,"6"],[20,46057,1,"1"],[25,46057,1,"2"],[8,46057,1,"3"],[14,46057,1,"4"],[19,46057,1,"5"],[2,46057,2,"1"],[26,46057,2,"2"],[1,46057,2,"3"],[18,46057,2,"4"],[29,46058,1,"1"],[38,46058,1,"2"],[27,46058,1,"3"],[17,46058,1,"4"],[22,46058,1,"5"],[21,46058,1,"6"],[7,46058,2,"1"],[4,46058,2,"2"],[24,46058,2,"3"],[11,46058,2,"4"],[33,46058,2,"5"],[20,46059,1,"1"],[26,46059,1,"2"],[12,46059,1,"3"],[34,46059,1,"4"],[18,46059,1,"5"],[16,46059,2,"1"],[2,46059,2,"2"],[14,46059,2,"3"],[1,46059,2,"4"],[27,46061,1,"1"],[25,46061,1,"2"],[8,46061,1,"3"],[14,46061,1,"4"],[19,46061,1,"5"],[21,46061,1,"6"],[7,46061,2,"1"],[4,46061,2,"2"],[17,46061,2,"3"],[24,46061,2,"4"],[22,46061,2,"5"],[11,46061,2,"6"],[29,46062,1,"1"],[38,46062,1,"2"],[20,46062,1,"3"],[12,46062,1,"4"],[34,46062,1,"5"],[16,46062,2,"1"],[2,46062,2,"2"],[1,46062,2,"3"],[18,46062,2,"4"],[25,46064,1,"1"],[8,46064,1,"2"],[14,46064,1,"3"],[19,46064,1,"4"],[18,46064,1,"5"],[4,46064,2,"1"],[2,46064,2,"2"],[1,46064,2,"3"],[33,46064,2,"4"],[29,46065,1,"1"],[38,46065,1,"2"],[20,46065,1,"3"],[27,46065,1,"4"],[17,46065,1,"5"],[22,46065,1,"6"],[7,46065,2,"1"],[24,46065,2,"2"],[11,46065,2,"3"],[21,46065,2,"4"],[4,46066,1,"1"],[14,46066,1,"2"],[12,46066,1,"3"],[34,46066,1,"4"],[18,46066,1,"5"],[16,46066,2,"1"],[25,46066,2,"2"],[2,46066,2,"3"],[1,46066,2,"4"],[33,46066,2,"5"],[29,46068,1,"1"],[27,46068,1,"2"],[8,46068,1,"3"],[14,46068,1,"4"],[19,46068,1,"5"],[21,46068,1,"6"],[7,46068,2,"1"],[38,46068,2,"2"],[4,46068,2,"3"],[17,46068,2,"4"],[26,46068,2,"5"],[24,46068,3,"1"],[22,46068,3,"2"],[11,46068,3,"3"],[20,46069,1,"1"],[25,46069,1,"2"],[12,46069,1,"3"],[34,46069,1,"4"],[18,46069,1,"5"],[7,46069,2,"1"],[16,46069,2,"2"],[2,46069,2,"3"],[1,46069,2,"4"],[33,46069,2,"5"],[29,46071,1,"1"],[38,46071,1,"2"],[20,46071,1,"3"],[25,46071,1,"4"],[8,46071,1,"5"],[19,46071,1,"6"],[4,46071,2,"1"],[2,46071,2,"2"],[14,46071,2,"3"],[26,46071,2,"4"],[12,46071,2,"5"],[1,46071,2,"6"],[27,46072,1,"1"],[17,46072,1,"2"],[22,46072,1,"3"],[21,46072,1,"4"],[18,46072,1,"5"],[7,46072,2,"1"],[24,46072,2,"2"],[11,46072,2,"3"],[33,46072,2,"4"],[29,46073,1,"1"],[38,46073,1,"2"],[20,46073,1,"3"],[14,46073,1,"4"],[12,46073,1,"5"],[34,46073,1,"6"],[4,46073,2,"1"],[16,46073,2,"2"],[2,46073,2,"3"],[1,46073,2,"4"],[40,46073,2,"5"],[29,46075,1,"1"],[27,46075,1,"2"],[25,46075,1,"3"],[8,46075,1,"4"],[14,46075,1,"5"],[21,46075,1,"6"],[7,46075,2,"1"],[4,46075,2,"2"],[19,46075,2,"3"],[17,46075,2,"4"],[26,46075,2,"5"],[18,46075,2,"6"],[24,46075,3,"1"],[22,46075,3,"2"],[11,46075,3,"3"],[38,46076,1,"1"],[20,46076,1,"2"],[12,46076,1,"3"],[34,46076,1,"4"],[40,46076,1,"5"],[16,46076,2,"1"],[2,46076,2,"2"],[1,46076,2,"3"],[33,46076,2,"4"],[7,46076,2,"5"],[29,46078,1,"1"],[20,46078,1,"2"],[25,46078,1,"3"],[8,46078,1,"4"],[14,46078,1,"5"],[19,46078,1,"6"],[4,46078,2,"1"],[2,46078,2,"2"],[26,46078,2,"3"],[1,46078,2,"4"],[18,46078,2,"5"],[21,46078,2,"6"],[17,46078,3,"1"],[24,46078,3,"2"],[22,46078,3,"3"],[11,46078,3,"4"],[29,46080,1,"1"],[20,46080,1,"2"],[27,46080,1,"3"],[8,46080,1,"4"],[12,46080,1,"5"],[34,46080,1,"6"],[7,46080,2,"1"],[38,46080,2,"2"],[4,46080,2,"3"],[16,46080,2,"4"],[2,46080,2,"5"],[1,46080,2,"6"],[14,46080,3,"1"],[26,46080,3,"2"],[18,46080,3,"3"],[33,46080,3,"4"],[40,46080,3,"5"],[29,46082,1,"1"],[27,46082,1,"2"],[25,46082,1,"3"],[14,46082,1,"4"],[19,46082,1,"5"],[21,46082,1,"6"],[7,46082,2,"1"],[4,46082,2,"2"],[17,46082,2,"3"],[24,46082,2,"4"],[22,46082,2,"5"],[11,46082,2,"6"],[38,46083,1,"1"],[20,46083,1,"2"],[12,46083,1,"3"],[34,46083,1,"4"],[18,46083,1,"5"],[40,46083,1,"6"],[16,46083,2,"1"],[2,46083,2,"2"],[1,46083,2,"3"],[33,46083,2,"4"],[8,46085,1,"1"],[29,46085,1,"2"],[25,46085,1,"3"],[14,46085,1,"4"],[19,46085,1,"5"],[20,46085,1,"6"],[7,46085,2,"1"],[4,46085,2,"2"],[18,46085,2,"3"],[2,46085,2,"4"],[1,46085,2,"5"],[38,46086,1,"1"],[27,46086,1,"2"],[17,46086,1,"3"],[22,46086,1,"4"],[21,46086,1,"5"],[24,46086,2,"1"],[11,46086,2,"2"],[33,46086,2,"3"],[29,46087,1,"1"],[20,46087,1,"2"],[14,46087,1,"3"],[12,46087,1,"4"],[34,46087,1,"5"],[18,46087,1,"6"],[7,46087,2,"1"],[4,46087,2,"2"],[16,46087,2,"3"],[2,46087,2,"4"],[1,46087,2,"5"],[40,46087,2,"6"],[29,46089,1,"1"],[27,46089,1,"2"],[25,46089,1,"3"],[8,46089,1,"4"],[14,46089,1,"5"],[21,46089,1,"6"],[7,46089,2,"1"],[4,46089,2,"2"],[19,46089,2,"3"],[17,46089,2,"4"],[26,46089,2,"5"],[24,46089,3,"1"],[22,46089,3,"2"],[11,46089,3,"3"],[38,46090,1,"1"],[12,46090,1,"2"],[34,46090,1,"3"],[18,46090,1,"4"],[40,46090,1,"5"],[16,46090,2,"1"],[27,46090,2,"2"],[2,46090,2,"3"],[1,46090,2,"4"],[33,46090,2,"5"],[29,46092,1,"1"],[25,46092,1,"2"],[8,46092,1,"3"],[14,46092,1,"4"],[19,46092,1,"5"],[18,46092,1,"6"],[7,46092,2,"1"],[4,46092,2,"2"],[2,46092,2,"3"],[1,46092,2,"4"],[21,46092,2,"5"],[26,46092,2,"6"],[38,46093,1,"1"],[17,46093,1,"2"],[22,46093,1,"3"],[12,46093,1,"4"],[34,46093,1,"5"],[40,46093,1,"6"],[16,46093,2,"1"],[24,46093,2,"2"],[26,46093,2,"3"],[11,46093,2,"4"],[33,46093,2,"5"],[29,46095,1,"1"],[4,46095,1,"2"],[2,46095,1,"3"],[14,46095,1,"4"],[1,46095,1,"5"],[18,46095,1,"6"],[27,46096,1,"1"],[25,46096,1,"2"],[8,46096,1,"3"],[19,46096,1,"4"],[22,46096,1,"5"],[21,46096,1,"6"],[7,46096,2,"1"],[17,46096,2,"2"],[24,46096,2,"3"],[26,46096,2,"4"],[11,46096,2,"5"],[29,46097,1,"1"],[4,46097,1,"2"],[14,46097,1,"3"],[12,46097,1,"4"],[34,46097,1,"5"],[18,46097,1,"6"],[7,46097,2,"1"],[16,46097,2,"2"],[2,46097,2,"3"],[1,46097,2,"4"],[33,46097,2,"5"],[38,46097,3,"1"],[40,46097,3,"2"],[25,46099,1,"1"],[8,46099,1,"2"],[14,46099,1,"3"],[19,46099,1,"4"],[18,46099,1,"5"],[16,46099,2,"1"],[2,46099,2,"2"],[26,46099,2,"3"],[1,46099,2,"4"],[29,46100,1,"1"],[27,46100,1,"2"],[17,46100,1,"3"],[22,46100,1,"4"],[21,46100,1,"5"],[40,46100,1,"6"],[7,46100,2,"1"],[38,46100,2,"2"],[4,46100,2,"3"],[24,46100,2,"4"],[11,46100,2,"5"],[33,46100,2,"6"],[14,46101,1,"1"],[12,46101,1,"2"],[34,46101,1,"3"],[18,46101,1,"4"],[16,46101,2,"1"],[2,46101,2,"2"],[26,46101,2,"3"],[1,46101,2,"4"],[29,46103,1,"1"],[27,46103,1,"2"],[25,46103,1,"3"],[8,46103,1,"4"],[19,46103,1,"5"],[21,46103,1,"6"],[38,46103,2,"1"],[4,46103,2,"2"],[17,46103,2,"3"],[24,46103,2,"4"],[22,46103,2,"5"],[11,46103,2,"6"],[14,46104,1,"1"],[12,46104,1,"2"],[34,46104,1,"3"],[18,46104,1,"4"],[40,46104,1,"5"],[33,46104,1,"6"],[16,46104,2,"1"],[2,46104,2,"2"],[1,46104,2,"3"],[26,46104,2,"4"],[7,46104,2,"5"],[19,46106,1,"1"],[25,46106,1,"2"],[14,46106,1,"3"],[8,46106,1,"4"],[29,46106,1,"5"],[38,46106,1,"6"],[18,46106,2,"1"],[2,46106,2,"2"],[1,46106,2,"3"],[26,46106,2,"4"],[7,46106,2,"5"],[27,46107,1,"1"],[22,46107,1,"2"],[4,46107,1,"3"],[17,46107,1,"4"],[24,46107,2,"1"],[33,46107,2,"2"],[11,46107,2,"3"],[21,46107,2,"4"],[29,46108,1,"1"],[38,46108,1,"2"],[14,46108,1,"3"],[12,46108,1,"4"],[34,46108,1,"5"],[18,46108,1,"6"],[7,46108,2,"1"],[16,46108,2,"2"],[25,46108,2,"3"],[2,46108,2,"4"],[1,46108,2,"5"],[40,46108,2,"6"],[19,46110,1,"1"],[21,46110,1,"2"],[27,46110,1,"3"],[8,46110,1,"4"],[29,46110,1,"5"],[17,46110,2,"1"],[26,46110,2,"2"],[4,46110,2,"3"],[38,46110,2,"4"],[25,46110,2,"5"],[22,46110,3,"1"],[11,46110,3,"2"],[24,46110,3,"3"],[14,46111,1,"1"],[18,46111,1,"2"],[33,46111,1,"3"],[16,46111,1,"4"],[1,46111,2,"1"],[2,46111,2,"2"],[7,46111,2,"3"],[40,46111,2,"4"],[38,46112,1,"1"],[8,46112,1,"2"],[12,46112,1,"3"],[34,46112,1,"4"],[4,46112,1,"5"],[19,46113,1,"1"],[25,46113,1,"2"],[14,46113,1,"3"],[18,46113,1,"4"],[29,46113,1,"5"],[7,46113,2,"1"],[2,46113,2,"2"],[1,46113,2,"3"],[26,46113,2,"4"],[17,46113,2,"5"],[27,46114,1,"1"],[22,46114,1,"2"],[38,46114,1,"3"],[21,46114,1,"4"],[40,46114,1,"5"],[17,46114,1,"6"],[24,46114,2,"1"],[33,46114,2,"2"],[11,46114,2,"3"],[4,46114,2,"4"],[29,46115,1,"1"],[8,46115,1,"2"],[12,46115,1,"3"],[34,46115,1,"4"],[18,46115,1,"5"],[35,46115,1,"6"],[7,46115,2,"1"],[16,46115,2,"2"],[14,46115,2,"3"],[1,46115,2,"4"],[2,46115,2,"5"],[25,46117,1,"1"],[21,46117,1,"2"],[27,46117,1,"3"],[19,46117,1,"4"],[29,46117,1,"5"],[24,46117,1,"6"],[26,46117,2,"1"],[17,46117,2,"2"],[4,46117,2,"3"],[35,46117,2,"4"],[38,46117,2,"5"],[11,46117,3,"1"],[22,46117,3,"2"],[7,46118,1,"1"],[2,46118,1,"2"],[14,46118,1,"3"],[1,46118,1,"4"],[18,46118,1,"5"],[40,46118,1,"6"],[12,46119,1,"1"],[34,46119,1,"2"],[21,46119,1,"3"],[38,46119,1,"4"],[4,46119,1,"5"],[26,46119,2,"1"],[33,46119,2,"2"],[7,46119,2,"3"],[16,46119,2,"4"],[29,46120,1,"1"],[27,46120,1,"2"],[25,46120,1,"3"],[8,46120,1,"4"],[19,46120,1,"5"],[18,46120,1,"6"],[2,46120,2,"1"],[14,46120,2,"2"],[24,46120,2,"3"],[1,46120,2,"4"],[40,46120,2,"5"],[35,46120,2,"6"],[17,46120,3,"1"],[22,46120,3,"2"],[11,46120,3,"3"],[26,46120,3,"4"],[29,46123,1,"1"],[38,46123,1,"2"],[4,46123,1,"3"],[8,46123,1,"4"],[12,46123,1,"5"],[34,46123,1,"6"],[7,46123,2,"1"],[16,46123,2,"2"],[25,46123,2,"3"],[2,46123,2,"4"],[1,46123,2,"5"],[18,46123,2,"6"],[14,46123,3,"1"],[24,46123,3,"2"],[33,46123,3,"3"],[40,46123,3,"4"],[27,46124,1,"1"],[25,46124,1,"2"],[19,46124,1,"3"],[22,46124,1,"4"],[21,46124,1,"5"],[17,46124,2,"1"],[11,46124,2,"2"],[35,46124,2,"3"],[29,46125,1,"1"],[38,46125,1,"2"],[14,46125,1,"3"],[34,46125,1,"4"],[18,46125,1,"5"],[40,46125,1,"6"],[7,46125,2,"1"],[4,46125,2,"2"],[16,46125,2,"3"],[2,46125,2,"4"],[1,46125,2,"5"],[33,46125,2,"6"],[18,46127,1,"1"],[25,46127,1,"2"],[14,46127,1,"3"],[8,46127,1,"4"],[2,46127,1,"5"],[12,46127,1,"6"],[22,46127,2,"1"],[17,46127,2,"2"],[1,46127,2,"3"],[7,46127,2,"4"],[35,46127,2,"5"],[27,46128,1,"1"],[19,46128,1,"2"],[29,46128,1,"3"],[38,46128,1,"4"],[4,46128,1,"5"],[40,46128,1,"6"],[24,46128,2,"1"],[33,46128,2,"2"],[11,46128,2,"3"],[21,46128,2,"4"],[22,46128,2,"5"],[12,46129,1,"1"],[34,46129,1,"2"],[18,46129,1,"3"],[14,46129,1,"4"],[25,46129,1,"5"],[8,46129,1,"6"],[1,46129,2,"1"],[16,46129,2,"2"],[2,46129,2,"3"],[7,46129,2,"4"],[25,46131,1,"1"],[21,46131,1,"2"],[27,46131,1,"3"],[19,46131,1,"4"],[4,46131,1,"5"],[29,46131,1,"6"],[17,46131,2,"1"],[38,46131,2,"2"],[11,46131,2,"3"],[24,46131,2,"4"],[22,46131,2,"5"],[35,46131,2,"6"],[14,46132,1,"1"],[12,46132,1,"2"],[34,46132,1,"3"],[18,46132,1,"4"],[40,46132,1,"5"],[7,46132,2,"1"],[16,46132,2,"2"],[2,46132,2,"3"],[1,46132,2,"4"],[33,46132,2,"5"],[29,46134,1,"1"],[38,46134,1,"2"],[25,46134,1,"3"],[8,46134,1,"4"],[19,46134,1,"5"],[14,46134,1,"6"],[7,46134,2,"1"],[2,46134,2,"2"],[35,46134,2,"3"],[26,46134,2,"4"],[1,46134,2,"5"],[18,46134,2,"6"],[4,46135,1,"1"],[27,46135,1,"2"],[17,46135,1,"3"],[22,46135,1,"4"],[40,46135,1,"5"],[24,46135,2,"1"],[11,46135,2,"2"],[21,46135,2,"3"],[33,46135,2,"4"],[18,46136,0,"6"],[29,46136,1,"1"],[38,46136,1,"2"],[8,46136,1,"3"],[12,46136,1,"4"],[34,46136,1,"5"],[7,46136,2,"1"],[16,46136,2,"2"],[2,46136,2,"3"],[14,46136,2,"4"],[1,46136,2,"5"],[25,46136,2,"6"],[29,46138,1,"1"],[27,46138,1,"2"],[19,46138,1,"3"],[25,46138,1,"4"],[4,46138,1,"5"],[21,46138,1,"6"],[17,46138,2,"1"],[38,46138,2,"2"],[22,46138,2,"3"],[26,46138,2,"4"],[35,46138,2,"5"],[24,46138,3,"1"],[11,46138,3,"2"],[14,46139,1,"1"],[12,46139,1,"2"],[34,46139,1,"3"],[18,46139,1,"4"],[8,46139,1,"5"],[40,46139,1,"6"],[16,46139,2,"1"],[33,46139,2,"2"],[1,46139,2,"3"],[2,46139,2,"4"],[7,46139,2,"5"],[29,46141,1,"1"],[38,46141,1,"2"],[14,46141,1,"3"],[19,46141,1,"4"],[18,46141,1,"5"],[25,46141,1,"6"],[22,46141,2,"1"],[2,46141,2,"2"],[26,46141,2,"3"],[1,46141,2,"4"],[27,46142,1,"1"],[12,46142,1,"2"],[21,46142,1,"3"],[17,46142,1,"4"],[33,46142,1,"5"],[34,46142,1,"6"],[4,46142,2,"1"],[24,46142,2,"2"],[11,46142,2,"3"],[7,46142,2,"4"],[35,46142,2,"5"],[29,46143,1,"1"],[38,46143,1,"2"],[8,46143,1,"3"],[26,46143,1,"4"],[18,46143,1,"5"],[40,46143,1,"6"],[7,46143,2,"1"],[16,46143,2,"2"],[25,46143,2,"3"],[2,46143,2,"4"],[1,46143,2,"5"],[14,46143,2,"6"],[29,46145,1,"1"],[4,46145,1,"2"],[27,46145,1,"3"],[25,46145,1,"4"],[19,46145,1,"5"],[21,46145,1,"6"],[38,46145,2,"1"],[17,46145,2,"2"],[26,46145,2,"3"],[22,46145,2,"4"],[35,46145,3,"1"],[24,46145,3,"2"],[11,46145,3,"3"],[8,46146,1,"1"],[14,46146,1,"2"],[12,46146,1,"3"],[34,46146,1,"4"],[18,46146,1,"5"],[40,46146,1,"6"],[7,46146,2,"1"],[16,46146,2,"2"],[2,46146,2,"3"],[1,46146,2,"4"],[33,46146,2,"5"],[19,46148,1,"1"],[25,46148,1,"2"],[14,46148,1,"3"],[2,46148,1,"4"],[38,46148,1,"5"],[18,46148,1,"6"],[11,46148,2,"1"],[1,46148,2,"2"],[26,46148,2,"3"],[4,46148,2,"4"],[7,46148,2,"5"],[29,46148,2,"6"],[27,46149,1,"1"],[17,46149,1,"2"],[22,46149,1,"3"],[21,46149,1,"4"],[34,46149,1,"5"],[40,46149,1,"6"],[24,46149,2,"1"],[33,46149,2,"2"],[35,46149,2,"3"],[12,46150,1,"1"],[14,46150,1,"2"],[18,46150,1,"3"],[29,46150,1,"4"],[38,46150,1,"5"],[8,46150,1,"6"],[16,46150,2,"1"],[2,46150,2,"2"],[1,46150,2,"3"],[7,46150,2,"4"],[4,46150,2,"5"],[29,46152,1,"1"],[25,46152,1,"2"],[27,46152,1,"2"],[25,46152,1,"2"],[19,46152,1,"3"],[21,46152,1,"4"],[22,46152,1,"5"],[38,46152,2,"1"],[4,46152,2,"2"],[17,46152,2,"3"],[26,46152,2,"4"],[35,46152,2,"5"],[24,46152,3,"1"],[11,46152,3,"2"],[14,46153,1,"1"],[12,46153,1,"2"],[34,46153,1,"3"],[18,46153,1,"4"],[8,46153,1,"5"],[40,46153,1,"6"],[16,46153,2,"1"],[2,46153,2,"2"],[1,46153,2,"3"],[7,46153,2,"4"],[19,46155,1,"1"],[25,46155,1,"2"],[14,46155,1,"3"],[18,46155,1,"4"],[33,46155,1,"5"],[38,46155,1,"6"],[7,46155,2,"1"],[26,46155,2,"2"],[1,46155,2,"3"],[27,46156,1,"1"],[22,46156,1,"3"],[21,46156,1,"4"],[34,46156,1,"5"],[40,46156,1,"6"],[17,46156,1,"25"],[24,46156,2,"1"],[11,46156,2,"2"],[35,46156,2,"3"],[12,46157,1,"1"],[38,46157,1,"2"],[18,46157,1,"3"],[14,46157,1,"4"],[4,46157,1,"5"],[8,46157,1,"6"],[16,46157,2,"1"],[1,46157,2,"2"],[25,46157,2,"3"],[33,46157,2,"4"],[2,46157,2,"5"],[4,46159,1,"1"],[27,46159,1,"2"],[25,46159,1,"3"],[19,46159,1,"4"],[22,46159,1,"5"],[21,46159,1,"6"],[7,46159,2,"1"],[17,46159,2,"2"],[24,46159,2,"3"],[26,46159,2,"4"],[11,46159,2,"5"],[35,46159,2,"6"],[38,46160,1,"1"],[12,46160,1,"2"],[34,46160,1,"3"],[18,46160,1,"4"],[8,46160,1,"5"],[40,46160,1,"6"],[7,46160,2,"1"],[16,46160,2,"2"],[2,46160,2,"3"],[14,46160,2,"4"],[1,46160,2,"5"],[41,46160,2,"6"],[4,46162,1,"1"],[25,46162,1,"2"],[14,46162,1,"3"],[19,46162,1,"4"],[18,46162,1,"5"],[33,46162,1,"6"],[2,46162,2,"1"],[26,46162,2,"2"],[1,46162,2,"3"],[41,46162,2,"4"],[38,46163,1,"1"],[27,46163,1,"2"],[17,46163,1,"3"],[22,46163,1,"4"],[21,46163,1,"5"],[34,46163,1,"6"],[24,46163,2,"1"],[11,46163,2,"2"],[35,46163,2,"3"],[4,46164,1,"1"],[8,46164,1,"2"],[14,46164,1,"3"],[12,46164,1,"4"],[18,46164,1,"5"],[33,46164,1,"6"],[7,46164,2,"1"],[16,46164,2,"2"],[25,46164,2,"3"],[40,46164,2,"4"],[1,46164,2,"5"],[41,46164,2,"6"],[2,46164,3,"1"],[32,46164,3,"2"],[4,46166,1,"1"],[27,46166,1,"2"],[25,46166,1,"3"],[19,46166,1,"4"],[22,46166,1,"5"],[21,46166,1,"6"],[7,46166,2,"1"],[38,46166,2,"2"],[17,46166,2,"3"],[26,46166,2,"4"],[35,46166,2,"5"],[24,46166,3,"1"],[11,46166,3,"2"],[14,46167,1,"1"],[12,46167,1,"2"],[34,46167,1,"3"],[18,46167,1,"4"],[40,46167,1,"5"],[8,46167,1,"6"],[16,46167,2,"1"],[2,46167,2,"2"],[1,46167,2,"3"],[33,46167,2,"4"],[41,46167,2,"5"],[32,46167,2,"6"],[38,46167,3,"1"],[4,46169,1,"1"],[14,46169,1,"2"],[19,46169,1,"3"],[25,46169,1,"4"],[18,46169,1,"5"],[2,46169,1,"6"],[7,46169,2,"1"],[26,46169,2,"2"],[12,46169,2,"3"],[1,46169,2,"4"],[41,46169,2,"5"],[27,46170,1,"1"],[22,46170,1,"2"],[17,46170,1,"3"],[38,46170,1,"4"],[34,46170,1,"5"],[40,46170,1,"6"],[21,46170,2,"1"],[11,46170,2,"2"],[33,46170,2,"3"],[24,46170,2,"4"],[35,46170,2,"5"],[25,46171,1,"1"],[8,46171,1,"2"],[14,46171,1,"3"],[26,46171,1,"4"],[12,46171,1,"5"],[18,46171,1,"6"],[4,46171,2,"1"],[16,46171,2,"2"],[2,46171,2,"3"],[1,46171,2,"4"],[41,46171,2,"5"],[25,46173,1,"1"],[27,46173,1,"2"],[4,46173,1,"3"],[19,46173,1,"4"],[21,46173,1,"5"],[22,46173,1,"6"],[17,46173,2,"1"],[7,46173,2,"2"],[11,46173,2,"3"],[38,46173,2,"4"],[35,46173,2,"5"],[24,46173,2,"6"],[14,46174,1,"1"],[12,46174,1,"2"],[34,46174,1,"3"],[18,46174,1,"4"],[33,46174,1,"5"],[40,46174,1,"6"],[16,46174,2,"1"],[2,46174,2,"2"],[1,46174,2,"3"],[7,46174,2,"4"],[41,46174,2,"5"],[38,46176,1,"1"],[4,46176,1,"2"],[25,46176,1,"3"],[8,46176,1,"4"],[19,46176,1,"5"],[18,46176,1,"6"],[14,46176,2,"1"],[2,46176,2,"2"],[1,46176,2,"3"],[41,46176,2,"4"],[27,46177,1,"1"],[17,46177,1,"2"],[22,46177,1,"3"],[21,46177,1,"4"],[34,46177,1,"5"],[40,46177,1,"6"],[24,46177,2,"1"],[11,46177,2,"2"],[33,46177,2,"3"],[35,46177,2,"4"],[38,46178,1,"1"],[4,46178,1,"2"],[14,46178,1,"3"],[12,46178,1,"4"],[18,46178,1,"5"],[7,46178,2,"1"],[16,46178,2,"2"],[2,46178,2,"3"],[1,46178,2,"4"],[41,46178,2,"5"],[4,46180,1,"1"],[27,46180,1,"2"],[25,46180,1,"3"],[8,46180,1,"4"],[19,46180,1,"5"],[21,46180,1,"6"],[22,46180,2,"1"],[38,46180,2,"2"],[17,46180,2,"3"],[26,46180,2,"4"],[35,46180,2,"5"],[24,46180,3,"1"],[11,46180,3,"2"],[8,46181,1,"1"],[14,46181,1,"2"],[12,46181,1,"3"],[34,46181,1,"4"],[18,46181,1,"5"],[40,46181,1,"6"],[7,46181,2,"1"],[16,46181,2,"2"],[25,46181,2,"3"],[2,46181,2,"4"],[1,46181,2,"5"],[33,46181,2,"6"],[38,46183,1,"1"],[4,46183,1,"2"],[27,46183,1,"3"],[25,46183,1,"4"],[19,46183,1,"5"],[2,46183,1,"6"],[26,46183,2,"1"],[1,46183,2,"2"],[21,46183,2,"3"],[14,46183,2,"4"],[22,46184,1,"1"],[17,46184,1,"2"],[18,46184,1,"3"],[34,46184,1,"4"],[40,46184,1,"5"],[11,46184,2,"1"],[24,46184,2,"2"],[33,46184,2,"3"],[35,46184,2,"4"],[38,46185,1,"1"],[4,46185,1,"2"],[8,46185,1,"3"],[14,46185,1,"4"],[12,46185,1,"5"],[7,46185,2,"1"],[16,46185,2,"2"],[2,46185,2,"3"],[1,46185,2,"4"],[25,46187,1,"1"],[27,46187,1,"2"],[4,46187,1,"3"],[19,46187,1,"4"],[21,46187,1,"5"],[18,46187,1,"6"],[17,46187,2,"1"],[26,46187,2,"2"],[38,46187,2,"3"],[35,46187,2,"4"],[24,46187,3,"1"],[11,46187,3,"2"],[22,46187,3,"3"],[8,46188,1,"1"],[14,46188,1,"2"],[12,46188,1,"3"],[34,46188,1,"4"],[18,46188,1,"5"],[40,46188,1,"6"],[7,46188,2,"1"],[33,46188,2,"2"],[16,46188,2,"3"],[2,46188,2,"4"],[1,46188,2,"5"],[38,46191,1,"1"],[27,46191,1,"2"],[25,46191,1,"3"],[19,46191,1,"4"],[17,46191,1,"5"],[18,46191,1,"6"],[4,46191,2,"1"],[2,46191,2,"2"],[14,46191,2,"3"],[26,46191,2,"4"],[1,46191,2,"5"],[35,46191,2,"6"],[24,46191,3,"1"],[22,46191,3,"2"],[11,46191,3,"3"],[21,46191,3,"4"],[40,46191,3,"5"],[7,46192,1,"1"],[16,46192,1,"2"],[8,46192,1,"3"],[12,46192,1,"4"],[34,46192,1,"5"],[33,46192,1,"6"],[7,46193,1,"1"],[25,46193,1,"2"],[2,46193,1,"3"],[14,46193,1,"4"],[1,46193,1,"5"],[18,46193,1,"6"],[38,46194,1,"1"],[4,46194,1,"2"],[27,46194,1,"3"],[25,46194,1,"4"],[19,46194,1,"5"],[22,46194,1,"6"],[17,46194,2,"1"],[24,46194,2,"2"],[26,46194,2,"3"],[11,46194,2,"4"],[35,46194,2,"5"],[21,46194,3,"4"],[21,46194,3,"4"],[8,46195,1,"1"],[12,46195,1,"2"],[34,46195,1,"3"],[18,46195,1,"4"],[40,46195,1,"5"],[14,46195,1,"6"],[16,46195,2,"1"],[2,46195,2,"2"],[1,46195,2,"3"],[33,46195,2,"4"],[19,46197,1,"1"],[25,46197,1,"2"],[14,46197,1,"3"],[38,46197,1,"4"],[18,46197,1,"5"],[26,46197,2,"1"],[40,46197,2,"2"],[2,46197,2,"3"],[1,46197,2,"4"],[6,46197,3,"5"],[7,46198,1,"1"],[4,46198,1,"2"],[27,46198,1,"3"],[17,46198,1,"4"],[22,46198,1,"5"],[34,46198,1,"6"],[24,46198,2,"1"],[11,46198,2,"2"],[21,46198,2,"3"],[33,46198,2,"4"],[35,46198,2,"5"],[38,46199,1,"1"],[8,46199,1,"2"],[14,46199,1,"3"],[12,46199,1,"4"],[18,46199,1,"5"],[16,46199,2,"1"],[2,46199,2,"2"],[1,46199,2,"3"],[40,46199,2,"4"],[7,46201,1,"1"],[4,46201,1,"2"],[27,46201,1,"3"],[25,46201,1,"4"],[19,46201,1,"5"],[17,46201,1,"6"],[38,46201,2,"1"],[26,46201,2,"2"],[21,46201,2,"3"],[35,46201,2,"4"],[11,46201,2,"5"],[24,46201,3,"1"],[22,46201,3,"2"],[14,46202,1,"1"],[12,46202,1,"2"],[34,46202,1,"3"],[18,46202,1,"4"],[8,46202,1,"5"],[40,46202,1,"6"],[16,46202,2,"1"],[33,46202,2,"2"],[1,46202,2,"3"],[14,46204,1,"1"],[19,46204,1,"2"],[25,46204,1,"3"],[18,46204,1,"4"],[27,46204,1,"5"],[4,46204,1,"6"],[26,46204,2,"1"],[7,46204,2,"2"],[1,46204,2,"3"],[2,46204,2,"4"],[38,46205,1,"1"],[22,46205,1,"2"],[17,46205,1,"3"],[40,46205,1,"4"],[21,46205,1,"5"],[34,46205,1,"6"],[11,46205,2,"1"],[24,46205,2,"2"],[35,46205,2,"3"],[33,46205,2,"4"],[4,46206,1,"1"],[27,46206,1,"2"],[8,46206,1,"3"],[14,46206,1,"4"],[12,46206,1,"5"],[18,46206,1,"6"],[7,46206,2,"1"],[16,46206,2,"2"],[2,46206,2,"3"],[1,46206,2,"4"],[25,46206,2,"5"],[4,46208,1,"1"],[25,46208,1,"2"],[19,46208,1,"3"],[17,46208,1,"4"],[22,46208,1,"5"],[21,46208,1,"6"],[38,46208,2,"1"],[24,46208,2,"2"],[26,46208,2,"3"],[11,46208,2,"4"],[35,46208,2,"5"],[8,46209,1,"1"],[14,46209,1,"2"],[12,46209,1,"3"],[34,46209,1,"4"],[18,46209,1,"5"],[40,46209,1,"6"],[7,46209,2,"1"],[16,46209,2,"2"],[2,46209,2,"3"],[1,46209,2,"4"],[33,46209,2,"5"],[19,46211,1,"1"],[25,46211,1,"2"],[14,46211,1,"3"],[27,46211,1,"4"],[18,46211,1,"5"],[38,46211,1,"6"],[2,46211,2,"1"],[26,46211,2,"2"],[24,46211,2,"3"],[1,46211,2,"4"],[4,46211,2,"5"],[17,46211,2,"6"],[7,46212,1,"1"],[22,46212,1,"2"],[21,46212,1,"3"],[34,46212,1,"4"],[40,46212,1,"5"],[33,46212,1,"6"],[17,46212,2,"1"],[11,46212,2,"2"],[35,46212,2,"3"],[30,46212,3,"4"],[31,46212,4,"5"],[7,46213,1,"1"],[38,46213,1,"2"],[4,46213,1,"3"],[8,46213,1,"4"],[12,46213,1,"5"],[18,46213,1,"6"],[1,46213,2,"1"],[2,46213,2,"2"],[16,46213,2,"3"],[26,46213,2,"4"],[14,46213,2,"5"],[4,46215,1,"1"],[27,46215,1,"2"],[25,46215,1,"3"],[19,46215,1,"4"],[21,46215,1,"5"],[22,46215,1,"6"],[38,46215,2,"1"],[17,46215,2,"2"],[35,46215,2,"3"],[30,46215,2,"4"],[31,46215,2,"5"],[24,46215,3,"1"],[11,46215,3,"2"],[14,46216,1,"1"],[12,46216,1,"2"],[34,46216,1,"3"],[18,46216,1,"4"],[40,46216,1,"5"],[8,46216,1,"6"],[16,46216,2,"1"],[33,46216,2,"2"],[26,46216,2,"3"],[1,46216,2,"4"],[2,46216,2,"5"],[17,46216,2,"6"],[38,46218,1,"1"],[4,46218,1,"2"],[25,46218,1,"3"],[14,46218,1,"4"],[19,46218,1,"5"],[18,46218,1,"6"],[2,46218,2,"1"],[1,46218,2,"2"],[30,46218,2,"3"],[26,46218,2,"4"],[27,46219,1,"1"],[22,46219,1,"2"],[17,46219,1,"3"],[40,46219,1,"4"],[6,46219,1,"5"],[34,46219,1,"6"],[24,46219,2,"1"],[33,46219,2,"2"],[11,46219,2,"3"],[35,46219,2,"4"],[21,46219,2,"5"],[12,46220,1,"1"],[38,46220,1,"2"],[1,46220,1,"3"],[14,46220,1,"4"],[2,46220,1,"5"],[8,46220,1,"6"],[16,46220,2,"1"],[18,46220,2,"2"],[30,46220,2,"3"],[25,46222,1,"1"],[27,46222,1,"2"],[4,46222,1,"3"],[19,46222,1,"4"],[35,46222,1,"5"],[18,46222,1,"6"],[17,46222,2,"1"],[26,46222,2,"2"],[22,46222,2,"3"],[24,46222,2,"4"],[11,46222,2,"5"],[21,46222,2,"6"],[6,46222,3,"1"],[38,46222,3,"2"],[14,46223,1,"1"],[12,46223,1,"2"],[34,46223,1,"3"],[2,46223,1,"4"],[1,46223,1,"5"],[40,46223,1,"6"],[16,46223,2,"1"],[33,46223,2,"2"],[38,46223,2,"3"],[18,46223,2,"4"],[30,46223,2,"5"],[40,46225,1,"1"],[4,46225,1,"2"],[25,46225,1,"3"],[8,46225,1,"4"],[14,46225,1,"5"],[19,46225,1,"6"],[2,46225,2,"1"],[26,46225,2,"2"],[11,46225,2,"3"],[1,46225,2,"4"],[38,46225,2,"5"],[27,46226,1,"1"],[17,46226,1,"2"],[22,46226,1,"3"],[21,46226,1,"4"],[34,46226,1,"5"],[24,46226,2,"1"],[33,46226,2,"2"],[30,46226,2,"3"],[4,46227,1,"1"],[38,46227,1,"2"],[14,46227,1,"3"],[11,46227,1,"4"],[12,46227,1,"5"],[40,46227,1,"6"],[16,46227,2,"1"],[1,46227,2,"2"],[4,46229,1,"1"],[27,46229,1,"2"],[25,46229,1,"3"],[19,46229,1,"4"],[22,46229,1,"5"],[30,46229,1,"6"],[21,46229,2,"1"],[17,46229,2,"2"],[24,46229,2,"3"],[26,46229,2,"4"],[11,46229,2,"5"],[14,46230,1,"1"],[12,46230,1,"2"],[25,46230,1,"3"],[40,46230,1,"4"],[34,46230,1,"5"],[38,46230,1,"6"],[2,46230,2,"1"],[1,46230,2,"2"],[33,46230,2,"3"],[22,46230,2,"4"],[16,46230,2,"5"],[4,46232,1,"1"],[14,46232,1,"2"],[19,46232,1,"3"],[21,46232,1,"4"],[2,46232,2,"1"],[1,46232,2,"2"],[26,46232,2,"3"],[38,46233,1,"1"],[27,46233,1,"2"],[17,46233,1,"3"],[22,46233,1,"4"],[40,46233,1,"5"],[25,46233,2,"1"],[24,46233,2,"2"],[11,46233,2,"3"],[30,46233,2,"4"],[12,46234,1,"1"],[1,46234,1,"2"],[14,46234,1,"3"],[34,46234,1,"4"],[2,46234,1,"5"],[33,46234,2,"1"],[16,46234,2,"2"],[15,46235,2,"3"],[27,46236,1,"1"],[25,46236,1,"2"],[19,46236,1,"3"],[17,46236,1,"4"],[22,46236,1,"5"],[21,46236,1,"6"],[38,46236,2,"1"],[26,46236,2,"2"],[30,46236,2,"3"],[24,46236,2,"4"],[11,46236,2,"5"],[15,46236,3,"1"],[14,46237,1,"1"],[12,46237,1,"2"],[34,46237,1,"3"],[40,46237,1,"4"],[16,46237,2,"1"],[2,46237,2,"2"],[1,46237,2,"3"],[33,46237,2,"4"],[6,46237,2,"5"],[15,46238,1,"1"],[19,46239,1,"1"],[25,46239,1,"2"],[14,46239,1,"3"],[38,46239,1,"4"],[2,46239,1,"5"],[26,46239,2,"1"],[1,46239,2,"2"],[30,46239,2,"3"],[0,46239,2,"4"],[17,46239,2,"5"],[27,46240,1,"1"],[17,46240,1,"2"],[22,46240,1,"3"],[34,46240,1,"4"],[21,46240,1,"5"],[24,46240,2,"1"],[11,46240,2,"2"],[33,46240,2,"3"],[15,46240,2,"4"],[12,46241,1,"1"],[25,46241,1,"2"],[14,46241,1,"3"],[40,46241,1,"4"],[1,46241,1,"5"],[0,46241,2,"1"],[2,46241,2,"2"],[16,46241,2,"3"],[30,46241,2,"4"],[27,46243,1,"1"],[25,46243,1,"2"],[22,46243,1,"3"],[21,46243,1,"4"],[38,46243,1,"5"],[26,46243,2,"1"],[11,46243,2,"2"],[17,46243,2,"3"],[24,46243,2,"4"],[19,46243,2,"5"],[6,46243,2,"6"],[0,46243,3,"1"],[14,46244,1,"1"],[12,46244,1,"2"],[34,46244,1,"3"],[40,46244,1,"4"],[1,46244,1,"5"],[15,46244,1,"6"],[16,46244,2,"1"],[33,46244,2,"2"],[2,46244,2,"3"],[30,46244,2,"4"],[18,46244,2,"5"],[19,46246,1,"1"],[25,46246,1,"2"],[14,46246,1,"3"],[18,46246,1,"4"],[38,46246,1,"5"],[1,46246,2,"1"],[2,46246,2,"2"],[15,46246,2,"3"],[0,46246,2,"4"],[27,46247,1,"1"],[17,46247,1,"2"],[21,46247,1,"3"],[34,46247,1,"4"],[40,46247,1,"5"],[22,46247,1,"6"],[24,46247,2,"1"],[26,46247,2,"2"],[11,46247,2,"3"],[33,46247,2,"4"],[6,46247,2,"5"],[30,46247,2,"6"],[4,46248,1,"1"],[14,46248,1,"2"],[12,46248,1,"3"],[18,46248,1,"4"],[15,46248,1,"5"],[1,46248,1,"6"],[16,46248,2,"1"],[2,46248,2,"2"],[38,46248,2,"3"],[27,46250,1,"1"],[25,46250,1,"2"],[19,46250,1,"3"],[17,46250,1,"4"],[22,46250,1,"5"],[21,46250,1,"6"],[38,46250,2,"1"],[24,46250,2,"2"],[26,46250,2,"3"],[11,46250,2,"4"],[6,46250,2,"5"],[0,46250,2,"6"],[4,46251,1,"1"],[14,46251,1,"2"],[12,46251,1,"3"],[1,46251,1,"4"],[18,46251,1,"5"],[40,46251,1,"6"],[16,46251,2,"1"],[2,46251,2,"2"],[34,46251,2,"3"],[33,46251,2,"4"],[30,46251,2,"5"],[15,46251,2,"6"],[4,46253,1,"1"],[25,46253,1,"2"],[14,46253,1,"3"],[19,46253,1,"4"],[1,46253,1,"5"],[16,46253,2,"1"],[2,46253,2,"2"],[26,46253,2,"3"],[6,46253,2,"4"],[0,46253,2,"5"],[27,46254,1,"1"],[17,46254,1,"2"],[22,46254,1,"3"],[40,46254,1,"4"],[34,46254,1,"5"],[38,46254,1,"6"],[24,46254,2,"1"],[33,46254,2,"2"],[11,46254,2,"3"],[21,46254,2,"4"],[30,46254,2,"5"],[12,46255,1,"1"],[1,46255,1,"2"],[14,46255,1,"3"],[4,46255,1,"4"],[2,46255,2,"1"],[16,46255,2,"2"],[15,46255,2,"3"],[27,46257,1,"1"],[25,46257,1,"2"],[19,46257,1,"3"],[17,46257,1,"4"],[22,46257,1,"5"],[21,46257,1,"6"],[38,46257,2,"1"],[24,46257,2,"2"],[26,46257,2,"3"],[11,46257,2,"4"],[6,46257,2,"5"],[0,46257,2,"6"],[4,46258,1,"1"],[12,46258,1,"2"],[1,46258,1,"3"],[34,46258,1,"4"],[40,46258,1,"5"],[14,46258,1,"6"],[16,46258,2,"1"],[33,46258,2,"2"],[2,46258,2,"3"],[30,46258,2,"4"],[15,46258,2,"5"],[28,46258,2,"6"],[38,46260,1,"1"],[4,46260,1,"2"],[14,46260,1,"3"],[19,46260,1,"4"],[24,46260,1,"5"],[28,46260,1,"6"],[2,46260,2,"1"],[26,46260,2,"2"],[1,46260,2,"3"],[0,46260,2,"4"],[27,46261,1,"1"],[22,46261,1,"2"],[17,46261,1,"3"],[25,46261,1,"4"],[21,46261,1,"5"],[34,46261,1,"6"],[11,46261,2,"1"],[30,46261,2,"2"],[6,46261,2,"3"],[38,46262,1,"1"],[4,46262,1,"2"],[14,46262,1,"3"],[12,46262,1,"4"],[40,46262,1,"5"],[28,46262,1,"6"],[16,46262,2,"1"],[2,46262,2,"2"],[1,46262,2,"3"],[33,46262,2,"4"],[15,46262,2,"5"],[27,46264,1,"1"],[19,46264,1,"2"],[25,46264,1,"3"],[21,46264,1,"4"],[22,46264,1,"5"],[17,46264,1,"6"],[26,46264,2,"1"],[6,46264,2,"2"],[11,46264,2,"3"],[24,46264,2,"4"],[38,46264,2,"5"],[0,46264,2,"6"],[40,46265,1,"1"],[14,46265,1,"2"],[12,46265,1,"3"],[34,46265,1,"4"],[18,46265,1,"5"],[28,46265,1,"6"],[16,46265,2,"1"],[2,46265,2,"2"],[1,46265,2,"3"],[30,46265,2,"4"],[15,46265,2,"5"],[4,46265,2,"6"],[38,46267,1,"1"],[25,46267,1,"2"],[14,46267,1,"3"],[19,46267,1,"4"],[17,46267,1,"5"],[18,46267,1,"6"],[2,46267,2,"1"],[33,46267,2,"2"],[40,46267,2,"3"],[0,46267,2,"4"],[28,46267,2,"5"],[1,46267,2,"6"],[4,46268,1,"1"],[27,46268,1,"2"],[22,46268,1,"3"],[21,46268,1,"4"],[34,46268,1,"5"],[24,46268,2,"1"],[26,46268,2,"2"],[11,46268,2,"3"],[6,46268,2,"4"],[30,46268,2,"5"],[25,46269,1,"1"],[14,46269,1,"2"],[12,46269,1,"3"],[18,46269,1,"4"],[40,46269,1,"5"],[16,46269,2,"1"],[2,46269,2,"2"],[1,46269,2,"3"],[33,46269,2,"4"],[15,46269,2,"5"],[25,46271,1,"1"],[27,46271,1,"2"],[19,46271,1,"3"],[21,46271,1,"4"],[22,46271,1,"5"],[17,46271,1,"6"],[6,46271,2,"1"],[26,46271,2,"2"],[24,46271,2,"3"],[11,46271,2,"4"],[38,46271,2,"5"],[0,46271,2,"6"],[4,46272,1,"1"],[14,46272,1,"2"],[12,46272,1,"3"],[34,46272,1,"4"],[18,46272,1,"5"],[40,46272,1,"6"],[16,46272,2,"1"],[2,46272,2,"2"],[1,46272,2,"3"],[33,46272,2,"4"],[30,46272,2,"5"],[15,46272,2,"6"],[19,46274,1,"1"],[25,46274,1,"2"],[17,46274,1,"3"],[14,46274,1,"4"],[4,46274,1,"5"],[0,46274,1,"6"],[2,46274,2,"1"],[26,46274,2,"2"],[1,46274,2,"3"],[36,46274,2,"4"],[18,46274,2,"5"],[38,46275,1,"1"],[27,46275,1,"2"],[22,46275,1,"3"],[21,46275,1,"4"],[34,46275,1,"5"],[40,46275,1,"6"],[7,46275,2,"1"],[24,46275,2,"2"],[11,46275,2,"3"],[6,46275,2,"4"],[30,46275,2,"5"],[12,46276,1,"1"],[18,46276,1,"2"],[14,46276,1,"3"],[4,46276,1,"4"],[17,46276,1,"5"],[26,46276,1,"6"],[16,46276,2,"1"],[1,46276,2,"2"],[33,46276,2,"3"],[2,46276,2,"4"],[0,46276,2,"5"],[15,46276,2,"6"],[38,46278,1,"1"],[27,46278,1,"2"],[25,46278,1,"3"],[19,46278,1,"4"],[24,46278,1,"5"],[21,46278,1,"6"],[17,46278,2,"1"],[26,46278,2,"2"],[22,46278,2,"3"],[11,46278,2,"4"],[6,46278,2,"5"],[7,46278,2,"6"],[14,46279,1,"1"],[12,46279,1,"2"],[34,46279,1,"3"],[18,46279,1,"4"],[40,46279,1,"5"],[4,46279,1,"6"],[16,46279,2,"1"],[33,46279,2,"2"],[2,46279,2,"3"],[1,46279,2,"4"],[30,46279,2,"5"],[15,46279,2,"6"],[0,46279,3,"1"],[38,46281,1,"1"],[4,46281,1,"2"],[14,46281,1,"3"],[19,46281,1,"4"],[18,46281,1,"5"],[26,46281,1,"6"],[7,46281,2,"1"],[2,46281,2,"2"],[1,46281,2,"3"],[30,46281,2,"4"],[11,46281,2,"5"],[27,46282,1,"1"],[25,46282,1,"2"],[34,46282,1,"3"],[17,46282,1,"4"],[22,46282,1,"5"],[40,46282,1,"6"],[24,46282,2,"1"],[21,46282,2,"2"],[6,46282,2,"3"],[11,46282,2,"4"],[38,46283,1,"1"],[4,46283,1,"2"],[14,46283,1,"3"],[12,46283,1,"4"],[1,46283,1,"5"],[18,46283,1,"6"],[7,46283,2,"1"],[16,46283,2,"2"],[2,46283,2,"3"],[33,46283,2,"4"],[30,46283,2,"5"],[15,46283,2,"6"],[27,46285,1,"1"],[25,46285,1,"2"],[19,46285,1,"3"],[17,46285,1,"4"],[22,46285,1,"5"],[21,46285,1,"6"],[7,46285,2,"1"],[38,46285,2,"2"],[24,46285,2,"3"],[26,46285,2,"4"],[11,46285,2,"5"],[0,46285,2,"6"],[6,46285,3,"1"],[14,46286,1,"1"],[12,46286,1,"2"],[34,46286,1,"3"],[18,46286,1,"4"],[40,46286,1,"5"],[4,46286,1,"6"],[16,46286,2,"1"],[33,46286,2,"2"],[1,46286,2,"3"],[30,46286,2,"4"],[7,46286,2,"5"],[15,46286,2,"6"],[2,46286,3,"1"],[14,46288,1,"1"],[25,46288,1,"2"],[19,46288,1,"3"],[18,46288,1,"4"],[11,46288,1,"5"],[38,46288,1,"6"],[26,46288,2,"1"],[1,46288,2,"2"],[30,46288,2,"3"],[2,46288,2,"4"],[4,46288,2,"5"],[27,46289,1,"1"],[17,46289,1,"2"],[21,46289,1,"3"],[34,46289,1,"4"],[40,46289,1,"5"],[0,46289,1,"6"],[24,46289,2,"1"],[22,46289,2,"2"],[33,46289,2,"3"],[6,46289,2,"4"],[12,46290,1,"1"],[38,46290,1,"2"],[18,46290,1,"3"],[14,46290,1,"4"],[1,46290,1,"5"],[4,46290,1,"6"],[16,46290,2,"1"],[2,46290,2,"2"],[30,46290,2,"3"],[7,46290,2,"4"],[15,46290,2,"5"],[32,46290,2,"6"],[38,46292,1,"1"],[27,46292,1,"2"],[25,46292,1,"3"],[19,46292,1,"4"],[17,46292,1,"5"],[21,46292,1,"6"],[7,46292,2,"1"],[26,46292,2,"2"],[11,46292,2,"3"],[6,46292,2,"4"],[0,46292,2,"5"],[24,46292,3,"1"],[22,46292,3,"2"],[4,46293,1,"1"],[14,46293,1,"2"],[12,46293,1,"3"],[34,46293,1,"4"],[18,46293,1,"5"],[30,46293,1,"6"],[16,46293,2,"1"],[2,46293,2,"2"],[1,46293,2,"3"],[33,46293,2,"4"],[15,46293,2,"5"],[40,46293,2,"6"],[32,46293,3,"1"],[4,46295,1,"1"],[14,46295,1,"2"],[25,46295,1,"3"],[19,46295,1,"4"],[18,46295,1,"5"],[32,46295,1,"6"],[0,46295,2,"1"],[2,46295,2,"2"],[1,46295,2,"3"],[26,46295,2,"4"],[30,46295,2,"5"],[7,46295,2,"6"],[38,46296,1,"1"],[27,46296,1,"2"],[17,46296,1,"3"],[22,46296,1,"4"],[12,46296,1,"5"],[34,46296,1,"6"],[16,46296,2,"1"],[24,46296,2,"2"],[11,46296,2,"3"],[21,46296,2,"4"],[6,46296,2,"5"],[1,46297,1,"1"],[26,46297,1,"2"],[18,46297,1,"3"],[14,46297,1,"4"],[4,46297,1,"5"],[32,46297,1,"6"],[2,46297,2,"1"],[33,46297,2,"2"],[30,46297,2,"3"],[15,46297,2,"4"],[38,46299,1,"1"],[27,46299,1,"2"],[25,46299,1,"3"],[19,46299,1,"4"],[17,46299,1,"5"],[21,46299,1,"6"],[7,46299,2,"1"],[24,46299,2,"2"],[11,46299,2,"3"],[6,46299,2,"4"],[0,46299,2,"5"],[40,46299,2,"6"],[22,46299,3,"1"],[18,46299,3,"2"],[14,46300,1,"1"],[12,46300,1,"2"],[34,46300,1,"3"],[4,46300,1,"4"],[15,46300,1,"5"],[30,46300,1,"6"],[33,46300,2,"1"],[16,46300,2,"2"],[2,46300,2,"3"],[26,46300,2,"4"],[18,46300,2,"5"],[1,46300,2,"6"],[4,46302,1,"1"],[38,46302,1,"2"],[14,46302,1,"3"],[25,46302,1,"4"],[19,46302,1,"5"],[18,46302,1,"6"],[40,46302,2,"1"],[0,46302,2,"2"],[2,46302,2,"3"],[1,46302,2,"4"],[30,46302,2,"5"],[7,46302,2,"6"],[27,46303,1,"1"],[22,46303,1,"2"],[17,46303,1,"3"],[21,46303,1,"4"],[34,46303,1,"5"],[12,46303,1,"6"],[33,46303,2,"1"],[24,46303,2,"2"],[11,46303,2,"3"],[26,46303,2,"4"],[6,46303,2,"5"],[9,46303,2,"6"],[4,46304,1,"1"],[38,46304,1,"2"],[14,46304,1,"3"],[18,46304,1,"4"],[30,46304,1,"5"],[40,46304,1,"6"],[7,46304,2,"1"],[16,46304,2,"2"],[2,46304,2,"3"],[1,46304,2,"4"],[15,46304,2,"5"],[13,46304,2,"6"],[25,46306,1,"1"],[27,46306,1,"2"],[19,46306,1,"3"],[21,46306,1,"4"],[0,46306,1,"5"],[38,46306,1,"6"],[6,46306,2,"1"],[22,46306,2,"2"],[17,46306,2,"3"],[7,46306,2,"4"],[13,46306,2,"5"],[9,46306,2,"6"],[24,46306,3,"1"],[26,46306,3,"2"],[11,46306,3,"3"],[4,46307,1,"1"],[14,46307,1,"2"],[12,46307,1,"3"],[34,46307,1,"4"],[18,46307,1,"5"],[40,46307,1,"6"],[16,46307,2,"1"],[2,46307,2,"2"],[1,46307,2,"3"],[33,46307,2,"4"],[30,46307,2,"5"],[15,46307,2,"6"],[4,46309,1,"1"],[38,46309,1,"2"],[14,46309,1,"3"],[25,46309,1,"4"],[18,46309,1,"5"],[19,46309,1,"6"],[7,46309,2,"1"],[2,46309,2,"2"],[26,46309,2,"3"],[1,46309,2,"4"],[30,46309,2,"5"],[6,46309,2,"6"],[27,46310,1,"1"],[22,46310,1,"2"],[17,46310,1,"3"],[40,46310,1,"4"],[21,46310,1,"5"],[34,46310,1,"6"],[24,46310,2,"1"],[33,46310,2,"2"],[11,46310,2,"3"],[9,46310,2,"4"],[13,46310,2,"5"],[3,46310,2,"6"],[38,46311,1,"1"],[4,46311,1,"2"],[14,46311,1,"3"],[12,46311,1,"4"],[18,46311,1,"5"],[30,46311,1,"6"],[7,46311,2,"1"],[16,46311,2,"2"],[2,46311,2,"3"],[1,46311,2,"4"],[15,46311,2,"5"],[26,46311,2,"6"],[25,46313,1,"1"],[27,46313,1,"2"],[19,46313,1,"3"],[21,46313,1,"4"],[38,46313,1,"5"],[4,46313,1,"6"],[13,46313,2,"1"],[26,46313,2,"2"],[9,46313,2,"3"],[17,46313,2,"4"],[40,46313,2,"5"],[7,46313,2,"6"],[22,46313,3,"1"],[24,46313,3,"2"],[11,46313,3,"3"],[6,46313,3,"4"],[3,46313,3,"5"],[14,46314,1,"1"],[12,46314,1,"2"],[1,46314,1,"3"],[34,46314,1,"4"],[18,46314,1,"5"],[30,46314,1,"6"],[16,46314,2,"1"],[2,46314,2,"2"],[33,46314,2,"3"],[15,46314,2,"4"],[38,46316,1,"1"],[4,46316,1,"2"],[25,46316,1,"3"],[14,46316,1,"4"],[19,46316,1,"5"],[18,46316,1,"6"],[7,46316,2,"1"],[6,46316,2,"2"],[26,46316,2,"3"],[1,46316,2,"4"],[30,46316,2,"5"],[0,46316,2,"6"],[22,46316,3,"1"],[40,46316,3,"2"],[3,46316,3,"3"],[2,46316,3,"4"],[27,46317,1,"1"],[17,46317,1,"2"],[11,46317,1,"3"],[21,46317,1,"4"],[34,46317,1,"5"],[24,46317,2,"1"],[33,46317,2,"2"],[15,46317,2,"3"],[9,46317,2,"4"],[13,46317,2,"5"],[4,46318,1,"1"],[14,46318,1,"2"],[12,46318,1,"3"],[18,46318,1,"4"],[40,46318,1,"5"],[38,46318,1,"6"],[7,46318,2,"1"],[16,46318,2,"2"],[1,46318,2,"3"],[2,46318,2,"4"],[30,46318,2,"5"],[28,46318,2,"6"],[38,46320,1,"1"],[27,46320,1,"2"],[25,46320,1,"3"],[19,46320,1,"4"],[17,46320,1,"5"],[21,46320,1,"6"],[7,46320,2,"1"],[26,46320,2,"2"],[6,46320,2,"3"],[0,46320,2,"4"],[9,46320,2,"5"],[13,46320,2,"6"],[24,46320,3,"1"],[22,46320,3,"2"],[11,46320,3,"3"],[3,46320,3,"4"],[4,46321,1,"1"],[14,46321,1,"2"],[12,46321,1,"3"],[34,46321,1,"4"],[18,46321,1,"5"],[40,46321,1,"6"],[16,46321,2,"1"],[2,46321,2,"2"],[1,46321,2,"3"],[33,46321,2,"4"],[30,46321,2,"5"],[15,46321,2,"6"],[38,46323,1,"1"],[4,46323,1,"2"],[25,46323,1,"3"],[1,46323,1,"4"],[19,46323,1,"5"],[18,46323,1,"6"],[7,46323,2,"1"],[6,46323,2,"2"],[26,46323,2,"3"],[14,46323,2,"4"],[30,46323,2,"5"],[0,46323,2,"6"],[3,46323,3,"1"],[2,46323,3,"2"],[13,46323,3,"3"],[27,46324,1,"1"],[22,46324,1,"2"],[17,46324,1,"3"],[21,46324,1,"4"],[34,46324,1,"5"],[16,46324,2,"1"],[24,46324,2,"2"],[11,46324,2,"3"],[9,46324,2,"4"],[37,46324,2,"5"],[38,46325,1,"1"],[4,46325,1,"2"],[14,46325,1,"3"],[12,46325,1,"4"],[18,46325,1,"5"],[30,46325,1,"6"],[7,46325,2,"1"],[2,46325,2,"2"],[1,46325,2,"3"],[33,46325,2,"4"],[40,46325,2,"5"],[15,46325,2,"6"],[26,46325,3,"1"],[39,46325,3,"2"],[38,46327,1,"1"],[25,46327,1,"2"],[27,46327,1,"3"],[19,46327,1,"4"],[17,46327,1,"5"],[21,46327,1,"6"],[7,46327,2,"1"],[6,46327,2,"2"],[9,46327,2,"3"],[0,46327,2,"4"],[13,46327,2,"5"],[26,46327,2,"6"],[11,46327,3,"1"],[22,46327,3,"2"],[24,46327,3,"3"],[3,46327,3,"4"],[37,46327,3,"5"],[39,46327,3,"6"],[4,46328,1,"1"],[14,46328,1,"2"],[1,46328,1,"3"],[34,46328,1,"4"],[18,46328,1,"5"],[40,46328,1,"6"],[16,46328,2,"1"],[2,46328,2,"2"],[15,46328,2,"3"],[33,46328,2,"4"],[30,46328,2,"5"],[26,46329,1,"1"],[6,46329,1,"2"],[12,46329,1,"3"],[7,46329,1,"4"],[38,46329,1,"5"],[21,46329,1,"6"],[19,46330,1,"1"],[25,46330,1,"2"],[30,46330,1,"3"],[2,46330,1,"4"],[18,46330,1,"5"],[4,46330,1,"6"],[14,46330,2,"1"],[1,46330,2,"2"],[0,46330,2,"3"],[3,46330,2,"4"],[39,46330,2,"5"],[37,46330,2,"6"],[27,46331,1,"1"],[17,46331,1,"2"],[26,46331,1,"3"],[22,46331,1,"4"],[34,46331,1,"5"],[40,46331,1,"6"],[24,46331,2,"1"],[11,46331,2,"2"],[33,46331,2,"3"],[9,46331,2,"4"],[13,46331,2,"5"],[5,46331,2,"6"],[12,46332,1,"1"],[38,46332,1,"2"],[18,46332,1,"3"],[14,46332,1,"4"],[4,46332,1,"5"],[21,46332,1,"6"],[16,46332,2,"1"],[2,46332,2,"2"],[1,46332,2,"3"],[7,46332,2,"4"],[30,46332,2,"5"],[6,46332,2,"6"],[38,46334,1,"1"],[27,46334,1,"2"],[25,46334,1,"3"],[9,46334,1,"4"],[17,46334,1,"5"],[7,46334,2,"1"],[26,46334,2,"2"],[0,46334,2,"3"],[39,46334,2,"4"],[19,46334,2,"5"],[5,46334,2,"6"],[24,46334,3,"1"],[11,46334,3,"2"],[22,46334,3,"3"],[3,46334,3,"4"],[37,46334,3,"5"],[13,46334,3,"6"],[14,46335,1,"1"],[30,46335,1,"2"],[34,46335,1,"3"],[18,46335,1,"4"],[40,46335,1,"5"],[4,46335,1,"6"],[16,46335,2,"1"],[33,46335,2,"2"],[2,46335,2,"3"],[1,46335,2,"4"],[15,46335,2,"5"],[38,46336,1,"1"],[26,46336,1,"2"],[12,46336,1,"3"],[21,46336,1,"4"],[6,46336,1,"5"],[4,46337,1,"1"],[25,46337,1,"2"],[19,46337,1,"3"],[18,46337,1,"4"],[3,46337,1,"5"],[14,46337,1,"6"],[1,46337,2,"1"],[30,46337,2,"2"],[0,46337,2,"3"],[37,46337,2,"4"],[7,46337,2,"5"],[9,46337,2,"6"],[2,46337,3,"1"],[39,46337,3,"2"]],"ref":[2026,10,11],"qiCount":0};
+const QI=[
+  [1,'ความดันโลหิตต่ำระหว่างฟอกเลือด และ/หรือภายใน 6 ชั่วโมงหลังฟอกเลือด','BP ต่ำ','#2E74B5','#FFFFFF',true],
+  [2,'ความดันโลหิตสูงระหว่างฟอกเลือด','BP สูง','#2E74B5','#FFFFFF',true],
+  [3,'ไข้ / หนาวสั่น ระหว่าง และ/หรือภายใน 6 ชั่วโมงหลังฟอกเลือด','ไข้/หนาวสั่น','#2E74B5','#FFFFFF',true],
+  [4,'ตะคริวระหว่างฟอกเลือด และ/หรือหลังฟอกเลือด','ตะคริว','#2E74B5','#FFFFFF',true],
+  [5,'อื่น ๆ','อื่น ๆ','#2E74B5','#FFFFFF',true],
+  [6,'การเสียชีวิตของผู้ป่วยที่มารับการฟอกเลือดประจำที่หน่วยไตเทียม','เสียชีวิต','#2E74B5','#FFFFFF',false],
+  [7,'การนอนโรงพยาบาลของผู้ป่วยที่มารับการฟอกเลือดประจำที่หน่วยไตเทียม','นอน รพ.','#2E74B5','#FFFFFF',false],
+  [8,'การติดเชื้อของ vascular access','ติดเชื้อ access','#2E74B5','#FFFFFF',true],
+];
+const SCH={SOCD:'ปกส.',COCD:'ขรก.',UC:'สปสช.',CASH:'เงินสด',OTHER:'อื่นๆ'};
+const MONS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const REF=new Date(...DATA.ref);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const pad=n=>String(n).padStart(2,'0');
+/* serial (Excel) <-> date */
+const EPOCH=Date.UTC(1899,11,30);
+const s2d=n=>{const d=new Date(EPOCH+n*864e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
+const d2s=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5);
+const thD=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()+543}`;
+const parseTh=v=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((v||'').trim());if(!m)return null;let y=+m[3];if(y>2400)y-=543;const d=new Date(y,+m[2]-1,+m[1]);return d.getMonth()===+m[2]-1?d:null};
+const short=d=>`${d.getDate()} ${MONS[d.getMonth()]}`;
+
+/* ===== datasets ===== */
+const REAL={pts:DATA.P.map(([hn,name,scheme,status],i)=>({i,hn,name,scheme,status})),sess:DATA.S.map(([p,day,r,seat])=>({p,day,r,seat})),qi:[]};
+function makeSample(){ // ชื่อ/เหตุการณ์แต่งขึ้นทั้งหมด — ใช้ดูหน้าตาเท่านั้น
+  let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+  const pts=Array.from({length:18},(_,i)=>({i,hn:'T'+pad(i+1).padStart(4,'0'),name:'ผู้ป่วยตัวอย่าง '+(i+1),scheme:['SOCD','SOCD','COCD','CASH'][i%4],status:'active'}));
+  const qi=[],sess=[];let id=1;
+  REAL.sess.forEach(s=>{if(s.p<18)sess.push({...s})});
+  const w=[0,26,8,6,14,4,1,3,3];
+  for(let k=0;k<60;k++){
+    const s=sess[Math.floor(rnd()*sess.length)];let n=1,t=rnd()*65;for(;n<8&&t>w[n];n++)t-=w[n];
+    const items=[n];if(n===1&&rnd()<.25)items.push(4);
+    qi.push({id:id++,p:s.p,day:s.day,sess:sess.indexOf(s),items,otherDetail:n===5?'คลื่นไส้ (ตัวอย่าง)':'',deathDate:'',deathPlace:'',deathCause:'',admitDate:n===7?thD(s2d(s.day)):'',dischargeDate:'',admitHosp:n===7?'โรงพยาบาล (ตัวอย่าง)':'',admitDx:'',accessType:n===8?'AVF (Arteriovenous fistula)':'',accessSite:n===8?'แขนซ้าย':'',infectionDate:n===8?thD(s2d(s.day)):'',accessNote:'',treatment:n===1?'ลด UF, ให้ NSS (ตัวอย่าง)':'',note:'',recorder:'พยาบาลตัวอย่าง',recordedAt:s2d(s.day)});
+  }
+  return {pts,sess,qi};
+}
+let DS=REAL,SAMPLE=null,sampleOn=false;
+const sessByP=()=>{const m=new Map();DS.sess.forEach((s,ix)=>{if(!m.has(s.p))m.set(s.p,[]);m.get(s.p).push(ix)});return m};
+let SBP=sessByP();
+
+/* ===== state ===== */
+const years=[...new Set(REAL.sess.map(s=>s2d(s.day).getFullYear()))].sort((a,b)=>b-a);
+const S={year:years[0]||REF.getFullYear(),month:null,item:0,q:'',page:1,per:10};
+$('#year').innerHTML=years.map(y=>`<option value="${y}">พ.ศ. ${y+543}</option>`).join('');
+$('#protoBadge').textContent=`ต้นแบบ · ข้อมูลถึง ${short(REF)} ${REF.getFullYear()+543}`;
+
+function inYear(day){const d=s2d(day);return d.getFullYear()===S.year}
+function render(){
+  const yQi=DS.qi.filter(r=>inYear(r.day)),ySess=DS.sess.filter(s=>inYear(s.day));
+  const sessM=Array(12).fill(0);ySess.forEach(s=>sessM[s2d(s.day).getMonth()]++);
+  const scope=S.month==null?yQi:yQi.filter(r=>s2d(r.day).getMonth()===S.month);
+  const scopeSess=S.month==null?ySess.length:sessM[S.month];
+  // headline
+  $('#hEvents').textContent=scope.length;
+  $('#hPts').textContent=new Set(scope.map(r=>r.p)).size;
+  $('#hSess').textContent=scopeSess.toLocaleString();
+  // tiles
+  $('#tiles').innerHTML=[1,2,3,4,8,7,6,5].map(n=>QI[n-1]).map(([n,full,sh,c,bg,rate])=>{const k=scope.filter(r=>r.items.includes(n)).length;
+    const rt=rate&&scopeSess?`${(k/scopeSess*100).toFixed(2)}%`:(rate?'':'คน');
+    return `<button class="tile ${k?'':'zero'}" type="button" data-n="${n}" aria-pressed="${S.item===n}" style="--c:${c};--bg:${bg}" title="${esc(full)}"><span class="ti">${ic('q'+n)}</span><span class="tn">${sh}</span><span class="tv"><b>${k}</b><span>${k||!rate?rt:''}</span></span></button>`}).join('');
+  // months
+  const byM=Array.from({length:12},(_,m)=>yQi.filter(r=>s2d(r.day).getMonth()===m&&(!S.item||r.items.includes(S.item))));
+  const max=Math.max(4,...byM.map(a=>a.length));
+  $('#months').innerHTML=byM.map((arr,m)=>{
+    const tot0=arr.length;const segs=tot0?`<i style="height:${tot0/max*100}%;background:var(--olive)"></i>`:'';
+    const tot=arr.length,none=!sessM[m]&&!tot;
+    return `<button class="mo" type="button" data-m="${m}" aria-pressed="${S.month===m}" ${none?'disabled':''} aria-label="${MONS[m]} ${tot} เหตุการณ์ ฟอก ${sessM[m]} ครั้ง"><span class="n ${tot?'':'z'}">${tot||'–'}</span><span class="stack">${segs}</span><span class="ml">${MONS[m]}</span><span class="ms">${sessM[m]||''}</span></button>`}).join('');
+  $('#legend').innerHTML=S.item?`<span><b style="background:var(--olive)"></b>เฉพาะ ${QI[S.item-1][2]}</span>`:'';
+  renderList(scope);
+}
+function renderList(scope){
+  const q=S.q.trim().toLowerCase();
+  let list=scope.filter(r=>(!S.item||r.items.includes(S.item))&&(!q||(DS.pts[r.p].hn+' '+DS.pts[r.p].name).toLowerCase().includes(q)));
+  list.sort((a,b)=>b.day-a.day||b.id-a.id);
+  const lbl=S.month==null?`ปี ${S.year+543}`:`${MONS[S.month]} ${S.year+543}`;
+  $('#listTitle').textContent=`รายการ · ${lbl} (${list.length})`;
+  const pills=[];
+  if(S.month!=null)pills.push(['month',MONS[S.month]]);
+  if(S.item)pills.push(['item',QI[S.item-1][2]]);
+  $('#fpills').innerHTML=pills.map(([k,t])=>`<span class="fpill">${t}<button type="button" data-clear="${k}" aria-label="ล้าง ${t}">${ic('x')}</button></span>`).join(' ');
+  const pages=Math.max(1,Math.ceil(list.length/S.per));S.page=Math.min(S.page,pages);
+  const slice=list.slice((S.page-1)*S.per,S.page*S.per);
+  if(!DS.qi.length){
+    $('#recs').innerHTML=`<div class="empty"><div class="ei">${ic('pulse')}</div><b>ยังไม่มีบันทึกตัวชี้วัด</b>ไฟล์ Backup ยังไม่มีรายการ เริ่มบันทึกได้เมื่อเกิดเหตุการณ์ระหว่างฟอก<div class="acts"><button class="btn primary" type="button" data-act="new">${ic('plus')}บันทึกเหตุการณ์</button><button class="btn" type="button" data-act="sample">${ic('eye')}ดูตัวอย่างเมื่อมีข้อมูล</button></div></div>`;
+  } else if(!slice.length){
+    $('#recs').innerHTML=`<div class="empty"><div class="ei">${ic('search')}</div><b>ไม่มีรายการในช่วงนี้</b>ลองล้างตัวกรอง หรือเลือกเดือนอื่น</div>`;
+  } else {
+    $('#recs').innerHTML=slice.map(r=>{const p=DS.pts[r.p],d=s2d(r.day),s=r.sess!=null&&r.sess>=0?DS.sess[r.sess]:null;
+      return `<button class="rec" type="button" data-id="${r.id}"><span class="dbx"><b>${d.getDate()}</b><span>${MONS[d.getMonth()]}</span></span><span class="rn"><b>${esc(p.name)}</b><small>HN ${esc(p.hn)}${s?` · รอบ ${s.r}${s.seat?' เตียง '+esc(s.seat):''}`:''}${r.treatment?' · '+esc(r.treatment):''}</small></span><span class="qchips">${r.items.map(n=>`<span class="qc" style="--c:${QI[n-1][3]};--bg:${QI[n-1][4]}">${ic('q'+n)}${QI[n-1][2]}</span>`).join('')}</span><span class="go">${ic('right')}</span></button>`}).join('');
+  }
+  const from=list.length?(S.page-1)*S.per+1:0,to=Math.min(S.page*S.per,list.length);
+  let nums='';for(let i=1;i<=pages;i++)nums+=`<button type="button" data-p="${i}" ${i===S.page?'aria-current="page"':''}>${i}</button>`;
+  $('#pager').hidden=list.length<=S.per;
+  $('#pager').innerHTML=`<span>${from}–${to} จาก ${list.length}</span><div class="pg"><button type="button" data-p="${S.page-1}" ${S.page<=1?'disabled':''} aria-label="หน้าก่อน">${ic('left')}</button>${nums}<button type="button" data-p="${S.page+1}" ${S.page>=pages?'disabled':''} aria-label="หน้าถัดไป">${ic('right')}</button></div>`;
+}
+
+/* ===== list events ===== */
+$('#year').addEventListener('change',e=>{S.year=+e.target.value;S.month=null;S.page=1;render()});
+$('#tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const n=+t.dataset.n;S.item=S.item===n?0:n;S.page=1;render()});
+$('#months').addEventListener('click',e=>{const t=e.target.closest('.mo');if(!t||t.disabled)return;const m=+t.dataset.m;S.month=S.month===m?null:m;S.page=1;render()});
+$('#fpills').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;if(b.dataset.clear==='month')S.month=null;else S.item=0;S.page=1;render()});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;S.page=1;render()});
+$('#pager').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b&&!b.disabled)goPage(+b.dataset.p)});
+function goPage(n){const pages=+($('#pager .pg button[data-p]:nth-last-child(2)')?.dataset.p||1);if(n<1||n>pages)return;S.page=n;render();$('.list-h').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#recs').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a){a.dataset.act==='new'?openDrawer(null):setSample(true);return}const r=e.target.closest('.rec');if(r)openDrawer(+r.dataset.id)});
+$('#newBtn').addEventListener('click',()=>openDrawer(null));
+
+function setSample(on){sampleOn=on;if(on&&!SAMPLE)SAMPLE=makeSample();DS=on?SAMPLE:REAL;SBP=sessByP();fillPtList();
+  $('#sampleBar').hidden=!on;$('#sampleLbl').innerHTML=on?'กลับไปข้อมูลจริง':'ดูตัวอย่างเมื่อมีข้อมูล<small>ชื่อและเหตุการณ์แต่งขึ้น</small>';S.page=1;closeMenus();render()}
+$('#sampleToggle').addEventListener('click',()=>setSample(!sampleOn));
+$('#sampleOff').addEventListener('click',()=>setSample(false));
+
+/* ===== menus ===== */
+function bindMenu(btn,menu){btn.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;closeMenus();menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))})}
+function closeMenus(){$$('.menu').forEach(m=>m.hidden=true);$$('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+bindMenu($('#moreBtn'),$('#moreMenu'));bindMenu($('#dMoreBtn'),$('#dMoreMenu'));bindMenu($('#keysBtn'),$('#keysMenu'));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ต้นแบบ: ส่วนนี้ยังไม่ได้ทำ',true)}});
+
+/* ===== drawer / form ===== */
+const form=$('#form');let cur=null,dirty=false,closeArmed=false,lastFocus=null,lastRecorder='';
+function fillPtList(){$('#dlPt').innerHTML=DS.pts.filter(p=>p.status!=='dead').map(p=>`<option value="${esc(p.hn)} · ${esc(p.name)}">`).join('')}
+fillPtList();
+/* ลำดับในฟอร์ม: "อื่น ๆ" อยู่ท้ายสุด · คำอธิบายสั้นย่อจากข้อความเต็มของแต่ละข้อ */
+  const QIO=[1,2,3,4,8,7,6,5].map(n=>QI[n-1]);
+  const QID={1:'ระหว่างฟอก หรือภายใน 6 ชม. หลังฟอก',2:'ระหว่างฟอก',3:'ระหว่างฟอก หรือภายใน 6 ชม. หลังฟอก',4:'ระหว่างฟอก หรือหลังฟอก',8:'ติดเชื้อที่เส้นฟอกเลือด (vascular access)',7:'คนไข้ที่ฟอกประจำที่หน่วย',6:'คนไข้ที่ฟอกประจำที่หน่วย',5:'เหตุการณ์อื่น ใส่รายละเอียดเอง'};
+  $('#picks').innerHTML=QIO.map(([n,full,sh,c,bg])=>`<label class="pk" style="--c:${c};--bg:${bg}" title="${esc(full)}"><input type="checkbox" name="it" value="${n}"><span class="pi">${ic('q'+n)}</span><span class="pt"><b>${sh}</b><small>${QID[n]}</small></span><span class="tick">${ic('check')}</span></label>`).join('');
+const DETAIL={
+ 5:`<label class="f s6"><span>รายละเอียด <b class="req">*</b></span><textarea name="otherDetail" rows="2"></textarea><span class="em">ใส่รายละเอียด</span></label>`,
+ 6:`<label class="f s3 half"><span>วันที่เสียชีวิต <b class="req">*</b></span><input type="hidden" name="deathDate"><button type="button" class="dp" data-date="deathDate" aria-haspopup="dialog" aria-expanded="false"></button><span class="em">เลือกวันที่</span></label><label class="f s3 half">สถานที่<input name="deathPlace" autocomplete="off"></label><label class="f s6">สาเหตุ<textarea name="deathCause" rows="2"></textarea></label><label class="chk"><input type="checkbox" name="syncDeath" checked>บันทึกลงเวชระเบียนของผู้ป่วยด้วย</label>`,
+ 7:`<label class="f s3 half">Admit<input type="hidden" name="admitDate"><button type="button" class="dp" data-date="admitDate" aria-haspopup="dialog" aria-expanded="false"></button></label><label class="f s3 half"><span>Discharge</span><input type="hidden" name="dischargeDate"><button type="button" class="dp" data-date="dischargeDate" aria-haspopup="dialog" aria-expanded="false"></button><span class="em">ก่อนวัน Admit</span></label><label class="f s6">โรงพยาบาล<input name="admitHosp" autocomplete="off"></label><label class="f s6">สาเหตุ / Diagnosis<textarea name="admitDx" rows="2"></textarea></label>`,
+ 8:`<label class="f s4">ประเภท access<input name="accessType" list="dlAccess" autocomplete="off"></label><label class="f s2">ตำแหน่ง<input name="accessSite" placeholder="เช่น แขนซ้าย" autocomplete="off"></label><label class="f s3">วันที่พบ<input type="hidden" name="infectionDate"><button type="button" class="dp" data-date="infectionDate" aria-haspopup="dialog" aria-expanded="false"></button></label><label class="f s3">หมายเหตุ<input name="accessNote" autocomplete="off"></label>`};
+const DFIELDS=['otherDetail','deathDate','deathPlace','deathCause','admitDate','dischargeDate','admitHosp','admitDx','accessType','accessSite','infectionDate','accessNote'];
+$('#details').innerHTML=[5,6,7,8].map(n=>`<section class="sec dsec" id="dsec${n}" style="--c:${QI[n-1][3]}" hidden><h3><span class="num">${ic('q'+n)}</span>${QI[n-1][2]}</h3><div class="fields">${DETAIL[n]}</div></section>`).join('');
+$$('#details .num .ic').forEach(i=>{i.style.width='15px';i.style.height='15px'});
+
+const ptOf=v=>{const hn=(v||'').split('·')[0].trim();return DS.pts.findIndex(p=>p.hn===hn||p.name===v.trim())};
+function syncPatient(){
+  const pi=ptOf(form.pt.value),d=parseTh(form.date.value);
+  $('#patInfo').hidden=pi<0;$('#quickDates').hidden=pi<0;
+  if(pi<0){form.sess.innerHTML='<option value="">— เลือกผู้ป่วยก่อน —</option>';return}
+  const p=DS.pts[pi],ss=(SBP.get(pi)||[]).map(i=>[i,DS.sess[i]]).sort((a,b)=>b[1].day-a[1].day);
+  $('#patInfo').innerHTML=`${ic('user')}<b>${esc(p.name)}</b><span>HN ${esc(p.hn)}</span><span class="badge s-${p.scheme}">${SCH[p.scheme]}</span>`;
+  const days=[...new Set(ss.map(x=>x[1].day))].slice(0,5),cd=d?d2s(d):null;
+  $('#quickDates').innerHTML=days.length?`ฟอกล่าสุด:`+days.map(dy=>`<button type="button" data-day="${dy}" aria-pressed="${dy===cd}">${short(s2d(dy))}</button>`).join(''):'ยังไม่มีประวัติการฟอก';
+  const today=cd==null?[]:ss.filter(x=>x[1].day===cd);
+  const keep=form.sess.value;
+  form.sess.innerHTML=today.length?today.map(([i,s])=>`<option value="${i}">รอบ ${s.r}${s.seat?' · เตียง '+esc(s.seat):''}</option>`).join('')+'<option value="">— ไม่ระบุ —</option>':'<option value="">— ไม่มีการฟอกวันนี้ —</option>';
+  if(keep!==''&&[...form.sess.options].some(o=>o.value===keep))form.sess.value=keep;
+}
+$('#quickDates').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;form.date.value=thD(s2d(+b.dataset.day));form.date.closest('.f').classList.remove('err');syncPatient();refreshDP();setDirty(true)});
+function syncPicks(){const on=$$('#picks input:checked').map(i=>+i.value);[5,6,7,8].forEach(n=>$('#dsec'+n).hidden=!on.includes(n));if(on.length)$('#secWhat').classList.remove('err-sec')}
+function recLine(){const d=parseTh(form.recDate.value),t=form.recTime.value;$('#recLine').innerHTML=`เวลาบันทึก: <b>${d?short(d)+' '+(d.getFullYear()+543):'–'} ${esc(t)} น.</b> <button type="button" id="recEdit">แก้</button>`}
+$('#recLine').addEventListener('click',e=>{if(e.target.id==='recEdit'){$('#recDateBox').hidden=$('#recTimeBox').hidden=false;$('#recLine').hidden=true;$('#recDateBox .dp').focus()}});
+
+function openDrawer(id){
+  lastFocus=document.activeElement;
+  cur=id?DS.qi.find(r=>r.id===id):null;
+  form.reset();$$('#form input[type=hidden]').forEach(i=>i.value='');$$('.f.err').forEach(f=>f.classList.remove('err'));$('#secWhat').classList.remove('err-sec');
+  const now=new Date();
+  if(cur){const p=DS.pts[cur.p];form.pt.value=`${p.hn} · ${p.name}`;form.date.value=thD(s2d(cur.day));
+    $$('#picks input').forEach(i=>i.checked=cur.items.includes(+i.value));
+    DFIELDS.forEach(k=>form[k]&&(form[k].value=cur[k]||''));form.treatment.value=cur.treatment||'';form.note.value=cur.note||'';form.recorder.value=cur.recorder||'';
+    const rd=new Date(cur.recordedAt);form.recDate.value=thD(rd);form.recTime.value=`${pad(rd.getHours())}:${pad(rd.getMinutes())}`;
+  }else{form.date.value=thD(sampleOn?REF:REF);form.recorder.value=lastRecorder;form.recDate.value=thD(now);form.recTime.value=`${pad(now.getHours())}:${pad(now.getMinutes())}`}
+  syncPatient();if(cur&&cur.sess!=null)form.sess.value=String(cur.sess);refreshDP();
+  syncPicks();recLine();$('#recLine').hidden=false;$('#recDateBox').hidden=$('#recTimeBox').hidden=true;
+  $('#dTitle').textContent=cur?'แก้ไขบันทึก':'บันทึกเหตุการณ์';
+  $('#dMeta').textContent=cur?`${short(s2d(cur.day))} ${s2d(cur.day).getFullYear()+543}`:'3 ขั้น แล้วกดบันทึก';
+  $('#dMoreWrap').style.visibility=cur?'visible':'hidden';
+  setDirty(false);$('.db').scrollTop=0;
+  $('#scrim').classList.add('on');$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  setTimeout(()=>(cur?$('#dClose'):$('#ptBtn')).focus(),260);
+}
+function setDirty(on){dirty=on;closeArmed=false;$('#dirty').classList.toggle('on',on)}
+form.addEventListener('input',e=>{setDirty(true);e.target.closest('.f')?.classList.remove('err');if(e.target.name==='pt'||e.target.name==='date')syncPatient();if(e.target.name==='it')syncPicks();if(e.target.name==='recDate'||e.target.name==='recTime')recLine()});
+form.addEventListener('change',e=>{if(e.target.name==='it'){syncPicks();setDirty(true)}});
+function closeDrawer(force){
+  if(dirty&&!force&&!closeArmed){closeArmed=true;toast('ยังไม่ได้บันทึก กดปิดอีกครั้งเพื่อทิ้งการแก้ไข',true);return}
+  $('#scrim').classList.remove('on');$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';closeMenus();closePop();setDirty(false);
+  lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});
+}
+$('#dClose').addEventListener('click',()=>closeDrawer());$('#dCancel').addEventListener('click',()=>closeDrawer());$('#scrim').addEventListener('click',()=>closeDrawer());
+
+function save(){
+  const bad=[];const mark=(el,cond)=>{el.closest('.f').classList.toggle('err',cond);if(cond)bad.push(el)};
+  const pi=ptOf(form.pt.value);mark(form.pt,pi<0);
+  const d=parseTh(form.date.value);mark(form.date,!d);
+  const items=$$('#picks input:checked').map(i=>+i.value);
+  $('#secWhat').classList.toggle('err-sec',!items.length);if(!items.length)bad.push($('#picks input'));
+  if(items.includes(5))mark(form.otherDetail,!form.otherDetail.value.trim());
+  if(items.includes(6))mark(form.deathDate,!parseTh(form.deathDate.value));
+  if(items.includes(7)){const a=parseTh(form.admitDate.value),b=parseTh(form.dischargeDate.value);mark(form.dischargeDate,!!(a&&b&&b<a))}
+  mark(form.recorder,!form.recorder.value.trim());
+  if(bad.length){const first=bad.sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)[0];
+    first.closest('.sec').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>(first.type==='hidden'?first.nextElementSibling:first).focus({preventScroll:true}),300);toast('ยังกรอกไม่ครบ ดูช่องสีแดง',true);return}
+  const rd=parseTh(form.recDate.value)||new Date(),[hh,mi]=(form.recTime.value.match(/^(\d{1,2}):(\d{2})$/)||[0,0,0]).slice(1).map(Number);rd.setHours(hh||0,mi||0);
+  const rec={id:cur?cur.id:Math.max(0,...DS.qi.map(r=>r.id))+1,p:pi,day:d2s(d),sess:form.sess.value===''?null:+form.sess.value,items,
+    treatment:form.treatment.value.trim(),note:form.note.value.trim(),recorder:form.recorder.value.trim(),recordedAt:rd};
+  DFIELDS.forEach(k=>{const n={otherDetail:5,deathDate:6,deathPlace:6,deathCause:6,admitDate:7,dischargeDate:7,admitHosp:7,admitDx:7}[k]||8;rec[k]=items.includes(n)?form[k].value.trim():''});
+  if(cur)Object.assign(cur,rec);else DS.qi.push(rec);
+  lastRecorder=rec.recorder;
+  const yr=s2d(rec.day).getFullYear();if(yr!==S.year&&years.includes(yr)){S.year=yr;$('#year').value=yr}
+  setDirty(false);closeDrawer(true);render();
+  toast((cur?'บันทึกการแก้ไขแล้ว':'บันทึกแล้ว')+' (ต้นแบบ: ไม่ได้เก็บจริง)');
+}
+$('#dSave').addEventListener('click',save);
+$('#dDelete').addEventListener('click',async()=>{closeMenus();if(!cur)return;if(!hdNeedAdmin('ลบบันทึก',toast))return;
+  if(!(await hdConfirm('ลบบันทึกนี้','<p>ลบบันทึกตัวชี้วัดรายการนี้?</p><p class="hw">ลบแล้วกู้คืนไม่ได้</p>','ลบบันทึก')))return;
+  DS.qi=DS.qi.filter(r=>r!==cur);dirty=false;closeArmed=false;render();closeDrawer(true);toast('ลบบันทึกแล้ว (ต้นแบบ: ไม่ได้เก็บจริง)',true)});
+
+
+/* ===== ตัวเลือกวันที่ (ปฏิทิน) และตัวเลือกผู้ป่วย ===== */
+const WD=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const NOW=new Date();NOW.setHours(0,0,0,0);
+const isPhone=()=>matchMedia('(max-width:767px)').matches;
+const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.appendChild(pop);
+const popScrim=document.createElement('div');popScrim.className='popscrim';popScrim.hidden=true;document.body.appendChild(popScrim);
+let popAnchor=null,popKind=null,cal=null;
+const longD=d=>`วัน${['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'][d.getDay()]}ที่ ${d.getDate()} ${MONS[d.getMonth()]} ${d.getFullYear()+543}`;
+const medD=d=>`${d.getDate()} ${MONS[d.getMonth()]} ${d.getFullYear()+543}`;
+function refreshDP(){
+  $$('#form .dp[data-date]').forEach(b=>{const d=parseTh(form[b.dataset.date].value);b.innerHTML=`${ic('cal')}${d?`<span>${medD(d)}</span>`:'<span class="ph">เลือกวันที่</span>'}`;b.setAttribute('aria-label',(b.closest('.f').firstChild.textContent||'').trim()+' '+(d?longD(d):'ยังไม่เลือก'))});
+  const pi=ptOf(form.pt.value),p=pi>=0?DS.pts[pi]:null;
+  $('#ptBtn').innerHTML=`${ic('user')}${p?`<span>${esc(p.name)}<span class="sub">HN ${esc(p.hn)}</span></span>`:'<span class="ph">เลือกผู้ป่วย</span>'}<svg class="ic chev"><use href="#i-down"/></svg>`;
+}
+function closePop(focus){if(pop.hidden)return;pop.hidden=true;popScrim.hidden=true;if(popAnchor){popAnchor.setAttribute('aria-expanded','false');if(focus)popAnchor.focus({preventScroll:true})}popAnchor=null}
+function showPop(btn,kind,label){popAnchor=btn;popKind=kind;btn.setAttribute('aria-expanded','true');pop.setAttribute('aria-label',label);pop.hidden=false}
+function placePop(){
+  if(!popAnchor||pop.hidden)return;
+  if(isPhone()){pop.classList.add('sheet');popScrim.hidden=false;pop.style.left=pop.style.top=pop.style.width='';return}
+  pop.classList.remove('sheet');popScrim.hidden=true;
+  const r=popAnchor.getBoundingClientRect(),w=Math.max(r.width,popKind==='pt'?380:320);
+  pop.style.width=w+'px';pop.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+  const h=pop.offsetHeight;let top=r.bottom+6;
+  if(top+h>innerHeight-8)top=r.top-h-6>8?r.top-h-6:Math.max(8,innerHeight-h-8);
+  pop.style.top=top+'px';
+}
+/* ปฏิทิน */
+function openCal(btn){
+  const name=btn.dataset.date,cur0=parseTh(form[name].value),pi=ptOf(form.pt.value);
+  const has=new Set(pi>=0&&(name==='date'||name==='recDate'||name==='admitDate'||name==='infectionDate')?(SBP.get(pi)||[]).map(i=>DS.sess[i].day):[]);
+  const base=cur0||parseTh(form.date.value)||REF;
+  cal={name,y:base.getFullYear(),m:base.getMonth(),focus:d2s(base),sel:cur0?d2s(cur0):null,has,opt:!['date','recDate'].includes(name)};
+  showPop(btn,'cal','เลือกวันที่');renderCal(true);
+}
+function renderCal(focus){
+  const {y,m}=cal,start=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),maxS=d2s(NOW),refS=d2s(REF);
+  const yrs=[];for(let k=NOW.getFullYear();k>=REF.getFullYear()-6;k--)yrs.push(k);if(!yrs.includes(y))yrs.push(y);
+  let g=WD.map(w=>`<span class="wd" aria-hidden="true">${w}</span>`).join('')+'<span></span>'.repeat(start);
+  for(let d=1;d<=dim;d++){const s=d2s(new Date(y,m,d)),h=cal.has.has(s);
+    g+=`<button type="button" data-s="${s}" tabindex="${s===cal.focus?0:-1}" aria-selected="${s===cal.sel}" class="${s===refS?'today ':''}${h?'has':''}" ${s>maxS?'disabled':''} aria-label="${longD(s2d(s))}${h?' · มาฟอก':''}">${d}</button>`}
+  const qs=[[d2s(REF),`${short(REF)} · ข้อมูลล่าสุด`]];if(d2s(NOW)!==d2s(REF))qs.unshift([d2s(NOW),'วันนี้']);
+  pop.innerHTML=`<div class="cal-h"><button type="button" data-nav="-1" aria-label="เดือนก่อน">${ic('left')}</button><select data-cm aria-label="เดือน">${MONS.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n}</option>`).join('')}</select><select data-cy aria-label="ปี">${yrs.map(k=>`<option value="${k}" ${k===y?'selected':''}>${k+543}</option>`).join('')}</select><button type="button" data-nav="1" aria-label="เดือนถัดไป">${ic('right')}</button></div><div class="cal-g">${g}</div><div class="cal-f">${cal.has.size?'<span><i class="dot"></i>วันที่มาฟอก</span>':''}<span class="sp"></span>${qs.map(([s,t])=>`<button type="button" data-q="${s}">${t}</button>`).join('')}${cal.opt?'<button type="button" data-q="clear">ล้าง</button>':''}</div>`;
+  placePop();
+  if(focus)(pop.querySelector(`.cal-g button[data-s="${cal.focus}"]:not(:disabled)`)||pop.querySelector('.cal-g button:not(:disabled)')||pop.querySelector('[data-nav]')).focus({preventScroll:true});
+}
+function clampFocus(){const d=Math.min(s2d(cal.focus).getDate(),new Date(cal.y,cal.m+1,0).getDate());return d2s(new Date(cal.y,cal.m,d))}
+function moveMonth(k){const d=new Date(cal.y,cal.m+k,1);cal.y=d.getFullYear();cal.m=d.getMonth();cal.focus=clampFocus();renderCal(false)}
+function pickDate(s){const el=form[cal.name];el.value=s==null?'':thD(s2d(s));el.dispatchEvent(new Event('input',{bubbles:true}));refreshDP();closePop(true)}
+/* ผู้ป่วย */
+function openPt(btn){
+  showPop(btn,'pt','เลือกผู้ป่วย');
+  pop.innerHTML=`<label class="pp-s"><span class="sr">ค้นหา</span>${ic('search')}<input type="search" placeholder="ค้นหา HN หรือชื่อ (ไม่ต้องพิมพ์ก็ได้)" autocomplete="off"></label><div class="pp-l" role="listbox" aria-label="รายชื่อผู้ป่วย"></div>`;
+  renderPt('');placePop();
+  const sel=pop.querySelector('.pp-o[aria-selected="true"]')||pop.querySelector('.pp-o');
+  if(isPhone()||!sel)(sel||pop.querySelector('.pp-s input')).focus({preventScroll:true});else sel.focus({preventScroll:true});
+  sel&&sel.scrollIntoView({block:'nearest'});
+}
+function renderPt(q){
+  q=q.trim().toLowerCase();const d=parseTh(form.date.value),ds=d?d2s(d):null,curI=ptOf(form.pt.value);
+  const today=new Map();if(ds!=null)DS.sess.forEach(s=>{if(s.day===ds&&!today.has(s.p))today.set(s.p,s)});
+  const ok=p=>p.status!=='dead'&&(!q||(p.hn+' '+p.name).toLowerCase().includes(q));
+  const ini=n=>esc(n.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,'').trim().slice(0,1)||'?');
+  const row=(p,s)=>`<button type="button" class="pp-o" role="option" data-i="${p.i}" aria-selected="${p.i===curI}"><span class="av" aria-hidden="true">${ini(p.name)}</span><span><b>${esc(p.name)}</b><small>HN ${esc(p.hn)} · ${SCH[p.scheme]}</small></span>${s?`<span class="rs">รอบ ${s.r}${s.seat?' · เตียง '+esc(s.seat):''}</span>`:''}</button>`;
+  const a=[...today.entries()].map(([pi,s])=>[DS.pts[pi],s]).filter(([p])=>ok(p)).sort((x,y)=>x[1].r-y[1].r||String(x[1].seat).localeCompare(String(y[1].seat),undefined,{numeric:true}));
+  const b=DS.pts.filter(p=>ok(p)&&!today.has(p.i)).sort((x,y)=>x.name.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,'').localeCompare(y.name.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,''),'th'));
+  let h='';
+  if(a.length)h+=`<div class="pp-g">มาฟอก ${short(d)} · ${a.length} คน</div>`+a.map(([p,s])=>row(p,s)).join('');
+  if(b.length)h+=`<div class="pp-g">${a.length?'คนอื่น ๆ':'ผู้ป่วยทั้งหมด'} · ${b.length} คน</div>`+b.map(p=>row(p)).join('');
+  pop.querySelector('.pp-l').innerHTML=h||'<div class="pp-g" style="position:static">ไม่พบผู้ป่วย</div>';
+}
+function pickPt(i){const p=DS.pts[i];form.pt.value=`${p.hn} · ${p.name}`;form.pt.dispatchEvent(new Event('input',{bubbles:true}));refreshDP();closePop(true)}
+/* events */
+form.addEventListener('click',e=>{const b=e.target.closest('.dp');if(!b)return;e.preventDefault();if(popAnchor===b){closePop();return}closePop();b.dataset.date?openCal(b):openPt(b)});
+pop.addEventListener('click',e=>{
+  if(popKind==='cal'){
+    const nav=e.target.closest('[data-nav]');if(nav){moveMonth(+nav.dataset.nav);return}
+    const q=e.target.closest('[data-q]');if(q){pickDate(q.dataset.q==='clear'?null:+q.dataset.q);return}
+    const b=e.target.closest('.cal-g button[data-s]');if(b&&!b.disabled)pickDate(+b.dataset.s);
+  }else{const o=e.target.closest('.pp-o');if(o)pickPt(+o.dataset.i)}
+});
+pop.addEventListener('change',e=>{if(e.target.matches('[data-cm],[data-cy]')){cal.m=+pop.querySelector('[data-cm]').value;cal.y=+pop.querySelector('[data-cy]').value;cal.focus=clampFocus();renderCal(false)}});
+pop.addEventListener('input',e=>{if(e.target.matches('.pp-s input'))renderPt(e.target.value)});
+pop.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();closePop(true);return}
+  if(popKind==='cal'){
+    const b=e.target.closest('.cal-g button[data-s]');
+    if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();moveMonth(e.key==='PageUp'?-1:1);renderCal(true);return}
+    if(!b)return;
+    const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+    if(step){e.preventDefault();const s=+b.dataset.s+step;if(s>d2s(NOW))return;const t=s2d(s);cal.focus=s;cal.y=t.getFullYear();cal.m=t.getMonth();renderCal(true)}
+  }else{
+    const opts=[...pop.querySelectorAll('.pp-o')],i=opts.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'&&opts.length){e.preventDefault();opts[Math.min(opts.length-1,i+1)].focus()}
+    else if(e.key==='ArrowUp'&&opts.length){e.preventDefault();i<=0?pop.querySelector('.pp-s input').focus():opts[i-1].focus()}
+    else if(e.key==='Enter'&&e.target.matches('.pp-s input')&&opts.length){e.preventDefault();opts[0].click()}
+    else if(e.key.length===1&&!e.target.matches('input')&&!e.ctrlKey&&!e.metaKey){const inp=pop.querySelector('.pp-s input');inp.focus()}
+  }
+});
+document.addEventListener('mousedown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('.dp'))closePop()},true);
+popScrim.addEventListener('click',()=>closePop(true));
+$('.db').addEventListener('scroll',()=>{if(!isPhone())placePop()});
+addEventListener('resize',placePop);
+
+/* ===== keyboard ===== */
+document.addEventListener('keydown',e=>{
+  const open=$('#drawer').classList.contains('on'),typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.activeElement.type!=='checkbox';
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&open){e.preventDefault();save();return}
+  if(e.key==='Escape'){if(!pop.hidden){closePop(true);return}if(!$$('.menu').every(m=>m.hidden)){closeMenus();return}if(open){closeDrawer();return}if(S.item||S.month!=null){S.item=0;S.month=null;render();return}}
+  if(open){if(e.key==='Tab'){const f=[...$('#drawer').querySelectorAll('button,input,select,textarea')].filter(x=>x.offsetParent&&!x.disabled);const a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}return}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();$('#q').focus()}
+  else if(e.key==='n'||e.key==='N'){e.preventDefault();openDrawer(null)}
+  else if(/^[1-8]$/.test(e.key)){const n=+e.key;S.item=S.item===n?0:n;S.page=1;render()}
+  else if(e.key==='ArrowRight')goPage(S.page+1);else if(e.key==='ArrowLeft')goPage(S.page-1);
+});
+let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+$('#sampleLbl').innerHTML='ดูตัวอย่างเมื่อมีข้อมูล<small>ชื่อและเหตุการณ์แต่งขึ้น</small>';
+render();
+</script>
+
+<script>/*ui-common*/
+(()=>{
+const PG=(location.pathname.split('/').pop()||'').replace('-prototype.html','');
+const DEF={'hd-report':['ตารางรายเดือน','ผลตรวจรายเดือน','Statement ที่ตรวจแล้ว'],'hd-admin':['รอบ 1','รอบ 2','รอบ 3','รอบ 4','การลา','รหัสการลา (พนักงานประจำ)','วันหยุดนักขัตฤกษ์','สิทธิ์การใช้งาน','การหัก'],'hd-settings':['ส่งออกแยกส่วน'],'hd-stock':[]}[PG]||[];
+let ST={};try{ST=JSON.parse(localStorage.getItem('hdFold')||'{}')}catch(e){}
+const keyOf=h=>h.dataset.fk||[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()||(h.querySelector('b,span')||h).textContent.trim().slice(0,30);
+const isF=k=>{const v=ST[PG+'|'+k];return v==null?DEF.includes(k):!!v};
+const CH='<svg class="ic" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="m6 9 6 6 6-6"/></svg>';
+function proc(){document.querySelectorAll('main .card:not([data-fx])').forEach(c=>{const h=c.querySelector(':scope>h2');c.dataset.fx='1';if(!h||c.matches('.login,.lockc,.nofold'))return;
+  const k=keyOf(h);if(!k)return;c.classList.add('fx');c.dataset.fk=k;const b=document.createElement('button');b.type='button';b.className='fold';b.innerHTML=CH;h.appendChild(b);
+  const f=isF(k);c.classList.toggle('folded',f);b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',(f?'เปิด ':'ย่อ ')+k)})}
+function tog(c){const f=!c.classList.contains('folded');c.classList.toggle('folded',f);const b=c.querySelector(':scope>h2>.fold');b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',(f?'เปิด ':'ย่อ ')+c.dataset.fk);
+  ST[PG+'|'+c.dataset.fk]=f?1:0;try{localStorage.setItem('hdFold',JSON.stringify(ST))}catch(e){}}
+document.addEventListener('click',e=>{const h=e.target.closest('main .card.fx>h2');if(!h)return;const fb=e.target.closest('.fold');
+  if(!fb&&e.target.closest('button,a,input,select,label,textarea'))return;e.preventDefault();tog(h.parentElement)});
+new MutationObserver(proc).observe(document.body,{childList:true,subtree:true});proc();
+/* มุมมอง คอม / iPad / มือถือ */
+const inF=window.top!==window.self;if(inF)document.documentElement.classList.add('inframe');
+const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=document.createElement('div');v.className='vm';
+  const I={pc:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',ipad:'<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>',phone:'<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>'};
+  v.innerHTML='<span>มุมมอง</span><div class="vmb" role="group" aria-label="เลือกมุมมอง">'+[['pc','คอมพิวเตอร์'],['ipad','iPad'],['phone','มือถือ']].map(([k,t])=>`<button type="button" data-vm="${k}" aria-pressed="${k==='pc'}" title="${t}" aria-label="ดูแบบ${t}">${I[k]}</button>`).join('')+'</div>';
+  rail.after(v);v.addEventListener('click',e=>{const b=e.target.closest('[data-vm]');if(!b||b.dataset.vm==='pc')return;location.href='hd-preview.html?d='+b.dataset.vm+'&u='+encodeURIComponent(location.pathname.split('/').pop()+location.hash)})}
+})();
+</script>
+<script>/*hdxlsx*/
+(()=>{
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date();
+  const tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const f of files){const nm=enc.encode(f.name),c=crc32(f.data),n=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,n,true);h.setUint32(22,n,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.data);
+    const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(10,0,true);e.setUint16(12,tm,true);e.setUint16(14,dt,true);e.setUint32(16,c,true);e.setUint32(20,n,true);e.setUint32(24,n,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+    cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+n}
+  const size=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));
+  z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,size,true);z.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function makeXlsx(sheets){
+  const x=s=>String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const col=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='http://schemas.openxmlformats.org';
+  const sheetXml=rows=>`${X}<worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetData>${rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>v==null||v===''?'':typeof v==='number'&&isFinite(v)?`<c r="${col(ci)}${ri+1}"${ri?'':' s="1"'}><v>${v}</v></c>`:`<c r="${col(ci)}${ri+1}" t="inlineStr"${ri?'':' s="1"'}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  const enc=new TextEncoder(),F=(name,s)=>({name,data:enc.encode(s)});
+  return zipStore([
+    F('[Content_Types].xml',`${X}<Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`),
+    F('_rels/.rels',`${X}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="rId1" Type="${NS}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`),
+    F('xl/workbook.xml',`${X}<workbook xmlns="${NS}/spreadsheetml/2006/main" xmlns:r="${NS}/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${x(s.name.replace(/[\[\]:*?\/\\]/g,' ').slice(0,31))}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`),
+    F('xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="${NS}/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${NS}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${NS}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`),
+    F('xl/styles.xml',`${X}<styleSheet xmlns="${NS}/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`),
+    ...sheets.map((s,i)=>F(`xl/worksheets/sheet${i+1}.xml`,sheetXml(s.rows)))])}
+
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+
+const stamp=()=>{const d=new Date();return `${d.getFullYear()+543}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
+const nm=(a,i)=>{const v=a&&a[i];return typeof v==='string'?v:(v&&(v.name||v.n||v[0]))||''};
+const say=(m,bad)=>{try{toast(m,bad)}catch(e){}};
+const run=()=>{try{const q=S.q.trim().toLowerCase();
+const L=DS.qi.filter(r=>inYear(r.day)&&(S.month==null||s2d(r.day).getMonth()===S.month)&&(!S.item||r.items.includes(S.item))&&(!q||(DS.pts[r.p].hn+' '+DS.pts[r.p].name).toLowerCase().includes(q))).sort((a,b)=>a.day-b.day||a.id-b.id);
+if(!L.length){say('ช่วงนี้ยังไม่มีเหตุการณ์ให้ส่งออก',true);return}
+const rows=[['วันที่','HN','ชื่อ - สกุล','เหตุการณ์','รายละเอียดอื่น ๆ','รพ. ที่นอน','วินิจฉัย','วันที่นอน รพ.','วันที่ออก','วันที่เสียชีวิต','สถานที่เสียชีวิต','สาเหตุ','การรักษา','หมายเหตุ','ผู้บันทึก'],
+...L.map(r=>[thD(s2d(r.day)),DS.pts[r.p].hn,DS.pts[r.p].name,r.items.map(n=>QI[n-1][2]).join(', '),r.otherDetail||'',r.admitHosp||'',r.admitDx||'',r.admitDate||'',r.dischargeDate||'',r.deathDate||'',r.deathPlace||'',r.deathCause||'',r.treatment||'',r.note||'',r.recorder||''])];
+const sum=[['ข้อ','ตัวชี้วัด','จำนวนเหตุการณ์'],...QI.map(x=>[x[0],x[1],L.filter(r=>r.items.includes(x[0])).length])];
+download(makeXlsx([{name:'เหตุการณ์',rows},{name:'สรุปตามตัวชี้วัด',rows:sum}]),`ตัวชี้วัด_${S.year+543}${S.month==null?'':'_'+MONS[S.month].replace(/\./g,'')}.xlsx`);say(`ดาวน์โหลด ${L.length} เหตุการณ์แล้ว`)}catch(e){console.error(e);say('ส่งออกไม่สำเร็จ',true)}};
+const css=document.createElement('style');css.textContent='#expBtn{gap:8px}@media(max-width:1099px){#expBtn .newtxt{font-size:0}#expBtn .newtxt::before{content:"Excel";font-size:.875rem;font-weight:600}}@media print{#expBtn{display:none!important}}';document.head.appendChild(css);
+const top=document.querySelector('header.top');if(!top)return;
+const b=document.createElement('button');b.type='button';b.id='expBtn';b.className='btn';b.setAttribute('aria-label','ส่งออก Excel');
+b.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span class="newtxt">ส่งออก Excel</span>';
+b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb);else top.appendChild(b);
+})();
+</script>
+<script>/*gnav*/
+/* เมนูหลักชุดเดียวของทั้งระบบ: จอ PC/iPad เป็นแถบเมนูด้านบน · มือถือเป็นแถบล่าง 4 หน้าที่ใช้บ่อย + ปุ่ม "เมนู" ที่เปิดรายการครบทุกหน้า
+   ทุกหน้ามีชื่อหน้า + คำอธิบายใต้เมนู และมีแท็บย่อยได้ชั้นเดียว (เฉพาะเมนูที่มีหลายหน้า) */
+(()=>{const inF=window.top!==window;if(inF&&new URLSearchParams(location.search).has('embed'))return;
+  const CSS=`html{color-scheme:light}main>*+*:not(.drawer):not(.scrim):not(dialog):not(.toast):not(aside):not(script):not(style):not(.bnav):not(.fab),main .pane>*+*:not(.drawer):not(.scrim):not(dialog):not(.toast):not(aside):not(script):not(style):not(.bnav):not(.fab){margin-top:16px!important}main>*:not(.drawer):not(.scrim):not(dialog):not(.toast):not(aside):not(script):not(style):not(.bnav):not(.fab),main .pane>*:not(.drawer):not(.scrim):not(dialog):not(.toast):not(aside):not(script):not(style):not(.bnav):not(.fab){margin-bottom:0!important}.kpis,.hgrid,#tiles,.tiles,.rtiles,.sdgrid{gap:16px!important}.hgrid>*,.sdgrid>*,.kpis>*{margin:0!important}@media(max-width:767px){.kpis,.hgrid,#tiles,.tiles,.rtiles,.sdgrid{gap:12px!important}}@media(min-width:768px){.drawer{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:min(640px,calc(100% - 48px))!important;max-height:calc(100dvh - 48px);border-radius:16px;overflow:hidden;transform:translate(-50%,-48%)!important;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility 0s .18s!important;box-shadow:0 24px 64px rgba(20,30,45,.28)!important}.drawer.on{transform:translate(-50%,-50%)!important;opacity:1;visibility:visible;transition:opacity .18s,transform .18s!important}.drawer .db{min-height:0}}@media(min-width:1100px){.drawer:has(#bHd),.drawer:has(#s-main),.drawer:has(#secWho){width:min(1000px,calc(100% - 64px))!important}#dBody:has(>#bHd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start;align-content:start;grid-auto-flow:row dense}#dBody:has(>#bHd)>*{grid-column:1;min-width:0}#dBody:has(>#bHd)>.rstat{grid-column:1/-1;order:-3}#dBody:has(>#bHd)>#bW{grid-column:2;order:-2}#dBody:has(>#bHd)>.rnote{grid-column:1/-1}#dBody:has(>#bHd)>#bHd{grid-column:2;grid-row:span 4;order:-1}#dBody:has(>#bHd)>#bBy~.blk{grid-column:1/-1}#dBody:has(>#bHd),.db:has(>#secWho){align-items:stretch}#dBody:has(>#bHd)>.blk,.db:has(>#secWho)>.sec{margin-top:0;margin-bottom:0}#dBody:has(>#bHd),.db:has(>#secWho){row-gap:12px}.db:has(>#s-main){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start;align-content:start;grid-auto-flow:row dense}.db:has(>#s-main)>*{grid-column:2;min-width:0}.db:has(>#s-main)>.alert{grid-column:1/-1;order:-2}.db:has(>#s-main)>#s-main{grid-column:1;grid-row:span 6;order:-1}.db:has(>#secWho){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start;align-content:start;grid-auto-flow:row dense}.db:has(>#secWho)>*{grid-column:1;min-width:0}.db:has(>#secWho)>#details{grid-column:1/-1}.db:has(>#secWho)>#secHow{grid-column:2;grid-row:span 2;order:-1}}@media(min-width:768px){main{padding-left:24px!important;padding-right:24px!important}.mbar{padding:0 16px!important}}@media(min-width:1100px){main{padding-left:32px!important;padding-right:32px!important}.mbar{padding:0 32px!important}}html.inframe,html.inframe *{scrollbar-width:none}html.inframe ::-webkit-scrollbar{display:none}.msheet .ml{scrollbar-width:thin}@media(max-width:767px){input,select,textarea{font-size:16px!important}}.mlogo{display:none}.top h1{display:none!important}.rhead>h2{display:none}
+.proto,header.top .hid,.menu [data-soon],.menu hr{display:none!important}.nox{display:none!important}
+.ptitle{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 14px}.ptitle .ptl{flex:1 1 220px;min-width:0}.ptitle .pact{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}.ptitle .pact:empty{display:none}.ptitle h2{margin:0;font-size:1.5rem;font-weight:700;line-height:1.25;color:var(--ink)}.ptitle p{margin:2px 0 0;color:var(--muted);font-size:.875rem}
+.pback{display:none;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink-2);flex:none;padding:0;cursor:pointer}.pback .ic{width:20px;height:20px}.mtitle{display:none}
+.mbar{display:none}
+@media(min-width:768px){:root{--rail:0px!important;--top:54px!important}nav.rail{display:none!important}header.top{display:none!important}
+.mbar{position:sticky;top:0;z-index:30;height:54px;display:flex;align-items:center;gap:6px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}.mlinks{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.mlinks::-webkit-scrollbar{display:none}
+.mbar img{width:40px;height:40px;flex:none;margin-right:12px}
+.mlinks a{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:10px;font-weight:600;font-size:1rem;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.mlinks a .ic{width:18px;height:18px;flex:none}.mlinks a:hover{background:var(--olive-50)}.mlinks a[aria-current]{background:var(--olive);color:#fff}
+.mbar .mvm{flex:none;display:none;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--ink-2)}.mbar .mvm:hover{background:var(--olive-50)}.mbar .mvm .ic{width:20px;height:20px}
+.mbar .whoall{margin-left:0}.mbar .whoall>.wout{display:none}.mbar .whoall .whoc{height:38px;padding:0 10px;border-radius:10px;cursor:pointer;gap:7px}.mbar .whoall .whoc:hover{background:var(--olive-50)}.mbar .whoall .whoc .rp{display:none}.mbar .whoall .whoc::after{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg) translateY(-2px);margin-left:2px}}
+@media(min-width:1100px){.mbar .mvm{display:grid}}
+@media(min-width:768px) and (max-width:1099px){.mbar{padding:0 12px}.mlinks a{padding:0 8px;font-size:.875rem}.mlinks a .ic{display:none}.mbar img{margin-right:6px}.mbar .whoall .whoc b{display:none}}
+@media(max-width:767px){.pback{display:grid}.mtitle{display:block;flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ptitle h2{font-size:1.25rem}.ptitle .ptl{flex:1 1 auto}.ptitle .ptl p{display:none}.ptitle .pact:has(.datenav){width:100%;justify-content:flex-start}.ptitle .pact .datenav{flex:1 1 0;min-width:0;display:flex}.ptitle .pact .datenav .datebtn .ic{display:none}.ptitle .pact .datenav .datebtn{padding:0 8px;justify-content:center}header.top .whoall>.wout{display:inline-flex!important}header.top .whoall .whoc{background:none!important;cursor:default;width:auto}header.top .whoall .whoc .ic{width:24px;height:24px}header.top .mhome{cursor:pointer}nav.bnav a{min-width:0;padding-left:0!important;padding-right:0!important}nav.bnav a span{font-size:12px!important;white-space:nowrap}main{padding-left:16px!important;padding-right:16px!important}header.top{padding-left:16px!important;padding-right:16px!important}.ptitle .pact .datenav .datebtn{flex:1;max-width:none}}
+dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:86vh;border-radius:20px 20px 0 0;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 -6px 28px rgba(20,30,45,.16);border-top:1px solid var(--line)}dialog.msheet[open]{display:flex;flex-direction:column}dialog.msheet::backdrop{background:transparent}
+.msheet .mh{display:flex;align-items:center;justify-content:space-between;padding:16px 8px;position:sticky;top:0;background:#fff}.msheet .mh b{font-size:1.125rem}.msheet .mh button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;padding:0}.msheet .mh .ic{width:20px;height:20px}
+.msheet .ml{padding:0 10px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;flex:1;min-height:0}.msheet a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}.msheet a .ic{width:22px;height:22px;color:var(--olive);flex:none}
+.msheet a.sub{min-height:42px;padding-left:46px;font-weight:500;color:var(--ink-2)}.msheet a[aria-current]{background:var(--olive-100);color:var(--olive-700)}.msheet a.sub.lk::after{content:"Admin";font-size:.8125rem;border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:auto;color:var(--muted)}`;
+  {const c=document.createElement('style');c.textContent=CSS;document.head.appendChild(c)}
+  const P='hd-today-prototype.html',PT='hd-patients-prototype.html',Q='hd-qi-prototype.html',S='hd-stock-prototype.html',A='hd-admin-prototype.html',R='hd-report-prototype.html',T='hd-settings-prototype.html';
+  const sv=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  /* แต่ละรายการ: [ไฟล์, hash, ชื่อ, เฉพาะแอดมิน, คำอธิบายใต้ชื่อหน้า] · เมนูที่มีรายการเดียวจะไม่มีแท็บย่อย */
+  const G=[
+    {k:'home',t:'ภาพรวม',s:'ภาพรวม',ic:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
+      it:[[R,'home','ภาพรวม',0,'จำนวนครั้งฟอก งานที่ต้องติดตาม และยอดเบิกโดยประมาณ']]},
+    {k:'rec',t:'บันทึกการฟอก',s:'บันทึกฟอก',ic:sv('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
+      it:[[P,'','บันทึกการฟอก',0,'จัดคิวและกรอกข้อมูลการฟอกของแต่ละวัน']]},
+    {k:'pt',t:'เวชระเบียน',s:'เวชระเบียน',ic:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="13" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>'),
+      it:[[PT,'','เวชระเบียน',0,'ข้อมูลคนไข้ สิทธิ์ แพทย์ ยา และใบส่งตัว']]},
+    {k:'qi',t:'ตัวชี้วัด',s:'ตัวชี้วัด',ic:sv('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),
+      it:[[Q,'','ตัวชี้วัดคุณภาพ',0,'จดเหตุการณ์ไม่พึงประสงค์ของคนไข้ แล้วนับรวมรายเดือน']]},
+    {k:'claim',t:'ตรวจเบิก',s:'ตรวจเบิก',ic:sv('<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/>'),
+      it:[[R,'daily','ตรวจรายวัน',0,'ดูว่าแต่ละวันกรอกครบ ส่งเบิก และผ่านแล้วหรือยัง'],[R,'st15','Statement เบิก',0,'รายการเบิกของแต่ละสิทธิ์ตามช่วงวันที่'],[R,'stm','ผลตรวจ STM',0,'เทียบข้อมูลที่กรอกกับ Statement ที่ได้รับกลับมา']]},
+    {k:'st',t:'สต็อก',s:'สต็อก',ic:sv('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
+      it:[[S,'dash','สรุปสต็อก',0,'ของใกล้หมด ใกล้หมดอายุ และมูลค่าคงเหลือ'],[S,'bal','ยาและวัสดุ',0,'ยอดคงเหลือ รับเข้า เบิกออก แยกตามล็อต'],[S,'po','สั่งซื้อ',0,'ใบสั่งซื้อและบริษัทยา'],[S,'hist','ประวัติเคลื่อนไหว',0,'รายการรับเข้าและเบิกออกย้อนหลัง']]},
+    {k:'hr',t:'บุคลากร',s:'บุคลากร',ic:sv('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+      it:[[A,'roster','เวร',0,'จัดเวรพยาบาลและผู้ช่วยรายวัน'],[A,'staff','พนักงาน',1,'รายชื่อและระดับของพนักงาน'],[A,'pay','ค่าแรง',1,'สรุปค่าแรงรายเดือน'],[A,'df','ค่าแพทย์',1,'สรุปค่าตอบแทนแพทย์']]},
+    {k:'rp',t:'รายงาน',s:'รายงาน',ic:sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>'),
+      it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
+    {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
+      it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
+  const BOT=['home','rec','pt','claim','st']; /* แถบล่างบนมือถือ */
+  const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
+  const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
+  const page=location.pathname.split('/').pop()||P;
+  const staff=()=>{try{const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),L=JSON.parse(localStorage.getItem('hdAdmin')||'null');const u=((L&&L.users)||[]).find(x=>a&&x.id===a.id);return !!u&&u.role==='staff'}catch(e){return false}};
+  const where=()=>{const h0=location.hash.slice(1),h=h0;let gi=-1,ii=-1;
+    G.forEach((g,i)=>g.it.forEach((x,j)=>{if(gi<0&&x[0]===page&&(x[1]===h||(!x[1])))gi=i,ii=j}));
+    if(gi<0)G.forEach((g,i)=>g.it.forEach((x,j)=>{if(gi<0&&x[0]===page&&x[1]===DEF[page])gi=i,ii=j}));
+    return [gi,ii]};
+  const href=x=>x[0]===page?(x[1]?'#'+x[1]:x[0]):x[0]+(x[1]?'#'+x[1]:'');
+  const attr=x=>x[0]===page&&x[1]?(page===R?` data-p="${x[1]}"`:` data-pane="${x[1]}"`):'';
+  /* แท็บเก่าที่ฝังในหัวและในหน้า เอาออกให้เหลือเมนูชุดเดียว */
+  const top=document.querySelector('header.top'),main=document.querySelector('main');
+  if(top)top.querySelectorAll(':scope>nav.seg').forEach(n=>n.remove());
+  /* แถบเมนูด้านบน (PC / iPad) */
+  const bar=document.createElement('nav');bar.className='mbar';bar.setAttribute('aria-label','เมนูหลัก');
+  bar.innerHTML='<img src="meya-logo.png" alt="มียา.com"><div class="mlinks">'+G.map(g=>`<a href="${href(g.it[0])}"${attr(g.it[0])} data-g="${g.k}">${g.ic}<span>${g.t}</span></a>`).join('')+'</div>'+(inF?'':`<a class="mvm" href="hd-preview.html" title="ดูแบบมือถือ" aria-label="ดูแบบมือถือ">${sv('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}</a>`);
+  {const v=bar.querySelector('.mvm');if(v)v.onclick=e=>{e.preventDefault();location.href='hd-preview.html?d=phone&u='+encodeURIComponent(page+(/^#[a-z0-9]+$/.test(location.hash)?location.hash:''))}}
+  /* ปุ่มที่ไม่มีประโยชน์: เมนู 3 จุดของหน้าที่เหลือแต่ "พิมพ์หน้านี้" หรือรายการที่ยังไม่ได้ทำ */
+  if(top&&(page===R||page===PT)){const mw=top.querySelector('.menuwrap');if(mw){mw.hidden=true;mw.style.display='none'}}
+  if(top)top.parentNode.insertBefore(bar,top);
+  /* แถบล่าง (มือถือ) */
+  const sheet=document.createElement('dialog');sheet.className='msheet';document.body.appendChild(sheet);sheet.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+  const openSheet=()=>{const [gi,ii]=where(),st=staff();
+    sheet.innerHTML=`<div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.t}</a>`:`<a href="${href(g.it[0])}">${g.ic}${g.t}</a>`+g.it.map((x,j)=>`<a class="sub${x[3]&&st?' lk':''}" href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')).join('')}</div>`;
+    sheet.querySelector('.mh button').onclick=()=>sheet.close();sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sheet.close()));
+    sheet.onclick=e=>{if(e.target===sheet)sheet.close()};sheet.showModal();document.documentElement.style.overflow='hidden'};
+  const bots=[...document.querySelectorAll('nav.bnav')];
+  bots.forEach(b=>{b.querySelectorAll(':scope>a,:scope>button').forEach(a=>a.remove());
+    BOT.forEach(k=>{const g=G.find(x=>x.k===k),a=document.createElement('a');a.href=href(g.it[0]);a.dataset.g=k;a.innerHTML=g.ic+'<span>'+g.s+'</span>';b.appendChild(a)});
+    const m=document.createElement('a');m.href='#';m.dataset.g='menu';m.setAttribute('role','button');m.innerHTML=I_MENU+'<span>เพิ่มเติม</span>';m.onclick=e=>{e.preventDefault();openSheet()};b.appendChild(m)});
+  /* ชื่อหน้า + ปุ่มกลับ (มือถือ) + แท็บย่อย */
+  let nav=main&&main.querySelector('nav.mseg,nav.phone-seg');
+  if(main)main.querySelectorAll('nav.mseg,nav.phone-seg').forEach(n=>{if(n!==nav)n.remove()});
+  if(main&&!nav){nav=document.createElement('nav');main.prepend(nav)}
+  if(nav){nav.className='seg gnav';nav.setAttribute('aria-label','หน้าย่อย')}
+  if(nav){const gfx=()=>{const o=nav.scrollWidth-nav.clientWidth;nav.classList.toggle('ml',o>2&&nav.scrollLeft>2);nav.classList.toggle('mr',o>2&&nav.scrollLeft<o-2)},gct=()=>{const a=nav.querySelector('[aria-current]');if(a&&nav.scrollWidth>nav.clientWidth+2){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=r.left-n.left-(n.width-r.width)/2}gfx()};nav.addEventListener('scroll',gfx,{passive:true});new MutationObserver(gct).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('resize',gct);setTimeout(gct,80)}
+  let pt=null;if(main){pt=document.createElement('div');pt.className='ptitle';pt.innerHTML='<div class="ptl"></div><div class="pact"></div>';main.prepend(pt)}
+  /* มือถือ: ปุ่มกลับ (ไปภาพรวมเสมอ) + ชื่อหน้า อยู่ในหัวจอ */
+  const pb=document.createElement('button');pb.className='pback';pb.type='button';pb.setAttribute('aria-label','กลับไปภาพรวม');pb.innerHTML=I_BACK;pb.onclick=()=>{location.href=href(G[0].it[0])};
+  const mt=document.createElement('b');mt.className='mtitle';const lg=document.createElement('img');lg.className='mhome';lg.src='meya-logo.png';lg.alt='มียา.com';lg.style.cssText='width:40px;height:40px;flex:none';lg.onclick=()=>{location.href=href(G[0].it[0])};
+  /* จอ PC/iPad: ผู้ใช้ไปอยู่ในแถบเมนู ปุ่มของหน้าไปอยู่บรรทัดเดียวกับชื่อหน้า · มือถือ: คงหัวจอเดิม */
+  const mq=matchMedia('(min-width:768px)');let orig=null;
+  const place=()=>{if(!top||!pt)return;if(!orig)orig=[...top.children];const who=top.querySelector('.whoall')||bar.querySelector('.whoall'),pact=pt.querySelector('.pact');
+    if(mq.matches){orig.forEach(e=>{if(e===who)bar.appendChild(e);else if(!e.matches('h1,.grow,.proto,.hid'))pact.appendChild(e)})}
+    else{top.prepend(lg);pt.prepend(pb);let gr=false;orig.forEach(e=>{if(e===who||e.matches('.grow')){top.appendChild(e);if(e!==who)gr=true}else if(!e.matches('h1,.proto,.hid'))pact.appendChild(e)});
+      if(!gr){const s=document.createElement('span');s.className='grow';s.style.flex='1';lg.after(s);orig.splice(0,0,s)}}
+    pt.classList.toggle('pe',!pact.children.length)};
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',place);else setTimeout(place,0);mq.addEventListener('change',place);
+  let cur=-2;
+  const draw=()=>{const [gi,ii]=where();if(gi<0)return;const g=G[gi],st=staff(),x=g.it[ii]||g.it[0];
+    if(pt){pt.querySelector('.ptl').innerHTML=`<h2>${x[2]}</h2><p>${x[4]||''}</p>`;pb.style.display=g.k==='home'?'none':'';mt.textContent=x[2];
+      const eb=document.getElementById('expBtn');if(eb){eb.classList.toggle('nox',g.k==='home');const t=eb.querySelector('.newtxt');if(t)t.textContent='ส่งออก Excel: '+x[2];eb.setAttribute('aria-label','ส่งออก Excel: '+x[2])}}
+    if(gi!==cur){cur=gi;
+      if(nav){nav.innerHTML=g.it.map(y=>`<a href="${href(y)}"${attr(y)}>${y[2]}</a>`).join('');nav.style.setProperty('display',g.it.length>1?'flex':'none','important')}
+      }
+    bar.querySelectorAll('a[data-g]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===g.k));
+    bots.forEach(b=>b.querySelectorAll('a[data-g]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===g.k||(a.dataset.g==='menu'&&!BOT.includes(g.k)))));
+    if(nav)[...nav.children].forEach((a,j)=>{a.toggleAttribute('aria-current',j===ii);a.classList.toggle('lk',!!g.it[j][3]&&st)})};
+  draw();addEventListener('hashchange',()=>setTimeout(draw,0));
+})();
+</script>
+<script>/*whoall*/
+(()=>{const AK='hdAuth',IDLE=18e5,R={god:'God Admin',admin:'Admin',staff:'พนักงาน'};
+  const top=document.querySelector('header.top');if(!top)return;
+  let box=document.getElementById('who');if(!box){box=document.createElement('div');box.id='who';top.appendChild(box)}
+  box.classList.add('whoall');
+  const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const me=touch=>{try{const a=JSON.parse(sessionStorage.getItem(AK)||'null');if(!a||Date.now()-a.t>IDLE)return null;
+    const L=JSON.parse(localStorage.getItem('hdAdmin')||'null'),u=((L&&L.users)||[]).find(x=>x.id===a.id&&x.active!==false);if(!u)return null;
+    if(touch)sessionStorage.setItem(AK,JSON.stringify({id:a.id,t:Date.now()}));return u}catch(e){return null}};
+  const page=location.pathname.split('/').pop(),isAdmin=page==='hd-admin-prototype.html';
+  const inUrl=()=>isAdmin?'#pay':'hd-admin-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:''))+'#pay';
+  const icU='<svg class="ic"><use href="#i-user"/></svg>';const icA='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 8-4.9"/><path d="M17.5 12.5l4 1.5v3c0 2.3-1.6 3.9-4 4.8-2.4-.9-4-2.5-4-4.8v-3z"/><path d="m15.9 17.2 1.2 1.2 2-2.2"/></svg>';
+  let last=null;
+  const draw=force=>{const u=me(),k=u?u.id+u.role+u.user:'';if(!force&&k===last)return;last=k;
+    if(u)box.innerHTML=`<button type="button" class="whoc" aria-label="${E(u.user)} ${R[u.role]||''}" aria-expanded="false">${u.role==='staff'?icU:icA}<b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></button><button class="wbtn wout" type="button">ออกจากระบบ</button><div class="wmenu" hidden><span><b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></span><button class="wbtn wout" type="button">ออกจากระบบ</button></div>`;
+    else{location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
+    box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.replace('hd-login-prototype.html')});
+    const c=box.querySelector('.whoc'),m=box.querySelector('.wmenu');
+    if(c)c.onclick=e=>{{const w=box.querySelector(':scope>.wout');if(w&&getComputedStyle(w).display!=='none')return}e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
+  document.addEventListener('click',e=>{const m=box.querySelector('.wmenu');if(m&&!m.hidden&&!box.contains(e.target)){m.hidden=true;box.querySelector('.whoc').setAttribute('aria-expanded','false')}});
+  ['click','keydown'].forEach(e=>document.addEventListener(e,()=>me(true),{passive:true}));
+  window.hdWho=draw;draw(true);setInterval(()=>draw(),30000);window.addEventListener('pageshow',()=>draw(true));
+})();
+</script>
+<script>/*hdx*/
+(()=>{const J=(s,k)=>{try{return JSON.parse(s.getItem(k)||'null')}catch(e){return null}};
+  window.hdMe=()=>{const a=J(sessionStorage,'hdAuth'),L=J(localStorage,'hdAdmin');return ((L&&L.users)||[]).find(x=>a&&x.id===a.id)||null};
+  window.hdRole=()=>{const u=hdMe();return u?u.role:'staff'};
+  window.hdIsAdmin=()=>hdRole()!=='staff';
+  /* รายชื่อให้เลือกเป็นผู้บันทึก: แพทย์ (จากหน้านี้) + พยาบาล/ผู้ช่วย (จากหน้าพนักงาน) */
+  window.hdPeople=docs=>{const L=J(localStorage,'hdAdmin'),st=((L&&L.staff)||[]).filter(s=>s.active!==false&&s.name);
+    return [['แพทย์',(docs||[]).filter(Boolean)],['พยาบาล',st.filter(s=>s.role!=='aide').map(s=>s.name)],['ผู้ช่วย',st.filter(s=>s.role==='aide').map(s=>s.name)]].filter(g=>g[1].length)};
+  const css=document.createElement('style');css.textContent=`dialog.hdx{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(20,40,60,.25);color:var(--ink,#1c2733);font:inherit}
+dialog.hdx::backdrop{background:rgba(20,32,45,.45)}.hdx h2{margin:0;padding:18px 20px 0;font-size:1.125rem}.hdx .hb{padding:10px 20px 4px;color:var(--ink-2,#445);line-height:1.6}.hdx .hb p{margin:0 0 8px}
+.hdx .ha{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px 18px}.hdx .ha button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line,#dde3ea);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink-2,#445)}
+.hdx .ha button.primary{background:var(--olive-600,#2f5d8a);border-color:var(--olive-600,#2f5d8a);color:#fff}.hdx .ha button.danger{background:#C2483B;border-color:#C2483B;color:#fff}
+.hdx .hw{background:var(--warn-bg,#fdf3d7);color:var(--warn-ink,#7a5a00);border-radius:10px;padding:8px 12px;font-size:.875rem;margin:0 0 8px}
+@media(max-width:520px){.hdx .ha button{flex:1}}`;document.head.appendChild(css);
+  window.hdAsk=(title,html,btns)=>new Promise(res=>{const d=document.createElement('dialog');d.className='hdx';const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    d.innerHTML=`<h2>${E(title)}</h2><div class="hb">${html}</div><div class="ha">${btns.map((b,i)=>`<button type="button" data-i="${i}" class="${b.cls||''}">${E(b.label)}</button>`).join('')}</div>`;
+    document.body.appendChild(d);let done=false;const fin=v=>{if(done)return;done=true;try{d.close()}catch(e){}d.remove();res(v)};
+    d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fin(btns[+b.dataset.i].value));d.addEventListener('click',e=>{if(e.target===d)fin(false)});d.addEventListener('cancel',e=>{e.preventDefault();fin(false)});
+    d.showModal();(d.querySelector('button:not(.danger):not(.primary)')||d.querySelector('button')).focus()});
+  window.hdConfirm=(title,html,label)=>hdAsk(title,html,[{label:'ไม่ลบ',value:false},{label:label||'ลบ',value:true,cls:'danger'}]);
+  window.hdNeedAdmin=(what,toastFn)=>{if(hdIsAdmin())return true;(toastFn||(()=>{}))(`${what}ได้เฉพาะบัญชี Admin`,true);return false};
+})();</script>
+<script>/*rsp70*/(()=>{const CFG=[['table.st15',2,1],['table.pay',1,0],['table.perm',1,0],['table.yt',1,0],['#pane-home table.rt',1,0]];
+const lab=t=>{const h=t.tHead&&t.tHead.rows[0];if(!h)return;const L=[];[...h.cells].forEach(c=>{for(let i=0;i<c.colSpan;i++)L.push(c.textContent.replace(/\s+/g,' ').trim())});
+  const ti=+t.dataset.rspT||1;[...t.tBodies].concat(t.tFoot?[t.tFoot]:[]).forEach(b=>[...b.rows].forEach(r=>{let k=0;[...r.cells].forEach(c=>{if(c.colSpan===1){c.setAttribute('data-l',L[k]||'');c.classList.toggle('rsp-t',k===ti-1);c.classList.toggle('rsp-e',!c.textContent.trim()&&!c.querySelector('input,select,button,svg'))}k+=c.colSpan})}))};
+let q=0;const run=()=>{q=0;CFG.forEach(([s,ti,md])=>document.querySelectorAll(s).forEach(t=>{t.classList.add('rsp');if(md)t.classList.add('rsp-md');t.dataset.rspT=ti;lab(t)}))};
+const sch=()=>{if(!q)q=requestAnimationFrame(run)};new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',sch);sch()})();</script>
+</body>
+</html>

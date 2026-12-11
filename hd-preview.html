@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ดูแบบอุปกรณ์ · ต้นแบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2E74B5;--blue-700:#1E4F7E;--blue-50:#F2F7FC;--blue-100:#E3EFFA;--ink:#1F2933;--ink-2:#4A5563;--muted:#6B7480;--line:#E2E7ED;--bg:#EEF2F6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Sarabun",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar b{font-size:1rem}
+.bar .grow{flex:1}
+.seg{display:flex;background:var(--blue-100);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-weight:600;color:var(--ink-2);padding:6px 14px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--blue-700);box-shadow:0 1px 3px rgba(31,41,51,.12)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;height:40px;padding:0 14px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
+.btn:hover{background:var(--blue-50)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-700)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.size{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.stage{flex:1;position:relative;overflow:hidden;min-height:0}
+.dev{background:#1F2933;border-radius:38px;padding:14px;box-shadow:0 30px 60px -20px rgba(31,41,51,.45);position:absolute;left:50%;top:50%;transform-origin:center center}
+.dev.ipad{border-radius:30px;padding:18px}
+.dev iframe{display:block;border:0;background:#fff;border-radius:26px}
+.dev.ipad iframe{border-radius:14px}
+.note{font-size:.82rem;color:var(--muted);text-align:center;padding:0 16px 12px}
+:focus-visible{outline:3px solid #8CC4F0;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>ดูแบบอุปกรณ์</b>
+  <div class="seg" role="group" aria-label="อุปกรณ์">
+    <button type="button" data-d="ipad"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg>iPad</button>
+    <button type="button" data-d="phone"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>มือถือ</button>
+  </div>
+  <button class="btn" type="button" id="rot" aria-label="หมุนจอ"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>หมุนจอ</button>
+  <span class="size" id="size"></span>
+  <span class="grow"></span>
+  <a class="btn primary" id="back" href="hd-today-prototype.html"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>กลับมุมมองคอม</a>
+</div>
+<div class="stage" id="stage"><div class="dev" id="dev"><iframe id="fr" title="หน้าจอจำลอง"></iframe></div></div>
+<p class="note">จำลองขนาดหน้าจอเพื่อดูการจัดวาง ใช้งานได้จริงทุกปุ่ม ข้อมูลยังเก็บในเครื่องนี้เหมือนเดิม</p>
+<script>
+const P=new URLSearchParams(location.search),SIZES={ipad:[820,1180],phone:[390,844]};
+let d=SIZES[P.get('d')]?P.get('d'):'phone',land=false;
+const ok=u=>/^hd-[a-z]+-prototype\.html(#[a-z0-9]*)?$/i.test(u||'');
+const start=ok(P.get('u'))?P.get('u'):'hd-today-prototype.html';
+const fr=document.getElementById('fr');fr.src=start;
+function fit(){const[w0,h0]=SIZES[d],[w,h]=land?[h0,w0]:[w0,h0];fr.style.width=w+'px';fr.style.height=h+'px';
+  const dev=document.getElementById('dev');dev.className='dev '+d;const st=document.getElementById('stage').getBoundingClientRect(),pad=d==='ipad'?36:28;
+  const k=Math.min(1,(st.width-36)/(w+pad),(st.height-36)/(h+pad));dev.style.transform=`translate(-50%,-50%) scale(${k})`;
+  document.getElementById('size').textContent=`${w} × ${h}${k<1?` · ย่อ ${Math.round(k*100)}%`:''}`;
+  document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d))}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{d=b.dataset.d;history.replaceState(null,'',`?d=${d}&u=${encodeURIComponent(cur())}`);fit()});
+document.getElementById('rot').onclick=()=>{land=!land;fit()};
+const cur=()=>{try{const l=fr.contentWindow.location;return l.pathname.split('/').pop()+l.hash}catch(e){return start}};
+fr.addEventListener('load',()=>{const u=cur();if(ok(u)){document.getElementById('back').href=u;history.replaceState(null,'',`?d=${d}&u=${encodeURIComponent(u)}`)}
+  try{fr.contentWindow.addEventListener('hashchange',()=>{const v=cur();document.getElementById('back').href=v;history.replaceState(null,'',`?d=${d}&u=${encodeURIComponent(v)}`)})}catch(e){}});
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
