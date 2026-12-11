@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แอดมิน · ต้นแบบ</title>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
-try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
+try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html'){/*seed86 เปิดครั้งแรก: สร้างบัญชีตั้งต้นแล้วกลับหน้าเข้าสู่ระบบ ไม่ต้องเห็นหน้านี้*/if(/[?&]seed=1/.test(location.search))document.documentElement.style.visibility='hidden';return}/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
 if(a&&Date.now()-a.t<=18e5&&U.some(u=>u.id===a.id&&u.active!==false))return;sessionStorage.removeItem('hdAuth');out()}catch(e){out()}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1657,7 +1657,7 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   let last=null;
   const draw=force=>{const u=me(),k=u?u.id+u.role+u.user:'';if(!force&&k===last)return;last=k;
     if(u)box.innerHTML=`<button type="button" class="whoc" aria-label="${E(u.user)} ${R[u.role]||''}" aria-expanded="false">${u.role==='staff'?icU:icA}<b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></button><button class="wbtn wout" type="button">ออกจากระบบ</button><div class="wmenu" hidden><span><b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></span><button class="wbtn wout" type="button">ออกจากระบบ</button></div>`;
-    else{location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
+    else{if(/[?&]seed=1/.test(location.search))return;/*seed86*/location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
     box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.replace('hd-login-prototype.html')});
     const c=box.querySelector('.whoc'),m=box.querySelector('.wmenu');
     if(c)c.onclick=e=>{{const w=box.querySelector(':scope>.wout');if(w&&getComputedStyle(w).display!=='none')return}e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
@@ -1693,5 +1693,7 @@ const lab=t=>{const h=t.tHead&&t.tHead.rows[0];if(!h)return;const L=[];[...h.cel
   const ti=+t.dataset.rspT||1;[...t.tBodies].concat(t.tFoot?[t.tFoot]:[]).forEach(b=>[...b.rows].forEach(r=>{let k=0;[...r.cells].forEach(c=>{if(c.colSpan===1){c.setAttribute('data-l',L[k]||'');c.classList.toggle('rsp-t',k===ti-1);c.classList.toggle('rsp-e',!c.textContent.trim()&&!c.querySelector('input,select,button,svg'))}k+=c.colSpan})}))};
 let q=0;const run=()=>{q=0;CFG.forEach(([s,ti,md])=>document.querySelectorAll(s).forEach(t=>{t.classList.add('rsp');if(md)t.classList.add('rsp-md');t.dataset.rspT=ti;lab(t)}))};
 const sch=()=>{if(!q)q=requestAnimationFrame(run)};new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',sch);sch()})();</script>
+<script>/*seed86*/(()=>{const q=new URLSearchParams(location.search);if(q.get('seed')!=='1')return;const nx=q.get('next')||'',ok=/^hd-[a-z]+-prototype\.html(#[a-z]+)?$/.test(nx)&&nx.indexOf('hd-login')<0;
+if(localStorage.getItem('hdAdmin'))location.replace('hd-login-prototype.html'+(ok?'?next='+encodeURIComponent(nx):''));else document.documentElement.style.visibility=''})();</script>
 </body>
 </html>

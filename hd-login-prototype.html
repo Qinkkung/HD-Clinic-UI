@@ -132,7 +132,7 @@ function newPw(u){
 }
 /* ยังไม่เคยเปิดระบบในเครื่องนี้: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน แล้วจะกลับมาหน้านี้เอง */
 if(BAD)$('#card').innerHTML=`<h1>เปิดผ่านลิงก์ของระบบ</h1><p class="sub">หน้านี้เปิดเป็นไฟล์ตรง ๆ จึงเชื่อมกับหน้าอื่นไม่ได้</p><a class="btn" href="http://localhost:8765/hd-login-prototype.html" style="text-decoration:none">เปิดหน้าเข้าสู่ระบบ</a>`;
-else if(!ADM())location.replace('hd-admin-prototype.html');
+else if(!ADM())location.replace('hd-admin-prototype.html?seed=1'+(nx?'&next='+encodeURIComponent(nx):''));/*seed86*/
 else{
   try{const a=JSON.parse(sessionStorage.getItem(AK)||'null'),u=ADM().users.find(x=>a&&x.id===a.id&&x.active!==false);if(u&&Date.now()-a.t<=IDLE)go();else login()}catch(e){login()}
 }
