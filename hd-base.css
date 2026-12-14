@@ -81,3 +81,7 @@ html nav.gnav a.lk::after,.msheet a.lk::after{content:"";display:inline-block;wi
 .msheet a.lk{gap:0}
 html .whoall .whoc.win::after{display:none!important}
 @media(min-width:768px){html .mbar .whoall .whoc.win{border:1px solid var(--line);background:#fff}}
+
+/* กล่องเข้าสู่ระบบ: จอกว้างวางสองช่องข้างกัน */
+@media(min-width:640px){dialog.hdx.hdlg{width:640px}.hdlg .hb{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.hdlg .hb>p{grid-column:1/-1}.hdlg .hb label{margin-bottom:4px}}
+@media(max-width:639px){dialog.hdx.hdlg{width:calc(100vw - 24px)}}
