@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>คิวฟอก</title>
-<script src="hd-demo-seed.js"></script><script src="hd-role.js"></script>
+<script src="hd-demo-seed.js"></script><script src="hd-role.js"></script><script src="hd-queue.js"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
@@ -801,8 +801,15 @@ const drIdx=nm=>{let i=DRUGS.indexOf(nm);if(i<0){DRUGS.push(nm);i=DRUGS.length-1
 const drOrig=(p,day)=>{const e=DATA.S.find(z=>z[0]===p&&z[1]===day);return e?{d:+e[6]||0,q:+e[7]||0}:{d:0,q:0}};
 function drApply(x,day){const r=REC.r[iso(day)+'|'+PTS[x.p].hn];if(!r||r.drN==null)return;x.drug=drIdx(r.drN);x.qty=x.drug?(+r.drQ||1):0}
 function drPersist(x){const o=drOrig(x.p,D.day),d=+x.drug||0,q=d?(+x.qty||1):0;
-  if(d===o.d&&(d===0||q===(o.q||1)))recSet(x,{drN:null,drQ:null,drO:null,drOQ:null});
+  const qe=hdQ.row(iso(D.day),PTS[x.p].hn),qs=!qe||((qe.g||'')===(d?DRUGS[d]:'')&&(d===0||+qe.q===q));
+  if(qs&&d===o.d&&(d===0||q===(o.q||1)))recSet(x,{drN:null,drQ:null,drO:null,drOQ:null});
   else recSet(x,{drN:DRUGS[d]||DRUGS[0],drQ:q,drO:DRUGS[o.d]||DRUGS[0],drOQ:o.d?(o.q||1):0})}
+/*q110 คิวที่จัดเอง*/{const ix=new Map(PTS.map(p=>[p.hn,p.i])),Q=hdQ.read().d;for(const k in Q){const[y,m,d]=k.split('-').map(Number),day=d2s(new Date(y,m-1,d));
+  const l=(Q[k].l||[]).filter(e=>ix.has(e.h)).map(e=>({p:ix.get(e.h),r:e.r,seat:e.s,sch:e.c,doc:e.o,drug:e.g?drIdx(e.g):0,qty:e.q,note:e.n||''}));if(l.length)STORE.set(day,l);else STORE.delete(day)}}
+function saveQueue(){const base=DATA.S.filter(z=>z[1]===D.day),nm=d=>d?DRUGS[d]:'',on=new Set(D.rows.map(x=>x.p));
+  hdQ.save(iso(D.day),D.rows.map(x=>{const b=base.find(z=>z[0]===x.p),e={h:PTS[x.p].hn,r:x.r,s:x.seat,c:x.sch,o:x.doc,g:nm(x.drug),q:x.drug?(+x.qty||1):0,n:x.note||''};if(b)e.b=[b[2],nm(b[6]),b[6]?+b[7]||0:0];return e}),
+    base.filter(z=>!on.has(z[0])).map(z=>({h:PTS[z[0]].hn,r:z[2],g:nm(z[6]),q:z[6]?+z[7]||0:0})));
+  D.rows.forEach(x=>{const r=recOf(x);if(r.drN!=null&&(drIdx(r.drN)!==(+x.drug||0)||(x.drug&&+r.drQ!==+x.qty)))drPersist(x)})}
 const ini=n=>esc(n.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,'').trim().slice(0,1)||'?');
 const plain=n=>n.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,'');
 
@@ -1071,6 +1078,7 @@ $('#saveDay').addEventListener('click',saveDay);
 $('#discard').addEventListener('click',()=>{load(D.day);toast('ยกเลิกการแก้ไขแล้ว',true)});
 function saveDay(){
   const n=D.rows.length;if(!changes())return;
+  try{saveQueue()}catch(e){toast('บันทึกไม่สำเร็จ คิวยังไม่ถูกเก็บ ลองอีกครั้ง',true);return}
   if(n)STORE.set(D.day,D.rows.map(x=>({...x})));else STORE.delete(D.day);
   load(D.day);toast(`บันทึก ${short(D.day)} แล้ว ${n} คน`);
 }
@@ -1264,7 +1272,7 @@ let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').text
 window.addEventListener('beforeunload',e=>{if(changes()){e.preventDefault();e.returnValue=''}});
 
 $('#protoBadge').textContent=`ข้อมูลถึง ${short(REFS)} ${REF.getFullYear()+543}`;
-{const qd=+new URLSearchParams(location.search).get('d');load(qd>0&&qd<=MAXS?qd:REFS);
+{const qd=+new URLSearchParams(location.search).get('d');load(qd>0&&qd<=MAXS?qd:STORE.has(NOWS)?NOWS:REFS);
   /* มาจากบันทึกรวม: เปิดหน้ากรอกของคนที่กดมา แล้วเลื่อนไปช่องที่ขาด */
   let o=null;try{o=JSON.parse(sessionStorage.getItem('hdOpen')||'null');sessionStorage.removeItem('hdOpen')}catch(e){}
   if(o&&(o.from==='daily'||o.from==='stm')){const bk=$('#backDaily');bk.hidden=false;

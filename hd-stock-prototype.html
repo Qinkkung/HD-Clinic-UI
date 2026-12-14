@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>สต็อก</title>
-<script src="hd-demo-seed.js"></script><script src="hd-role.js"></script>
+<script src="hd-demo-seed.js"></script><script src="hd-role.js"></script><script src="hd-queue.js"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
@@ -1094,7 +1094,8 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){toast('
 const syncLots=()=>{try{const o={};ST.items.filter(i=>i.kind==='drug').forEach(i=>{const c=calc(i);o[i.name]=c.set?c.lots.map(l=>({lot:l.lot,exp:l.exp,left:l.left})):[]});localStorage.setItem('hdStockLots',JSON.stringify(o))}catch(e){}};
 const itemBy=id=>ST.items.find(x=>x.id===id);
 /*dxuse82 ยาตัวที่ 2 ขึ้นไปจากหน้าบันทึกการฟอก (hdRec ช่อง dx) ตัดยอดตามจำนวนโดส เหมือนยาตัวแรก*/
-const XU=(()=>{const M={};try{const R=(JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{};for(const k in R){{/*dr102 ส่วนต่างยาตัวแรกที่แก้*/const r=R[k],d=k.split('|')[0],z=['ไม่ฉีด',''];if(r.drN!=null){const m=(M[d]=M[d]||{});if(!z.includes(r.drN))m[r.drN]=(m[r.drN]||0)+(+r.drQ||0);if(r.drO&&!z.includes(r.drO))m[r.drO]=(m[r.drO]||0)-(+r.drOQ||0)}}const dx=R[k].dx;if(!Array.isArray(dx))continue;const d=k.split('|')[0];dx.forEach(e=>{if(!e||!e.nm)return;(M[d]=M[d]||{})[e.nm]=((M[d]||{})[e.nm]||0)+(+e.q||0)})}}catch(e){}
+const XU=(()=>{const M={};try{const R=(JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{};const no=hdQ.skip();for(const k in R){if(no.has(k))continue;{/*dr102 ส่วนต่างยาตัวแรกที่แก้*/const r=R[k],d=k.split('|')[0],z=['ไม่ฉีด',''];if(r.drN!=null){const m=(M[d]=M[d]||{});if(!z.includes(r.drN))m[r.drN]=(m[r.drN]||0)+(+r.drQ||0);if(r.drO&&!z.includes(r.drO))m[r.drO]=(m[r.drO]||0)-(+r.drOQ||0)}}const dx=R[k].dx;if(!Array.isArray(dx))continue;const d=k.split('|')[0];dx.forEach(e=>{if(!e||!e.nm)return;(M[d]=M[d]||{})[e.nm]=((M[d]||{})[e.nm]||0)+(+e.q||0)})}}catch(e){}
+  /*q110 คิวที่จัดเอง*/hdQ.stock(M,DATA.SES);
   Object.keys(M).forEach(d=>{if(!DATA.SES[d])DATA.SES[d]=[0,{}]});return M})();
 const xq=(it,d)=>it.kind==='drug'&&XU[d]?(XU[d][it.name]||0):0;
 const SESD=Object.keys(DATA.SES).sort();
@@ -1653,7 +1654,7 @@ function renderHist(){
   const M=[...ms].sort();if(!hm||!M.includes(hm))hm=M[M.length-1];
   if(hIt&&!itemBy(hIt))hIt='';
   const rows=ST.mv.filter(m=>m.date.startsWith(hm)&&(!hIt||m.item===hIt)).sort((a,b)=>a.date<b.date?1:-1);
-  const auto=ST.items.filter(i=>i.start&&(!hIt||i.id===hIt)).map(i=>{let q=0;for(const d of SESD)if(d.startsWith(hm)&&d>i.start.date){const x=DATA.SES[d];q+=i.kind==='drug'?(x[1][i.drugId]||0):(i.per||0)*x[0]}return [i,r2(q)]}).filter(([,q])=>q);
+  const auto=ST.items.filter(i=>i.start&&(!hIt||i.id===hIt)).map(i=>{let q=0;for(const d of SESD)if(d.startsWith(hm)&&d>i.start.date){const x=DATA.SES[d];q+=i.kind==='drug'?((x[1][i.drugId]||0)+xq(i,d)):(i.per||0)*x[0]}return [i,r2(q)]}).filter(([,q])=>q);
   const adm=adminOk();
   $('#pane-hist').innerHTML=`<div class="dbar"><select class="msel" id="hItSel" aria-label="รายการ"><option value="">ทุกรายการ</option>${ST.items.map(i=>`<option value="${i.id}"${i.id===hIt?' selected':''}>${esc(i.name)}</option>`).join('')}</select><button class="btn icon" type="button" data-hm="-1" aria-label="เดือนก่อน">${ic('left')}</button><select class="msel" id="hmSel" aria-label="เดือน">${M.map(m=>`<option value="${m}"${m===hm?' selected':''}>${mNice(m)}</option>`).join('')}</select><button class="btn icon" type="button" data-hm="1" aria-label="เดือนถัดไป">${ic('right')}</button><span class="grow"></span><button class="btn" type="button" id="hX">${ic('dl')}ส่งออก Excel</button></div>
   <section class="card"><h2>${ic('drop')}ใช้ในการฟอก (ตัดอัตโนมัติ) <span class="note">${mNice(hm)}</span></h2>${auto.length?`<ul class="lots big">${auto.map(([i,q])=>`<li><span>${esc(i.name)}</span><b>${fmt(q)} ${esc(i.unit)}</b></li>`).join('')}</ul>`:'<p class="muted">ไม่มี (หรือยังไม่ได้ตั้งยอดยกมา)</p>'}</section>
