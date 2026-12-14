@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ตัวชี้วัดคุณภาพ</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-dialog.js?v=115"></script><script src="hd-queue.js?v=114"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
@@ -759,7 +759,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()
 document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){e.preventDefault();closeMenus();toast('ส่วนนี้ยังไม่เปิดใช้',true)}});
 
 /* ===== drawer / form ===== */
-const form=$('#form');let cur=null,dirty=false,closeArmed=false,lastFocus=null,lastRecorder='';
+const form=$('#form');let cur=null,dirty=false,lastFocus=null,lastRecorder='';
 function fillPtList(){$('#dlPt').innerHTML=DS.pts.filter(p=>p.status!=='dead').map(p=>`<option value="${esc(p.hn)} · ${esc(p.name)}">`).join('')}
 fillPtList();
 /* ลำดับในฟอร์ม: "อื่น ๆ" อยู่ท้ายสุด · คำอธิบายสั้นย่อจากข้อความเต็มของแต่ละข้อ */
@@ -813,11 +813,12 @@ function openDrawer(id){
   $('#scrim').classList.add('on');$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
   setTimeout(()=>(cur?$('#dClose'):$('#ptBtn')).focus(),260);
 }
-function setDirty(on){dirty=on;closeArmed=false;$('#dirty').classList.toggle('on',on)}
+function setDirty(on){dirty=on;$('#dirty').classList.toggle('on',on)}
 form.addEventListener('input',e=>{setDirty(true);e.target.closest('.f')?.classList.remove('err');if(e.target.name==='pt'||e.target.name==='date')syncPatient();if(e.target.name==='it')syncPicks();if(e.target.name==='recDate'||e.target.name==='recTime')recLine()});
 form.addEventListener('change',e=>{if(e.target.name==='it'){syncPicks();setDirty(true)}});
+window.hdPage={dirty:()=>dirty};
 function closeDrawer(force){
-  if(dirty&&!force&&!closeArmed){closeArmed=true;toast('ยังไม่ได้บันทึก กดปิดอีกครั้งเพื่อทิ้งการแก้ไข',true);return}
+  if(dirty&&!force){hdLeave(()=>{save();return false}).then(ok=>{if(ok)closeDrawer(true)});return}
   $('#scrim').classList.remove('on');$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';closeMenus();closePop();setDirty(false);
   lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});
 }
@@ -848,7 +849,7 @@ function save(){
 $('#dSave').addEventListener('click',save);
 $('#dDelete').addEventListener('click',async()=>{closeMenus();if(!cur)return;if(!hdNeedAdmin('ลบบันทึก',toast))return;
   if(!(await hdConfirm('ลบบันทึกนี้','<p>ลบบันทึกตัวชี้วัดรายการนี้?</p><p class="hw">ลบแล้วกู้คืนไม่ได้</p>','ลบบันทึก')))return;
-  DS.qi=DS.qi.filter(r=>r!==cur);dirty=false;closeArmed=false;render();closeDrawer(true);toast('ลบบันทึกแล้ว',true)});
+  DS.qi=DS.qi.filter(r=>r!==cur);dirty=false;render();closeDrawer(true);toast('ลบบันทึกแล้ว',true)});
 
 
 /* ===== ตัวเลือกวันที่ (ปฏิทิน) และตัวเลือกผู้ป่วย ===== */
@@ -1187,18 +1188,6 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   /* รายชื่อให้เลือกเป็นผู้บันทึก: แพทย์ (จากหน้านี้) + พยาบาล/ผู้ช่วย (จากหน้าพนักงาน) */
   window.hdPeople=docs=>{const L=J(localStorage,'hdAdmin'),st=((L&&L.staff)||[]).filter(s=>s.active!==false&&s.name);
     return [['แพทย์',(docs||[]).filter(Boolean)],['พยาบาล',st.filter(s=>s.role!=='aide').map(s=>s.name)],['ผู้ช่วย',st.filter(s=>s.role==='aide').map(s=>s.name)]].filter(g=>g[1].length)};
-  const css=document.createElement('style');css.textContent=`dialog.hdx{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(20,40,60,.25);color:var(--ink,#1c2733);font:inherit}
-dialog.hdx::backdrop{background:rgba(20,32,45,.45)}.hdx h2{margin:0;padding:18px 20px 0;font-size:1.125rem}.hdx .hb{padding:10px 20px 4px;color:var(--ink-2,#445);line-height:1.6}.hdx .hb p{margin:0 0 8px}
-.hdx .ha{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px 18px}.hdx .ha button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line,#dde3ea);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink-2,#445)}
-.hdx .ha button.primary{background:var(--olive-600,#2f5d8a);border-color:var(--olive-600,#2f5d8a);color:#fff}.hdx .ha button.danger{background:#C2483B;border-color:#C2483B;color:#fff}
-.hdx .hw{background:var(--warn-bg,#fdf3d7);color:var(--warn-ink,#7a5a00);border-radius:10px;padding:8px 12px;font-size:.875rem;margin:0 0 8px}
-@media(max-width:520px){.hdx .ha button{flex:1}}`;document.head.appendChild(css);
-  window.hdAsk=(title,html,btns)=>new Promise(res=>{const d=document.createElement('dialog');d.className='hdx';const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    d.innerHTML=`<h2>${E(title)}</h2><div class="hb">${html}</div><div class="ha">${btns.map((b,i)=>`<button type="button" data-i="${i}" class="${b.cls||''}">${E(b.label)}</button>`).join('')}</div>`;
-    document.body.appendChild(d);let done=false;const fin=v=>{if(done)return;done=true;try{d.close()}catch(e){}d.remove();res(v)};
-    d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fin(btns[+b.dataset.i].value));d.addEventListener('click',e=>{if(e.target===d)fin(false)});d.addEventListener('cancel',e=>{e.preventDefault();fin(false)});
-    d.showModal();(d.querySelector('button:not(.danger):not(.primary)')||d.querySelector('button')).focus()});
-  window.hdConfirm=(title,html,label)=>hdAsk(title,html,[{label:'ไม่ลบ',value:false},{label:label||'ลบ',value:true,cls:'danger'}]);
   window.hdNeedAdmin=(what,toastFn)=>{if(hdIsAdmin())return true;(toastFn||(()=>{}))(`${what}ได้เฉพาะบัญชี Admin`,true);return false};
 })();</script>
 <script>/*rsp70*/(()=>{const CFG=[['table.st15',2,1],['table.pay',1,0],['table.perm',1,0],['table.yt',1,0],['#pane-home table.rt',1,0]];

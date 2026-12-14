@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>คิวฟอก</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-dialog.js?v=115"></script><script src="hd-queue.js?v=114"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
@@ -986,9 +986,8 @@ $('#cdX').addEventListener('click',()=>CD.close());CD.addEventListener('click',e
 
 /* ===== state ===== */
 const D={day:REFS,rows:[],round:1,blank:false,manual:false};
-let armed=false;
 function load(day){
-  D.day=day;RT=timesFor(day);(STORE.get(day)||[]).forEach(x=>drApply(x,day));D.rows=(STORE.get(day)||[]).map(x=>({...x}));D.blank=!D.rows.length;D.manual=false;armed=false;
+  D.day=day;RT=timesFor(day);(STORE.get(day)||[]).forEach(x=>drApply(x,day));D.rows=(STORE.get(day)||[]).map(x=>({...x}));D.blank=!D.rows.length;D.manual=false;
   D.round=ROUNDS.find(r=>D.rows.some(x=>x.r===r))||1;
   /*ux90 เปิดรอบที่กำลังฟอกให้เอง (ครั้งละรอบใหม่) ถ้ายังไม่เคยเปิดอะไรเลยก็เปิดรอบแรกที่มีคน*/
   {const n=new Date(),m=n.getHours()*60+n.getMinutes(),live=day===NOWS?ROUNDS.find(k=>RT[k-1]&&m>=RT[k-1][0]&&m<RT[k-1][1]):null,lk=day+'|'+live;
@@ -1000,7 +999,9 @@ function changes(){const o=new Map((STORE.get(D.day)||[]).map(x=>[x.p,x]));let n
   D.rows.forEach(x=>{seen.add(x.p);const y=o.get(x.p);if(!y||FIELDS.some(k=>x[k]!==y[k]))n++});o.forEach((y,p)=>{if(!seen.has(p))n++});return n}
 function isChanged(x){const y=(STORE.get(D.day)||[]).find(z=>z.p===x.p);return !y||FIELDS.some(k=>x[k]!==y[k])}
 const seatsOf=r=>{const used=D.rows.filter(x=>x.r===r).map(x=>x.seat);return Math.max(16,...used)};
-function guard(fn){if(changes()&&!armed){armed=true;toast('ยังไม่ได้บันทึก กดอีกครั้งเพื่อทิ้งการแก้ไข',true);return}armed=false;fn()}
+const saveOk=()=>{saveDay();return !changes()};
+async function guard(fn){if(!changes()||await hdLeave(saveOk))fn()}
+window.hdPage={dirty:()=>changes()>0,save:saveOk};
 
 /* ===== render ===== */
 function nowInfo(){if(D.day!==NOWS)return '';const t=new Date(),m=t.getHours()*60+t.getMinutes(),r=ROUNDS.find(k=>RT[k-1]&&m>=RT[k-1][0]&&m<RT[k-1][1]);return `${hm(m)} · ${isClosed(D.day)?'วันนี้ปิดทำการ':r?`รอบ ${r} กำลังฟอก`:'นอกเวลารอบ'}`}
@@ -1082,20 +1083,20 @@ function renderMv(){const x=mvX,own=D.rows.filter(z=>z!==x),tk=new Map(own.filte
    <p class="mvn">เลือกที่นั่งว่างในรอบ ${mvR}</p><div class="mvs">${Array.from({length:cap},(_,i)=>i+1).map(n=>{const t=tk.get(n),me=x.r===mvR&&x.seat===n;return `<button type="button" data-ms="${n}" ${t||me?'disabled':''} class="${me?'me':''}" aria-label="ที่นั่ง ${n}${t?' มีคนนั่งแล้ว':me?' ที่นั่งปัจจุบัน':' ว่าง'}">${n}</button>`}).join('')}</div>`}
 function mvTo(n){const x=mvX;if(!x||!D.rows.includes(x))return closePop();x.r=mvR;x.seat=n;OPEN.add(mvR);saveOpen();closePop();render();toast(`ย้ายไปรอบ ${x.r} ที่นั่ง ${n} แล้ว · กดบันทึกเพื่อเก็บ`);document.querySelector(`[data-mv="${x.p}"]`)?.focus()}
 async function clearDay(){const n=D.rows.length,day=D.day;if(!n)return;const has=x=>{const r=recOf(x);return !!(r.adm||r.dis||r.wPre!=null||r.wPost!=null)},k=D.rows.filter(has).length;
-  const b=[{label:'ไม่ล้าง',value:0}];if(k&&k<n)b.push({label:`ล้างเฉพาะ ${n-k} คนที่ยังไม่รับ`,value:1});b.push({label:`ล้างทั้ง ${n} คน`,value:2,cls:'danger'});
+  const b=[{label:'ไม่ล้าง',value:0}];if(k&&k<n)b.push({label:`ล้างเฉพาะ ${n-k} คนที่ยังไม่รับ`,value:1,cls:'soft'});b.push({label:`ล้างทั้ง ${n} คน`,value:2,cls:'danger'});
   const v=await hdAsk(`ล้างคิว ${mid(day)}`,`<p>เอาคนไข้ออกจากคิวทั้งหมด ${n} คน</p>${k?`<p class="hw">มี ${k} คนที่รับเข้าฟอกหรือกรอกข้อมูลแล้ว ถ้าล้าง จะไม่ถูกนับในรายงาน</p>`:''}<p>ล้างแล้วต้องกด "บันทึก" ที่แถบล่างถึงจะมีผล</p>`,b);
   if(!v||D.day!==day)return;D.rows=v===1?D.rows.filter(has):[];D.blank=!D.rows.length;D.manual=false;render();toast('ล้างคิวแล้ว · กดบันทึกเพื่อยืนยัน หรือยกเลิกเพื่อเอากลับมา')}
-function copyFrom(src){
+async function copyFrom(src){
   const go=()=>{D.rows=(STORE.get(src)||[]).filter(x=>PTS[x.p].status==='active').map(x=>({...x,doc:PTS[x.p].doc||x.doc,note:''}));D.manual=true;D.round=ROUNDS.find(r=>D.rows.some(x=>x.r===r))||1;closePop();render();toast(`คัดลอกคิวจาก ${short(src)} แล้ว ${D.rows.length} คน · ตรวจแล้วกดบันทึก`)};
-  if(D.rows.length&&!armed){armed=true;toast('คิวในหน้านี้จะถูกแทนที่ กดอีกครั้งเพื่อยืนยัน',true);return}
-  armed=false;go();
+  if(D.rows.length){closePop();if(!(await hdConfirm('แทนที่คิวในหน้านี้?',`<p>คิวที่มีอยู่ ${D.rows.length} คนจะถูกแทนที่ด้วยคิวจาก ${short(src)}</p>`,'แทนที่')))return}
+  go();
 }
 $('#prevDay').addEventListener('click',()=>guard(()=>load(D.day-1)));
 $('#nextDay').addEventListener('click',()=>{if(D.day<MAXS)guard(()=>load(D.day+1))});
 $('#jumpRef').addEventListener('click',()=>guard(()=>load(REFS)));
 $('#dateBtn').addEventListener('click',e=>{if(popAnchor===e.currentTarget){closePop();return}closePop();openCal(e.currentTarget)});
 $('#saveDay').addEventListener('click',saveDay);
-$('#discard').addEventListener('click',()=>{load(D.day);toast('ยกเลิกการแก้ไขแล้ว',true)});
+$('#discard').addEventListener('click',async()=>{if(changes()&&!(await hdDrop()))return;load(D.day);toast('ยกเลิกการแก้ไขแล้ว',true)});
 function saveDay(){
   const n=D.rows.length;if(!changes())return;
   try{saveQueue()}catch(e){toast('บันทึกไม่สำเร็จ คิวยังไม่ถูกเก็บ ลองอีกครั้ง',true);return}
@@ -1290,7 +1291,7 @@ document.addEventListener('keydown',e=>{
   else if(/^[1-4]$/.test(e.key)){const sec=$(`#round-${e.key}`);if(sec){sec.scrollIntoView({behavior:'smooth',block:'start'});sec.querySelector('.q,.addq').focus({preventScroll:true})}}
 });
 let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
-window.addEventListener('beforeunload',e=>{if(changes()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(!window.hdBypass&&changes()){e.preventDefault();e.returnValue=''}});
 
 $('#protoBadge').textContent=`ข้อมูลถึง ${short(REFS)} ${REF.getFullYear()+543}`;
 {const qd=+new URLSearchParams(location.search).get('d');load(qd>0&&qd<=MAXS?qd:STORE.has(NOWS)?NOWS:REFS);
@@ -1514,18 +1515,6 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   /* รายชื่อให้เลือกเป็นผู้บันทึก: แพทย์ (จากหน้านี้) + พยาบาล/ผู้ช่วย (จากหน้าพนักงาน) */
   window.hdPeople=docs=>{const L=J(localStorage,'hdAdmin'),st=((L&&L.staff)||[]).filter(s=>s.active!==false&&s.name);
     return [['แพทย์',(docs||[]).filter(Boolean)],['พยาบาล',st.filter(s=>s.role!=='aide').map(s=>s.name)],['ผู้ช่วย',st.filter(s=>s.role==='aide').map(s=>s.name)]].filter(g=>g[1].length)};
-  const css=document.createElement('style');css.textContent=`dialog.hdx{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(20,40,60,.25);color:var(--ink,#1c2733);font:inherit}
-dialog.hdx::backdrop{background:rgba(20,32,45,.45)}.hdx h2{margin:0;padding:18px 20px 0;font-size:1.125rem}.hdx .hb{padding:10px 20px 4px;color:var(--ink-2,#445);line-height:1.6}.hdx .hb p{margin:0 0 8px}
-.hdx .ha{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px 18px}.hdx .ha button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line,#dde3ea);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink-2,#445)}
-.hdx .ha button.primary{background:var(--olive-600,#2f5d8a);border-color:var(--olive-600,#2f5d8a);color:#fff}.hdx .ha button.danger{background:#C2483B;border-color:#C2483B;color:#fff}
-.hdx .hw{background:var(--warn-bg,#fdf3d7);color:var(--warn-ink,#7a5a00);border-radius:10px;padding:8px 12px;font-size:.875rem;margin:0 0 8px}
-@media(max-width:520px){.hdx .ha button{flex:1}}`;document.head.appendChild(css);
-  window.hdAsk=(title,html,btns)=>new Promise(res=>{const d=document.createElement('dialog');d.className='hdx';const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    d.innerHTML=`<h2>${E(title)}</h2><div class="hb">${html}</div><div class="ha">${btns.map((b,i)=>`<button type="button" data-i="${i}" class="${b.cls||''}">${E(b.label)}</button>`).join('')}</div>`;
-    document.body.appendChild(d);let done=false;const fin=v=>{if(done)return;done=true;try{d.close()}catch(e){}d.remove();res(v)};
-    d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fin(btns[+b.dataset.i].value));d.addEventListener('click',e=>{if(e.target===d)fin(false)});d.addEventListener('cancel',e=>{e.preventDefault();fin(false)});
-    d.showModal();(d.querySelector('button:not(.danger):not(.primary)')||d.querySelector('button')).focus()});
-  window.hdConfirm=(title,html,label)=>hdAsk(title,html,[{label:'ไม่ลบ',value:false},{label:label||'ลบ',value:true,cls:'danger'}]);
   window.hdNeedAdmin=(what,toastFn)=>{if(hdIsAdmin())return true;(toastFn||(()=>{}))(`${what}ได้เฉพาะบัญชี Admin`,true);return false};
 })();</script>
 <script>/*old60 tabs*/(()=>{const B=document.getElementById('bHd'),R=document.getElementById('rStat');if(!B)return;const go=k=>{B.querySelectorAll('[data-ot]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ot===k)));B.querySelectorAll('.opan').forEach(p=>{p.hidden=p.dataset.op!==k})};B.addEventListener('click',e=>{const b=e.target.closest('[data-ot]');if(b)go(b.dataset.ot)});if(R)R.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const el=document.getElementById(b.dataset.jump),pn=el&&el.closest('.opan');if(pn)go(pn.dataset.op)},true)})();</script>

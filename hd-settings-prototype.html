@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ตั้งค่า</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-dialog.js?v=115"></script><script src="hd-queue.js?v=114"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
@@ -774,10 +774,10 @@ function showPane(p){if(!['unit','docs','backup'].includes(p))p='unit';
   $$('.pane').forEach(x=>x.hidden=x.id!=='pane-'+p);
   $$('[data-pane]').forEach(a=>a.dataset.pane===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function route(){const h=location.hash.slice(1);if(/^[A-S]$/.test(h)){const i=U.findIndex(t=>t[0]===h);if(i>=0){ti=i;editing=false;draft=null}showPane('unit')}else showPane(h)}
-addEventListener('hashchange',()=>{if(editing&&!confirmLeave()){history.replaceState(null,'','#unit');return}route();render()});
+addEventListener('hashchange',()=>{if(dirty()){const to=location.hash;history.replaceState(null,'','#unit');confirmLeave().then(ok=>{if(ok){stopEdit();render();location.hash=to}});return}route();render()});
 
 /* ===== ข้อมูลหน่วย ===== */
-let ti=0,editing=false,armed=false,draft=null,GE=null,ERR={},delArm=null;
+let ti=0,editing=false,draft=null,GE=null,ERR={};
 const isList=t=>t[2].some(r=>Array.isArray(r[1]));
 const filled=v=>Array.isArray(v)?v.some(p=>p[1]):!!String(v).trim();
 function stat(t){const n=t[2].length,f=t[2].filter(r=>filled(r[1])).length;return {n,f,miss:n-f}}
@@ -832,7 +832,7 @@ function renderTopic(){
       b=head+`<div class="items">${LI.map(([[n,pairs],i],o)=>`<div class="item"><h4><span class="n">${o+1}</span>${esc((pairs.find(p=>p[1]&&p[1]!=='__hidden__'&&p[1]!=='✓')||['',''])[1])}</h4><dl>${pairs.slice(1).filter(p=>p[1]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${val(v)}</dd>`).join('')||'<dt></dt><dd class="na">ไม่มีรายละเอียดเพิ่ม</dd>'}</dl></div>`).join('')||'<p class="na" style="color:var(--muted)">ยังไม่มีรายการ</p>'}</div>`;
     }else{
       b=head+`<div class="items">${LI.map(([[n,pairs],i],o)=>{const checks=pairs.map((p,j)=>T[j]==='check'?`<label class="chip"><input type="checkbox" data-lc="${i}-${j}" ${p[1]==='✓'?'checked':''}>${esc(p[0])}</label>`:'').join('');
-        return `<div class="item ed"><h4><span style="display:flex;gap:8px;align-items:center"><span class="n">${o+1}</span>รายการที่ ${o+1}</span><button type="button" class="xbtn" data-ldel="${i}" aria-label="ลบรายการที่ ${o+1}" title="${delArm===i?'กดอีกครั้งเพื่อลบ':'ลบรายการ'}" ${delArm===i?'style="background:var(--bad-bg);color:var(--bad-ink)"':''}>${ic(delArm===i?'trash':'x')}</button></h4><div class="flds">${pairs.map(([k,v],j)=>{const ty=T[j],id=`l${i}-${j}`;
+        return `<div class="item ed"><h4><span style="display:flex;gap:8px;align-items:center"><span class="n">${o+1}</span>รายการที่ ${o+1}</span><button type="button" class="xbtn" data-ldel="${i}" aria-label="ลบรายการที่ ${o+1}" title="ลบรายการ">${ic('x')}</button></h4><div class="flds">${pairs.map(([k,v],j)=>{const ty=T[j],id=`l${i}-${j}`;
           if(ty==='check')return '';
           if(ty==='hidden')return `<div class="f" style="font-size:.875rem;color:var(--ink-2)">${esc(k)}<br><span class="hid">${ic('lock')}${v?'ซ่อนไว้':'ไม่เก็บ'}</span></div>`;
           if(ty==='yn')return `<div class="f" style="font-size:.875rem;color:var(--ink-2)">${esc(k)}<div class="chips" style="margin-top:4px">${['มี','ไม่มี'].map(o=>`<label class="chip"><input type="radio" name="${id}" data-li="${i}-${j}" value="${o}" ${v===o?'checked':''}>${o}</label>`).join('')}</div></div>`;
@@ -848,12 +848,13 @@ function renderTopic(){
   $('#ucard').innerHTML=`<header><span class="lt">${t[0]}</span><div style="min-width:0"><h2>${esc(t[1])}</h2><small>${editing?'กำลังแก้ไข':s.miss?`กรอกแล้ว ${s.f}/${s.n}`:'กรอกครบแล้ว'}</small></div>${editing?'':`<button class="btn primary" type="button" id="editBtn">${ic('edit')}แก้ไขหัวข้อนี้</button>`}</header><div class="ubody" id="ubody">${b}</div><div class="ufoot">${editing?`<button class="btn ghost" type="button" id="cancelBtn">ยกเลิก</button><span class="grow"></span><button class="btn primary" type="button" id="saveBtn">${ic('check')}บันทึก</button>${nxt?`<button class="btn" type="button" id="saveNext">บันทึกและถัดไป${ic('right')}</button>`:''}`:`<button class="btn" type="button" id="prevT" ${ti?'':'disabled'}>${ic('left')}<span class="newtxt">${ti?'ก่อนหน้า: '+U[ti-1][0]:'หัวข้อแรก'}</span></button><span class="grow"></span><button class="btn" type="button" id="nextT" ${nxt?'':'disabled'}><span class="newtxt">${nxt?'ถัดไป: '+U[ti+1][0]+'. '+esc(U[ti+1][1]):'หัวข้อสุดท้าย'}</span>${ic('right')}</button>`}</div>`;
 }
 function render(){renderNav();renderTopic()}
-function startEdit(){if(!hdNeedAdmin('แก้ข้อมูลตั้งค่า',toast))return;draft=clone(U[ti][2]);ERR={};delArm=null;if(U[ti][0]==='G')GE=draft.map(r=>parseG(r[1]));editing=true;armed=false;renderTopic();focusFirst()}
-function stopEdit(){editing=false;draft=null;GE=null;ERR={};delArm=null;armed=false}
+function startEdit(){if(!hdNeedAdmin('แก้ข้อมูลตั้งค่า',toast))return;draft=clone(U[ti][2]);ERR={};if(U[ti][0]==='G')GE=draft.map(r=>parseG(r[1]));editing=true;renderTopic();focusFirst()}
+function stopEdit(){editing=false;draft=null;GE=null;ERR={}}
 function focusFirst(){($('#ubody [aria-invalid="true"]')||$('#ubody input:not([type=hidden]),#ubody select,#ubody button'))?.focus()}
 const dirty=()=>editing&&JSON.stringify(draft)!==JSON.stringify(U[ti][2]);
-function confirmLeave(){if(!dirty())return true;if(!armed){armed=true;toast('ยังไม่ได้บันทึก กดอีกครั้งเพื่อทิ้งการแก้ไข',true);return false}armed=false;return true}
-function go(i,focus){if(i<0||i>=U.length||i===ti)return;if(!confirmLeave())return;stopEdit();ti=i;render();if(isPhone())window.scrollTo({top:0});if(focus)$(`.ut[data-t="${i}"]`)?.focus({preventScroll:true})}
+const saveTopic=()=>{save(false);return !editing};
+async function confirmLeave(){return !dirty()||hdLeave(saveTopic)}
+async function go(i,focus){if(i<0||i>=U.length||i===ti)return;if(!(await confirmLeave()))return;stopEdit();ti=i;render();if(isPhone())window.scrollTo({top:0});if(focus)$(`.ut[data-t="${i}"]`)?.focus({preventScroll:true})}
 function syncG(i){draft[i][1]=gStr(GE[i])}
 const kvChk=(k,v,i,t)=>{const ty=ftype(k,(t[2][i]||[k,v])[1]);v=String(v).trim();if(!v)return;
     if(ty==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))ERR['i'+i]='รูปแบบอีเมลไม่ถูกต้อง';
@@ -875,18 +876,19 @@ function save(next){
   if(next&&ti<U.length-1){ti++;render();startEdit()}else render()}
 $('#unav').addEventListener('click',e=>{const b=e.target.closest('.ut');if(b)go(+b.dataset.t)});
 $('#unav').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();go(ti+(e.key==='ArrowDown'?1:-1),true)}});
-$('#usel').addEventListener('change',e=>{if(e.target.id==='uSelect'){const v=+e.target.value;if(!confirmLeave()){e.target.value=ti;return}stopEdit();ti=v;render()}});
+$('#usel').addEventListener('change',async e=>{if(e.target.id==='uSelect'){const v=+e.target.value;e.target.value=ti;if(!(await confirmLeave()))return;stopEdit();ti=v;render()}});
 $('#ucard').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const id=b.id;
   if(id==='editBtn')startEdit();
-  else if(id==='cancelBtn'){stopEdit();renderTopic()}
+  else if(id==='cancelBtn'){const x=()=>{stopEdit();renderTopic()};if(dirty())hdDrop().then(ok=>ok&&x());else x()}
   else if(id==='saveBtn')save(false);else if(id==='saveNext')save(true);
   else if(id==='prevT')go(ti-1);else if(id==='nextT')go(ti+1);
   else if(b.dataset.gadd!=null){const i=+b.dataset.gadd,g=GE[i],last=g.r[g.r.length-1];g.r.push(last?[last[1],Math.min(1410,last[1]+240)]:[360,600]);syncG(i);renderTopic();$(`[data-gs="${i}-${g.r.length-1}-0"]`)?.focus()}
   else if(b.dataset.gdel!=null){const [i,j]=b.dataset.gdel.split('-').map(Number);GE[i].r.splice(j,1);syncG(i);renderTopic();$(`[data-gadd="${i}"]`)?.focus()}
   else if(b.dataset.gcopy!=null){const src=GE[0];if(!src.open||!src.r.length){toast(`${draft[0][0]}ยังไม่ได้ตั้งรอบ`,true);return}GE.forEach((g,i)=>{if(i&&g.open){g.r=clone(src.r);syncG(i)}});renderTopic();toast(`ใช้เวลาของ${draft[0][0]}กับทุกวันที่เปิดแล้ว · กดบันทึกเพื่อยืนยัน`)}
-  else if(b.dataset.ladd!=null){const labels=(draft.find(r=>Array.isArray(r[1]))?.[1]||U[ti][2].find(r=>Array.isArray(r[1]))?.[1]||[]).map(p=>p[0]);draft.push(['#'+(draft.length+1),labels.map(k=>[k,''])]);delArm=null;renderTopic();const n=draft.length-1;$(`[data-li="${n}-0"]`)?.focus()}
-  else if(b.dataset.ldel!=null){const i=+b.dataset.ldel;if(delArm!==i){delArm=i;renderTopic();$(`[data-ldel="${i}"]`)?.focus();toast('กดอีกครั้งเพื่อลบรายการนี้',true);return}draft.splice(i,1);delArm=null;renderTopic()}
+  else if(b.dataset.ladd!=null){const labels=(draft.find(r=>Array.isArray(r[1]))?.[1]||U[ti][2].find(r=>Array.isArray(r[1]))?.[1]||[]).map(p=>p[0]);draft.push(['#'+(draft.length+1),labels.map(k=>[k,''])]);renderTopic();const n=draft.length-1;$(`[data-li="${n}-0"]`)?.focus()}
+  else if(b.dataset.ldel!=null){const i=+b.dataset.ldel;const r=draft[i],o=draft.filter(x=>Array.isArray(x[1])).indexOf(r)+1,n=(r[1].find(p=>String(p[1]).trim())||[])[1]||'';
+    hdConfirm(`ลบรายการที่ ${o}`,`<p>${n?`ลบ <b>${esc(n)}</b>`:'ลบรายการนี้'} ออกจากหัวข้อนี้?</p><p>ลบแล้วต้องกด "บันทึก" ถึงจะมีผล</p>`).then(ok=>{const k=draft?draft.indexOf(r):-1;if(ok&&k>=0){draft.splice(k,1);renderTopic()}})}
 });
 $('#ucard').addEventListener('input',e=>{const el=e.target;if(!editing)return;
   if(el.dataset.i!=null){const i=+el.dataset.i;draft[i][1]=el.dataset.date!=null?isoToBe(el.value):el.value;if(el.dataset.date!=null){const be=$('#be'+i);if(be)be.textContent=draft[i][1]?beNice(draft[i][1]):''}if(ERR['i'+i]){delete ERR['i'+i];el.removeAttribute('aria-invalid');$('#e-i'+i)?.remove()}}
@@ -902,12 +904,12 @@ $('#ucard').addEventListener('change',e=>{const el=e.target;if(!editing)return;
 
 /* ===== แพทย์และยา ===== */
 const drugUse=name=>DATA.T?DATA.T.S.filter(s=>s[6]&&DATA.T.DRUGS[s[6]]===name).length:0;
-let DE=null,RE=null,dArm=null;   /* DE = แพทย์ที่กำลังแก้, RE = ยาที่กำลังแก้ */
+let DE=null,RE=null;   /* DE = แพทย์ที่กำลังแก้, RE = ยาที่กำลังแก้ */
 const dname=d=>`${d[1]} ${d[2]}`.trim();
 function docForm(d){const n=d[0]==='new',used=d[5]||d[6];
   return `<div class="dform" id="docForm"><label class="f">ชื่อ *<input class="uin" id="dF" value="${esc(d[1])}" ${ERR.dF?'aria-invalid="true"':''} autocomplete="off">${ERR.dF?`<small class="ferr">${esc(ERR.dF)}</small>`:''}</label><label class="f">นามสกุล<input class="uin" id="dL" value="${esc(d[2])}" autocomplete="off"></label><label class="f">เลข ว.<input class="uin" id="dW" value="${esc(String(d[3]).replace(/^ว\.?\s*/,''))}" inputmode="numeric" placeholder="เช่น 12345" ${ERR.dW?'aria-invalid="true"':''} autocomplete="off">${ERR.dW?`<small class="ferr">${esc(ERR.dW)}</small>`:''}</label>
   <div class="full"><div class="chips" role="radiogroup" aria-label="สถานะ">${['ใช้งาน','ไม่ใช้งาน'].map(o=>`<label class="chip"><input type="radio" name="dS" value="${o}" ${d[4]===o?'checked':''}>${o}</label>`).join('')}</div></div>
-  <div class="acts">${n?'':used?`<small style="color:var(--muted)">มีประวัติ ${d[5]} คนไข้ · ${fmt(d[6])} ครั้ง ลบไม่ได้</small>`:`<button class="btn danger sm" type="button" id="dDel">${dArm===d[0]?'กดอีกครั้งเพื่อลบ':'ลบ'}</button>`}<span class="grow"></span><button class="btn ghost" type="button" id="dCancel">ยกเลิก</button><button class="btn primary" type="button" id="dSave">${ic('check')}บันทึก</button></div></div>`}
+  <div class="acts">${n?'':used?`<small style="color:var(--muted)">มีประวัติ ${d[5]} คนไข้ · ${fmt(d[6])} ครั้ง ลบไม่ได้</small>`:`<button class="btn danger sm" type="button" id="dDel">ลบ</button>`}<span class="grow"></span><button class="btn ghost" type="button" id="dCancel">ยกเลิก</button><button class="btn primary" type="button" id="dSave">${ic('check')}บันทึก</button></div></div>`}
 function drugForm(r){const n=r[0]==='new',use=n?0:drugUse(r[1]),sc=String(r[2]).split(',').map(s=>s.trim()).filter(Boolean);
   return `<div class="dform" id="drugForm"><label class="f full">ชื่อยา<input class="uin" id="gN" value="${esc(r[1])}" readonly><small style="color:var(--muted)">เพิ่ม แก้ชื่อ หรือปิดใช้ยา ทำที่หน้าสต็อก</small></label>
   <div class="full"><div style="font-size:.875rem;color:var(--ink-2);margin-bottom:4px">ใช้กับสิทธิ์ (ไม่เลือก = ทุกสิทธิ์)</div><div class="chips">${SK.map(k=>`<label class="chip"><input type="checkbox" name="gS" value="${k}" ${sc.includes(k)?'checked':''}>${SCH[k]}</label>`).join('')}</div></div>
@@ -922,16 +924,17 @@ function renderDocs(){
   $('#drugN').textContent=`${G.length} รายการ`;
   $('#drugList').innerHTML=(RE&&RE[0]==='new'?drugForm(RE):'')+(G.map(r=>RE&&RE[0]===r[0]?drugForm(RE):`<div class="lrow ${r[3]==='ไม่ใช้งาน'?'off':''}"><span class="av">${ic('syringe')}</span><span style="min-width:0"><b>${esc(r[1])}${r[3]==='ไม่ใช้งาน'?'<span class="stbad">ไม่ใช้งาน</span>':''}</b><small>ใช้ไปแล้ว ${fmt(drugUse(r[1]))} ครั้ง</small></span><span class="acts2"><span class="rt2">${String(r[2]).split(',').map(s=>s.trim()).filter(Boolean).map(k=>`<span class="badge s-${k}">${SCH[k]||esc(k)}</span>`).join(' ')||'ทุกสิทธิ์'}</span></span></div>`).join('')||(RE?'':'<p style="color:var(--muted)">ยังไม่มีรายการยา</p>'));
 }
-function openDoc(d){if(!hdNeedAdmin('แก้ข้อมูลตั้งค่า',toast))return;if(DE&&!confirmDocLeave())return;ERR={};dArm=null;DE=clone(d);renderDocs();DO=formSnap();$('#dF')?.focus()}
-function openDrug(r){if(!hdNeedAdmin('แก้ข้อมูลตั้งค่า',toast))return;if(RE&&!confirmDocLeave())return;ERR={};dArm=null;RE=clone(r);renderDocs();DO=formSnap();$('#gN')?.focus()}
-let dLeaveArm=false,DO='';const formSnap=()=>[...document.querySelectorAll('.dform input')].map(i=>i.type==='radio'||i.type==='checkbox'?+i.checked:i.value.trim()).join('\u0001');const formDirty=()=>!!(DE||RE)&&formSnap()!==DO;function confirmDocLeave(){if(!formDirty()){DE=RE=null;return true}if(!dLeaveArm){dLeaveArm=true;toast('มีฟอร์มที่ยังไม่บันทึก กดอีกครั้งเพื่อทิ้ง',true);setTimeout(()=>dLeaveArm=false,3000);return false}dLeaveArm=false;DE=RE=null;return true}
+async function openDoc(d){if(!hdNeedAdmin('แก้ข้อมูลตั้งค่า',toast))return;if(DE&&!(await confirmDocLeave()))return;ERR={};DE=clone(d);renderDocs();DO=formSnap();$('#dF')?.focus()}
+async function openDrug(r){if(!hdNeedAdmin('แก้ข้อมูลตั้งค่า',toast))return;if(RE&&!(await confirmDocLeave()))return;ERR={};RE=clone(r);renderDocs();DO=formSnap();$('#gN')?.focus()}
+let DO='';const formSnap=()=>[...document.querySelectorAll('.dform input')].map(i=>i.type==='radio'||i.type==='checkbox'?+i.checked:i.value.trim()).join('\u0001');const formDirty=()=>!!(DE||RE)&&formSnap()!==DO;const saveForms=()=>{if(DE)$('#dSave')?.click();if(RE)$('#gSave')?.click();return !DE&&!RE};
+async function confirmDocLeave(){if(formDirty()&&!(await hdLeave(saveForms)))return false;DE=RE=null;return true}
+window.hdPage={dirty:()=>dirty()||formDirty(),save:()=>(!dirty()||saveTopic())&&(!formDirty()||saveForms())};
 $('#docAdd').addEventListener('click',()=>openDoc(['new','','','','ใช้งาน',0,0]));
 $('#pane-docs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.dedit){openDoc(ST.DOCS.find(d=>d[0]===b.dataset.dedit));return}
   if(b.dataset.gedit){openDrug(ST.DRUGS.find(r=>r[0]===b.dataset.gedit));return}
-  if(b.id==='dCancel'){DE=null;ERR={};renderDocs();return}
-  if(b.id==='gCancel'){RE=null;ERR={};renderDocs();return}
+  if(b.id==='dCancel'||b.id==='gCancel'){const x=()=>{if(b.id==='dCancel')DE=null;else RE=null;ERR={};renderDocs()};if(formDirty())hdDrop().then(ok=>ok&&x());else x();return}
   if(b.id==='dSave'){DE[1]=$('#dF').value.trim();DE[2]=$('#dL').value.trim();const w=$('#dW').value.trim().replace(/^ว\.?\s*/,'');DE[3]=w?'ว.'+w:'';DE[4]=$('input[name=dS]:checked').value;ERR={};
     if(!DE[1])ERR.dF='กรอกชื่อแพทย์';if(w&&!/^\d{3,6}$/.test(w))ERR.dW='เลข ว. เป็นตัวเลข 3–6 หลัก';
     if(!ERR.dF&&ST.DOCS.some(d=>d[0]!==DE[0]&&dname(d)===dname(DE)))ERR.dF='มีแพทย์ชื่อนี้แล้ว';
@@ -943,8 +946,8 @@ $('#pane-docs').addEventListener('click',e=>{
     if(Object.keys(ERR).length){renderDocs();$('#gN').focus();return}
     const isNew=RE[0]==='new';if(isNew){RE[0]=uid();ST.DRUGS.push(RE)}else ST.DRUGS[ST.DRUGS.findIndex(r=>r[0]===RE[0])]=RE;
     const n=RE[1];RE=null;persist();renderDocs();renderBackup();toast(`${isNew?'เพิ่ม':'บันทึก'}ยา ${n} แล้ว`);return}
-  if(b.id==='dDel'){if(dArm!==DE[0]){dArm=DE[0];renderDocs();$('#dDel').focus();return}const n=dname(DE);ST.DOCS=ST.DOCS.filter(d=>d[0]!==DE[0]);DE=null;dArm=null;persist();renderDocs();renderBackup();toast(`ลบแพทย์ ${n} แล้ว`,true);return}
-  if(b.id==='gDel'){if(dArm!==RE[0]){dArm=RE[0];renderDocs();$('#gDel').focus();return}const n=RE[1];ST.DRUGS=ST.DRUGS.filter(r=>r[0]!==RE[0]);RE=null;dArm=null;persist();renderDocs();renderBackup();toast(`ลบยา ${n} แล้ว`,true);return}
+  if(b.id==='dDel'){const n=dname(DE),x=DE;hdConfirm('ลบแพทย์',`<p>ลบ <b>${esc(n)}</b> ออกจากรายชื่อแพทย์?</p><p class="hw">ลบแล้วกู้คืนไม่ได้</p>`,'ลบแพทย์').then(ok=>{if(!ok||DE!==x)return;ST.DOCS=ST.DOCS.filter(d=>d[0]!==DE[0]);DE=null;persist();renderDocs();renderBackup();toast(`ลบแพทย์ ${n} แล้ว`,true)});return}
+  if(b.id==='gDel'){const n=RE[1],x=RE;hdConfirm('ลบยา',`<p>ลบ <b>${esc(n)}</b> ออกจากรายการยา?</p><p class="hw">ลบแล้วกู้คืนไม่ได้</p>`,'ลบยา').then(ok=>{if(!ok||RE!==x)return;ST.DRUGS=ST.DRUGS.filter(r=>r[0]!==RE[0]);RE=null;persist();renderDocs();renderBackup();toast(`ลบยา ${n} แล้ว`,true)});return}
 });
 $('#pane-docs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.dform .uin')){e.preventDefault();($('#dSave')||$('#gSave'))?.click()}});
 
@@ -1045,14 +1048,13 @@ $('#fileIn').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
     $('#restoreBox').innerHTML=`<div class="prev"><b>${esc(f.name)}</b><ul><li>${pending.own?'ไฟล์ตั้งค่าจากหน้านี้':'Backup ของโปรแกรมเดิม'} · ${esc(niceIso(pending.fileDate))}</li><li>ข้อมูลหน่วย ${pending.U.length} หัวข้อ ${n} รายการ</li><li>แพทย์ ${pending.DOCS.length} คน · ยา ${pending.DRUGS.length} รายการ</li>${pending.own?'':`<li>คนไข้ ${fmt(pending.SYS.patients)} · การฟอก ${fmt(pending.SYS.sessions)} ครั้ง (ใช้นับสถิติเท่านั้น)</li>`}</ul><div class="warnbox"><svg class="ic"><use href="#i-warn"/></svg><span>ข้อมูลหน่วย แพทย์ และยาในหน้านี้จะถูกแทนที่ทั้งหมด</span></div><div class="acts"><button class="btn primary" type="button" id="doRestore">${ic('check')}แทนที่ข้อมูล</button><button class="btn ghost" type="button" id="noRestore">ยกเลิก</button></div></div>`;
     $('#doRestore').focus();
   }catch(err){pending=null;$('#restoreBox').innerHTML=`<div class="errbox">อ่านไฟล์ไม่ได้: ${esc(err.message||err)}</div>`}});
-$('#restoreBox').addEventListener('click',e=>{
+$('#restoreBox').addEventListener('click',async e=>{
   if(e.target.closest('#noRestore')){pending=null;$('#restoreBox').innerHTML='';return}
-  if(e.target.closest('#doRestore')&&pending){stopEdit();DE=RE=null;ST={U:pending.U,DOCS:pending.DOCS,DRUGS:pending.DRUGS,SYS:pending.SYS,local:true,restoredFrom:new Date().toISOString()};U=ST.U;ti=Math.min(ti,U.length-1);pending=null;
+  if(e.target.closest('#doRestore')&&pending){const pd=pending;if(!(await hdConfirm('แทนที่ด้วยข้อมูลจากไฟล์นี้?','<p>ข้อมูลหน่วย แพทย์ และยาที่ใช้อยู่ตอนนี้จะถูกแทนที่ทั้งหมด</p>','กู้คืนข้อมูล'))||pending!==pd)return;stopEdit();DE=RE=null;ST={U:pending.U,DOCS:pending.DOCS,DRUGS:pending.DRUGS,SYS:pending.SYS,local:true,restoredFrom:new Date().toISOString()};U=ST.U;ti=Math.min(ti,U.length-1);pending=null;
     persist();$('#restoreBox').innerHTML='';render();renderDocs();renderBackup();toast('กู้คืนข้อมูลตั้งค่าแล้ว · เก็บในเครื่องนี้')}});
-let rArm=false;
-$('#resetLocal').addEventListener('click',()=>{if(!hdNeedAdmin('ล้างข้อมูล',toast))return;if(!rArm){rArm=true;$('#resetLocal').textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{rArm=false;$('#resetLocal').textContent='ล้างการแก้ไข'},4000);return}
-  rArm=false;try{localStorage.removeItem(LS);localStorage.removeItem('hdHours')}catch(e){}
-  stopEdit();DE=RE=null;ST=fresh();U=ST.U;ti=0;$('#localTag').hidden=true;render();renderDocs();renderBackup();$('#resetLocal').textContent='ล้างการแก้ไข';toast('กลับไปใช้ข้อมูลตั้งต้นแล้ว',true)});
+$('#resetLocal').addEventListener('click',async()=>{if(!hdNeedAdmin('ล้างข้อมูล',toast))return;if(!(await hdConfirm('ล้างการแก้ไขทั้งหมด?','<p>ข้อมูลหน่วย เวลาทำการ แพทย์ และยาที่แก้ไว้ในเครื่องนี้จะกลับไปเป็นข้อมูลตั้งต้น</p><p class="hw">ล้างแล้วกู้คืนไม่ได้ ควรดาวน์โหลดข้อมูลสำรองก่อน</p>','ล้างการแก้ไข')))return;
+  try{localStorage.removeItem(LS);localStorage.removeItem('hdHours')}catch(e){}
+  stopEdit();DE=RE=null;ST=fresh();U=ST.U;ti=0;$('#localTag').hidden=true;render();renderDocs();renderBackup();toast('กลับไปใช้ข้อมูลตั้งต้นแล้ว',true)});
 
 /* ===== สำรองข้อมูล ===== */
 function renderBackup(){
@@ -1077,7 +1079,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowDown'){e.preventDefault();go(ti+1)}else if(e.key==='ArrowUp'){e.preventDefault();go(ti-1)}
   else if(e.key.toLowerCase()==='e'||e.key==='ำ'){e.preventDefault();startEdit()}
 });
-window.addEventListener('beforeunload',e=>{if(dirty()||formDirty()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(!window.hdBypass&&(dirty()||formDirty())){e.preventDefault();e.returnValue=''}});
 let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 $('#protoBadge').textContent='เก็บในเครื่องนี้';
 route();render();renderDocs();renderBackup();
@@ -1249,18 +1251,6 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   /* รายชื่อให้เลือกเป็นผู้บันทึก: แพทย์ (จากหน้านี้) + พยาบาล/ผู้ช่วย (จากหน้าพนักงาน) */
   window.hdPeople=docs=>{const L=J(localStorage,'hdAdmin'),st=((L&&L.staff)||[]).filter(s=>s.active!==false&&s.name);
     return [['แพทย์',(docs||[]).filter(Boolean)],['พยาบาล',st.filter(s=>s.role!=='aide').map(s=>s.name)],['ผู้ช่วย',st.filter(s=>s.role==='aide').map(s=>s.name)]].filter(g=>g[1].length)};
-  const css=document.createElement('style');css.textContent=`dialog.hdx{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(20,40,60,.25);color:var(--ink,#1c2733);font:inherit}
-dialog.hdx::backdrop{background:rgba(20,32,45,.45)}.hdx h2{margin:0;padding:18px 20px 0;font-size:1.125rem}.hdx .hb{padding:10px 20px 4px;color:var(--ink-2,#445);line-height:1.6}.hdx .hb p{margin:0 0 8px}
-.hdx .ha{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px 18px}.hdx .ha button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line,#dde3ea);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink-2,#445)}
-.hdx .ha button.primary{background:var(--olive-600,#2f5d8a);border-color:var(--olive-600,#2f5d8a);color:#fff}.hdx .ha button.danger{background:#C2483B;border-color:#C2483B;color:#fff}
-.hdx .hw{background:var(--warn-bg,#fdf3d7);color:var(--warn-ink,#7a5a00);border-radius:10px;padding:8px 12px;font-size:.875rem;margin:0 0 8px}
-@media(max-width:520px){.hdx .ha button{flex:1}}`;document.head.appendChild(css);
-  window.hdAsk=(title,html,btns)=>new Promise(res=>{const d=document.createElement('dialog');d.className='hdx';const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    d.innerHTML=`<h2>${E(title)}</h2><div class="hb">${html}</div><div class="ha">${btns.map((b,i)=>`<button type="button" data-i="${i}" class="${b.cls||''}">${E(b.label)}</button>`).join('')}</div>`;
-    document.body.appendChild(d);let done=false;const fin=v=>{if(done)return;done=true;try{d.close()}catch(e){}d.remove();res(v)};
-    d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fin(btns[+b.dataset.i].value));d.addEventListener('click',e=>{if(e.target===d)fin(false)});d.addEventListener('cancel',e=>{e.preventDefault();fin(false)});
-    d.showModal();(d.querySelector('button:not(.danger):not(.primary)')||d.querySelector('button')).focus()});
-  window.hdConfirm=(title,html,label)=>hdAsk(title,html,[{label:'ไม่ลบ',value:false},{label:label||'ลบ',value:true,cls:'danger'}]);
   window.hdNeedAdmin=(what,toastFn)=>{if(hdIsAdmin())return true;(toastFn||(()=>{}))(`${what}ได้เฉพาะบัญชี Admin`,true);return false};
 })();</script>
 <script>/*rsp70*/(()=>{const CFG=[['table.st15',2,1],['table.pay',1,0],['table.perm',1,0],['table.yt',1,0],['#pane-home table.rt',1,0]];
