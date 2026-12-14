@@ -1,0 +1,68 @@
+/* สไตล์กลางของทุกหน้า โหลดต่อจาก <style> ของหน้า: ความกว้าง · โครงจอมือถือ · ล็อกหน้าหลังตอนมีกล่องเปิด · เมนูเพิ่มเติม · ช่องค้นหา */
+
+/* ความกว้าง: ใช้พื้นที่เกือบเต็มจอ ขอบซ้ายขวาข้างละ 20px */
+@media screen and (min-width:768px){
+  html:not(.embed) main{max-width:1880px!important;padding-left:20px!important;padding-right:20px!important}
+  html .savebar{left:20px!important;right:20px!important;max-width:1840px!important}
+  html .mbar{padding-left:20px;padding-right:20px}
+}
+
+/* ปุ่มลัดคีย์บอร์ดอยู่ในแถบเมนูบน */
+html .mbar .keys{position:relative!important;left:auto!important;bottom:auto!important;flex:none}
+html .mbar .keys>.btn{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;border:0!important;background:none!important;box-shadow:none!important}
+html .mbar .keys>.btn:hover{background:var(--olive-50)!important}
+html .mbar .keys .menu{left:auto!important;right:0!important;top:calc(100% + 8px)!important;bottom:auto!important}
+
+/* มือถือ: หัวจอกับแถบเมนูล่างอยู่กับที่ เลื่อนเฉพาะเนื้อหาตรงกลาง แถบล่างจึงไม่ลอยตามการเลื่อน */
+@media screen and (max-width:767px){
+  html:not(.embed){height:100%;overflow:hidden}
+  html:not(.embed)>body{position:fixed;inset:0;width:100%;display:flex!important;flex-direction:column;overflow:hidden}
+  html:not(.embed)>body>.app{flex:1 1 auto;min-height:0;width:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+  html:not(.embed)>body>.app>header.top{flex:none;height:56px}
+  html:not(.embed)>body>nav.bnav{position:relative;inset:auto;flex:none;width:100%}
+  html:not(.embed) main{padding-bottom:28px!important}
+  html:not(.embed) body:has(.savebar:not([hidden])) main{padding-bottom:110px!important}
+}
+
+/* มีกล่องหรือแผงเปิดอยู่: หน้าหลังเลื่อนไม่ได้ และการเลื่อนในกล่องไม่ทะลุไปหน้าหลัง */
+html:has(dialog[open],.drawer.on,.msheet.on,body.smodal,#calScrim:not([hidden])){overflow:hidden!important}
+html:has(dialog[open],.drawer.on,.msheet.on,body.smodal,#calScrim:not([hidden])) .app{overflow:hidden!important}
+html.embed:has(dialog[open]) .app{overflow:visible!important}
+dialog,dialog *,.drawer,.drawer *,.msheet *,body.smodal #sForm{overscroll-behavior:contain}
+
+/* เมนูเพิ่มเติม (มือถือ) */
+.msheet{position:fixed;inset:0;z-index:300;display:none}
+.msheet.on{display:block}
+.msheet .mss{position:absolute;inset:0;background:rgba(20,32,45,.5);touch-action:none}
+.msheet .msp{position:absolute;left:0;right:0;bottom:0;max-height:86vh;max-height:86dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -6px 28px rgba(20,30,45,.16)}
+.msheet .mh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid var(--line)}
+.msheet .mh b{font-size:1.125rem}
+.msheet .mh button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);display:grid;place-items:center;padding:0}
+.msheet .ic{width:22px;height:22px;flex:none}
+.msheet .ml{padding:10px 12px calc(20px + env(safe-area-inset-bottom))}
+.msheet .mg{padding:6px 0;border-bottom:1px solid var(--line)}.msheet .mg:last-child{border-bottom:0}
+.msheet .mg>b{display:flex;align-items:center;gap:12px;padding:8px 10px 4px;font-size:.9375rem;color:var(--ink-2)}.msheet .mg>b .ic{color:var(--olive)}
+.msheet a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
+.msheet a .ic{color:var(--olive)}
+.msheet .mgs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 0 6px 44px}
+.msheet .mgs a{min-height:44px;font-weight:500;border:1px solid var(--line);justify-content:center;text-align:center;padding:4px 8px;line-height:1.25}
+.msheet a[aria-current]{background:var(--olive-100);border-color:var(--olive);color:var(--olive-700);font-weight:700}
+
+/* ชื่อผู้ใช้บนมือถือ: กดไอคอนแล้วขึ้นชื่อกับปุ่มออกจากระบบ เหมือนจอคอม */
+@media(max-width:767px){
+  header.top .whoall>.wout{display:none!important}
+  header.top .whoall .whoc{width:auto;height:44px;padding:0 8px 0 10px;gap:8px;border-radius:12px;background:var(--olive-50);border:1px solid var(--line);cursor:pointer}
+  header.top .whoall .whoc .ic{width:24px;height:24px}
+  header.top .whoall .whoc::after{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg) translateY(-2px);margin:0 4px 0 0}
+  header.top .whoall .wmenu .wbtn{height:44px;font-size:1rem}
+}
+
+/* ช่องค้นหาชื่อคน (สร้างจาก hd-dialog.js: data-hs) */
+.hs{display:flex;align-items:center;position:relative;width:min(360px,100%);margin:0 0 12px}
+.hs .ic{position:absolute;left:12px;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.hs input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px 0 40px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.hs input:focus{outline:3px solid var(--lime);border-color:var(--olive)}
+.hsn{margin:0 0 12px;padding:14px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.hsn[hidden]{display:none}
+.qhide{display:none!important}
+table.qon tfoot{display:none}
+@media(max-width:767px){.hs{width:100%}}

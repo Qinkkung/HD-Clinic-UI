@@ -42,6 +42,32 @@ dialog.hdx::backdrop,dialog#dlg::backdrop{background:rgba(20,32,45,.5)}
     const t=e.target.closest&&e.target.closest('a[href],.wout,[data-vm]');if(!t)return;
     if(t.matches('a[href]')){if(t.target==='_blank'||t.hasAttribute('download'))return;const u=new URL(t.href,location.href);if(!/^https?:$/.test(u.protocol)||(u.pathname===location.pathname&&u.search===location.search))return}
     if(!p.dirty())return;e.preventDefault();e.stopImmediatePropagation();
-    const sh=t.closest('dialog[open]');if(sh)sh.close();
+    const sh=t.closest('dialog[open]');if(sh)sh.close();const ms=document.querySelector('.msheet.on');if(ms)ms.classList.remove('on');
     hdLeave(p.save).then(ok=>{if(!ok)return;window.hdBypass=true;t.click();setTimeout(()=>{window.hdBypass=false},1500)})},true);
+
+  /* กลับขึ้นบนสุด: มือถือเลื่อนใน .app จอใหญ่เลื่อนทั้งหน้า */
+  window.hdTop=()=>{scrollTo(0,0);const a=document.querySelector('.app');if(a)a.scrollTop=0};
+
+  /* ช่องค้นหาชื่อคน: วาง <div data-hs="ชื่อไม่ซ้ำ" data-ph="คำในช่อง" data-rows="ตัวเลือกแถว"></div> ในหน้า แถวที่ไม่ตรงจะถูกซ่อน
+     แถวใช้ข้อความในแถว หรือ data-find ถ้ามี · หน้าวาดใหม่แล้วคำค้นยังอยู่ */
+  const Q={},norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();let foc=null,pos=0;
+  const runHs=w=>{const q=norm(Q[w.dataset.hs]),L=[...document.querySelectorAll(w.dataset.rows)],T=new Set();let n=0;
+    L.forEach(e=>{const ok=!q||norm(e.dataset.find||e.textContent).includes(q);if(e.classList.contains('qhide')===ok)e.classList.toggle('qhide',!ok);if(ok)n++;const t=e.closest('table');if(t)T.add(t)});
+    T.forEach(t=>{if(t.classList.contains('qon')!==!!q)t.classList.toggle('qon',!!q)});
+    const m=w.nextElementSibling;if(m&&m.classList.contains('hsn')){const h=!(q&&!n);if(m.hidden!==h)m.hidden=h}
+    if(w.__q!==q){w.__q=q;dispatchEvent(new Event('hdsearch'))}};
+  const mountHs=()=>document.querySelectorAll('[data-hs]').forEach(w=>{
+    if(!w.firstChild){const k=w.dataset.hs,ph=w.dataset.ph||'ค้นหาชื่อ';w.classList.add('hs');
+      w.innerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" autocomplete="off" placeholder="${E(ph)}" aria-label="${E(ph)}">`;
+      const m=document.createElement('p');m.className='hsn';m.hidden=true;m.textContent='ไม่พบชื่อที่ค้นหา';w.after(m);
+      const i=w.querySelector('input');i.value=Q[k]||'';
+      i.oninput=()=>{Q[k]=i.value;pos=i.selectionStart;runHs(w)};i.onfocus=()=>{foc=k};i.onblur=()=>{if(i.isConnected&&foc===k)foc=null};
+      i.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'&&i.value){i.value='';i.oninput()}};
+      if(foc===k&&document.activeElement===document.body){i.focus({preventScroll:true});i.setSelectionRange(pos,pos)}}
+    runHs(w)});
+  const startHs=()=>{
+    /* ปุ่มลัดคีย์บอร์ดย้ายเข้าแถบเมนูบน จะได้ไม่ทับเนื้อหาที่กว้างเต็มจอ */
+    const kb=document.querySelector('.keys'),mb=document.querySelector('.mbar');if(kb&&mb)mb.insertBefore(kb,mb.querySelector('.mlinks').nextSibling);
+    mountHs();new MutationObserver(mountHs).observe(document.body,{childList:true,subtree:true})};
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',startHs);else startHs();
 })();

@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แอดมิน</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-dialog.js?v=115"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=116"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html'){/*seed86 เปิดครั้งแรก: สร้างบัญชีตั้งต้นแล้วกลับหน้าเข้าสู่ระบบ ไม่ต้องเห็นหน้านี้*/if(/[?&]seed=1/.test(location.search))document.documentElement.style.visibility='hidden';return}/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
@@ -863,7 +863,15 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 /*tap90 พื้นที่กดอย่างน้อย 44px บนจอสัมผัส (คงขนาดไอคอนเดิม)*/@media(max-width:1023px){.pback{width:44px!important;height:44px!important;min-width:44px!important}.wbtn.wout{min-height:44px!important}.whoc{min-width:44px!important;min-height:44px!important;justify-content:center}.fold{position:relative!important}.fold::after{content:'';position:absolute;inset:-6px}}
 /*tap91 เมนูแท็บเล็ต ปุ่มคำอธิบายกราฟ 44px และกันจอเลื่อนข้าง*/@media(max-width:1023px){html{overflow-x:clip}.mlinks a{height:44px}.lgb{min-height:44px;padding:2px 8px!important}}
 /*fix101*/.dfr{width:calc(100% + 20px)!important;margin:-2px -10px 0!important;min-height:0!important;max-width:none}.rost>.lvkey{display:flex!important;width:auto!important}
+/*pkg116*/.pcur{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}.pcn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.pcn small{flex:1 0 100%;color:var(--muted);font-size:.875rem}.pcn>b{font-size:1.5rem;line-height:1.3}.pcp{margin:0;grid-column:1/-1;color:var(--ink-2)}
+.pst{font-size:.875rem;font-weight:700;border-radius:99px;padding:3px 12px;background:var(--olive-100);color:var(--olive-700)}.pst.on{background:#E3F4EA;color:#2E6B4A}.pst.end{background:#FDF0EE;color:#A33A2B}
+.pcur dl{grid-column:1/-1;grid-row:2;margin:0;display:flex;flex-wrap:wrap;gap:10px 36px}.pcur dt{color:var(--muted);font-size:.875rem}.pcur dd{margin:0;font-weight:700}.pact2{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.pcur+.pmeters{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.phd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}.phd h2{margin:0!important;display:flex;align-items:center;gap:8px}.pcy{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--olive-50);border-radius:12px}.pcy button{height:40px;padding:0 20px;border:0;border-radius:9px;background:none;font:inherit;font-weight:700;color:var(--ink-2);cursor:pointer}.pcy button[aria-checked="true"]{background:#fff;color:var(--olive);box-shadow:0 1px 2px rgba(31,41,51,.14)}.pcy button:focus-visible{outline:3px solid var(--lime)}
+.tier.on{border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}.tier .btn{justify-content:center;width:100%;margin-top:8px}
+@media(max-width:767px){.pcur{grid-template-columns:1fr}.pcur dl{grid-row:auto;gap:8px 24px}.pact2{justify-content:stretch}.pact2 .btn{flex:1 1 100%;justify-content:center}.pcy{width:100%}}
 </style>
+<link rel="stylesheet" href="hd-base.css?v=116">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1147,10 +1155,11 @@ function renderRoster(){
       return `<tr class="${lv?'onlv':''}${role==='aide'&&L[0]===s?' gs':''}"><th class="nm"><span class="nmw"><b>${esc(s.name)}</b><small>${s.empType==='FT'?'ประจำ':'พาร์ทไทม์'}${lv?` · <span class="lvt">${esc(ln)}</span>`:''}</small></span></th>${RS.map(r=>{const rr=rRound(day,r),on=rr&&rr[key].includes(s.id);
         return `<td><label class="tcell${ptsIn(day,r)?'':' z'}"><input type="checkbox" data-r="${r}" data-k="${key}" data-s="${s.id}"${on?' checked':''} aria-label="${esc(s.name)} รอบ ${r}"><span>${ic('check')}</span></label></td>`}).join('')}
         <td><select class="lvsel" data-leave="${s.id}" aria-label="การลา ${esc(s.name)}" title="${esc(ln||'ไม่ลา')}"><option value="">–</option>${lvc.map(l=>`<option value="${esc(l.code)}"${l.code===lv?' selected':''}>${esc(l.code)}</option>`).join('')}</select></td></tr>`}).join('')}).join('');
-  h+=`<section class="card nofold rost"><div class="rtw"><table class="rtab"><thead><tr><th class="nm">พนักงาน</th>${RS.map(r=>`<th class="${ptsIn(day,r)?'':'z'}">รอบ ${r}</th>`).join('')}<th>ลา</th></tr></thead>
+  h+=`<section class="card nofold rost"><div data-hs="roster" data-ph="ค้นหาชื่อพนักงาน" data-rows="#pane-roster .rtab tbody tr"></div><div class="rtw"><table class="rtab"><thead><tr><th class="nm">พนักงาน</th>${RS.map(r=>`<th class="${ptsIn(day,r)?'':'z'}">รอบ ${r}</th>`).join('')}<th>ลา</th></tr></thead>
     <tbody>${rows||`<tr><td colspan="6" class="empty">ยังไม่มีพนักงาน <a href="#staff">เพิ่มพนักงาน</a></td></tr>`}</tbody></table></div>
     <p class="lvkey">${ic('info')}<span>กดช่องเพื่อลงเวร บันทึกทันที · ลา: ${lvc.map(l=>`<b>${esc(l.code)}</b> ${esc(l.name.replace(/\s*\(.*\)$/,''))}`).join(' · ')} · เฉพาะพนักงานประจำได้เคสชดเชย</span></p></section>`;
   $('#pane-roster').innerHTML=h;
+  /*role116 พนักงานดูเวรได้อย่างเดียว*/const vo=!isAdm(auth());$('#pane-roster').classList.toggle('ro',vo);if(vo){$$('#pane-roster .rtab input,#pane-roster .rtab select').forEach(e=>e.disabled=true);$$('#pane-roster [data-po],#dCopy,#dExtra').forEach(e=>e.remove());const k=$('#pane-roster .lvkey span');if(k)k.innerHTML=k.innerHTML.replace('กดช่องเพื่อลงเวร บันทึกทันที','ดูได้อย่างเดียว Admin เป็นผู้จัดเวร')}
   const go=d=>{day=d;renderRoster()};
   $('#dPrev').onclick=()=>go(addDay(day,-1));$('#dNext').onclick=()=>go(addDay(day,1));$('#dToday').onclick=()=>go(today());
   $('#dPick').onclick=e=>openCal(e.currentTarget,day,go);
@@ -1163,6 +1172,7 @@ function renderRoster(){
     const ok=await modal(`จำนวนคนไข้ รอบ ${r}`,`<p class="muted">จากบันทึกการฟอก: ${base} คน ใช้กรณีบันทึกการฟอกยังไม่ครบ</p><div class="stepper" data-min="0" data-max="20" data-step="1"><button type="button" data-st="-1" aria-label="ลด">${ic('minus')}</button><output id="poV">${cur}</output><button type="button" data-st="1" aria-label="เพิ่ม">${ic('plus')}</button><span class="u">คน</span></div>`,
       [{label:'ใช้ตามบันทึก',value:'reset'},{label:'ยกเลิก',value:false},{label:'บันทึก',value:true,cls:'primary'}]);
     if(!ok)return;const x=rRound(day,r,true);x.po=ok==='reset'?'':+$('#poV').textContent;if(x.po===base)x.po='';cleanDay(day);save();renderRoster();toast('บันทึกจำนวนคนไข้แล้ว')});
+  if(vo)return;
   if($('#dExtra'))$('#dExtra').onclick=()=>{extraR=extraR===day?null:day;renderRoster()};
   $('#dCopy').onclick=async()=>{let d=addDay(day,-1),k=0;while(!A.roster[d]&&k<60){d=addDay(d,-1);k++}
     if(!A.roster[d])return toast('ไม่พบเวรใน 60 วันก่อนหน้า',1);
@@ -1221,10 +1231,10 @@ function renderPay(){
   if(chk.length)h+=`<section class="card chk"><h2>${ic('warn')}ตรวจก่อนจ่าย <span class="note">${chk.length} เรื่อง</span></h2><ul>${chk.slice(0,12).map(c=>`<li>${c}</li>`).join('')}</ul></section>`;
   h+=`<section class="card" id="payT"><h2 data-fk="สรุปค่าแรง">${ic('wallet')}สรุปค่าแรง ${mNice(pm)} <span class="note">กดชื่อเพื่อดูรายวัน</span></h2>`;
   if(!rows.length)h+=`<div class="empty">ยังไม่มีเวรในเดือนนี้<br><a href="#roster">ไปลงเวร</a></div>`;
-  else{h+=`<div class="tblwrap"><table class="at pay"><colgroup><col class="cn"><col span="9"></colgroup><thead><tr><th>ชื่อ</th><th>ประเภท</th><th class="n">วันทำงาน</th><th class="n">รวมเคส</th><th class="n">บาท/เคส</th><th class="n">ค่าเคส</th><th class="n">เงินเดือน</th><th class="n">หัก</th><th class="n">ปรับ</th><th class="n">สุทธิ</th></tr></thead><tbody>`;
+  else{h+=`<div data-hs="pay" data-ph="ค้นหาชื่อพนักงาน" data-rows="#payT table.pay tbody tr"></div><div class="tblwrap"><table class="at pay"><colgroup><col class="cn"><col span="9"></colgroup><thead><tr><th>ชื่อ</th><th>ประเภท</th><th class="n">วันทำงาน</th><th class="n">รวมเคส</th><th class="n">บาท/เคส</th><th class="n">ค่าเคส</th><th class="n">เงินเดือน</th><th class="n">หัก</th><th class="n">ปรับ</th><th class="n">สุทธิ</th></tr></thead><tbody>`;
     for(const r of rows){const o=openRow===r.st.id;
-      h+=`<tr class="pr${o?' on':''}" data-row="${r.st.id}" tabindex="0" aria-expanded="${o}"><td><b>${esc(r.name)}</b><small>${esc(r.level)}</small></td><td>${r.empType==='FT'?'ประจำ':'พาร์ทไทม์'}</td><td class="n">${r.work}</td><td class="n"><b>${fmtN(r.total)}</b>${r.empType==='FT'&&r.quota?`<small>เกินโควตา ${fmtN(r.payCases)}</small>`:''}</td><td class="n${r.rate?'':' bad'}">${fmt(r.rate)}</td><td class="n">${fmtB(r.casePay)}</td><td class="n">${r.empType==='FT'?(r.base?fmtB(r.base):'<span class="bad">ยังไม่ใส่</span>'):'–'}</td><td class="n" title="${esc(r.dedName)}">${fmtB(r.ded)}</td><td class="n">${r.adjSum?fmtB(r.adjSum):'–'}</td><td class="n"><b>${fmtB(r.net)}</b></td></tr>`;
-      if(o)h+=`<tr class="det"><td colspan="10">${dayDetail(r)}</td></tr>`}
+      h+=`<tr class="pr${o?' on':''}" data-find="${esc(r.name)}" data-row="${r.st.id}" tabindex="0" aria-expanded="${o}"><td><b>${esc(r.name)}</b><small>${esc(r.level)}</small></td><td>${r.empType==='FT'?'ประจำ':'พาร์ทไทม์'}</td><td class="n">${r.work}</td><td class="n"><b>${fmtN(r.total)}</b>${r.empType==='FT'&&r.quota?`<small>เกินโควตา ${fmtN(r.payCases)}</small>`:''}</td><td class="n${r.rate?'':' bad'}">${fmt(r.rate)}</td><td class="n">${fmtB(r.casePay)}</td><td class="n">${r.empType==='FT'?(r.base?fmtB(r.base):'<span class="bad">ยังไม่ใส่</span>'):'–'}</td><td class="n" title="${esc(r.dedName)}">${fmtB(r.ded)}</td><td class="n">${r.adjSum?fmtB(r.adjSum):'–'}</td><td class="n"><b>${fmtB(r.net)}</b></td></tr>`;
+      if(o)h+=`<tr class="det" data-find="${esc(r.name)}"><td colspan="10">${dayDetail(r)}</td></tr>`}
     h+=`</tbody><tfoot><tr><td colspan="3">รวม</td><td class="n">${fmtN(cases)}</td><td></td><td class="n">${fmtB(rows.reduce((a,r)=>a+r.casePay,0))}</td><td class="n">${fmtB(rows.reduce((a,r)=>a+r.base,0))}</td><td class="n">${fmtB(rows.reduce((a,r)=>a+r.ded,0))}</td><td class="n">${fmtB(rows.reduce((a,r)=>a+r.adjSum,0))}</td><td class="n">${fmtB(net)}</td></tr></tfoot></table></div>`}
   h+=`</section>`;
   {const S=A.set,lv=S.leave.map(l=>`${esc(l.code)} ${fmtN(+l.cases||0)}`).join(' · ');
@@ -1398,11 +1408,11 @@ function renderUsers(){
   const me=auth(),god=me.role==='god',U=A.users.find(x=>x.id===me.id);
   const when=s=>{if(!s)return 'ยังไม่เคยเข้า';const d=new Date(s);return `เข้าล่าสุด ${dNice(iso(d))} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
   $('#pane-users').innerHTML=`<section class="card"><h2>${ic('shield')}ผู้ใช้ระบบ <span class="note">${god?'God Admin เพิ่ม Admin และพนักงานได้':'Admin เพิ่มและแก้ไขบัญชีพนักงานได้'}</span></h2>
-    ${A.users.map(u=>`<div class="lrow urow${u.active===false?' off':''}"><span class="av">${ic(u.role==='god'?'shield':'user')}</span><span><b>${esc(u.user)}${u.id===me.id?' <small class="you">คุณ</small>':''}</b><small><span class="rp ${u.role}">${ROLE_U[u.role]}</span> · ${u.active===false?'ปิดใช้งาน':when(u.lastLogin)}${u.mustChange?' · ต้องตั้งรหัสใหม่':''}</small></span>
+    <div data-hs="users" data-ph="ค้นหาชื่อผู้ใช้" data-rows="#pane-users .urow"></div>${A.users.map(u=>`<div class="lrow urow${u.active===false?' off':''}"><span class="av">${ic(u.role==='god'?'shield':'user')}</span><span><b>${esc(u.user)}${u.id===me.id?' <small class="you">คุณ</small>':''}</b><small><span class="rp ${u.role}">${ROLE_U[u.role]}</span> · ${u.active===false?'ปิดใช้งาน':when(u.lastLogin)}${u.mustChange?' · ต้องตั้งรหัสใหม่':''}</small></span>
       <span class="acts2">${u.id===me.id?`<button class="btn sm" type="button" data-own>${ic('lock')}เปลี่ยนรหัสผ่าน</button>`:(god&&u.role!=='god')||u.role==='staff'?`<button class="btn sm" type="button" data-reset="${u.id}">ตั้งรหัสใหม่</button><button class="btn sm" type="button" data-tog="${u.id}">${u.active===false?'เปิดใช้งาน':'ปิดใช้งาน'}</button><button class="btn icon ghost sm" type="button" data-udel="${u.id}" aria-label="ลบ ${esc(u.user)}">${ic('trash')}</button>`:''}</span></div>`).join('')}
     <div class="acts uadd"><button class="btn" type="button" id="uStaff">${ic('plus')}เพิ่มพนักงาน</button>${god?`<button class="btn" type="button" id="uAdd">${ic('plus')}เพิ่ม Admin</button>`:''}</div></section>
     <section class="card"><h2>${ic('info')}สิทธิ์การใช้งาน</h2><div class="tblwrap"><table class="at perm"><thead><tr><th>เมนู</th><th>พนักงาน</th><th>Admin</th><th>God Admin</th></tr></thead><tbody>
-    ${[['ลงเวร','y','y','y'],['ค่าแรง · ค่าตอบแทนแพทย์','n','y','y'],['พนักงาน · ตั้งค่าค่าแรง','n','y','y'],['สต็อก: ดู สแกน รับเข้า ตัดยอด','y','y','y'],['สต็อก: ตรวจนับ ตั้งยอด เพิ่ม/ตั้งค่ารายการ ผูกบาร์โค้ด','n','y','y'],['เพิ่ม/ปิดบัญชีพนักงาน','n','y','y'],['เพิ่ม/ปิด Admin','n','n','y'],['บันทึกการฟอก · เวชระเบียน · ใบส่งตัว · ตัวชี้วัด','y','y','y'],['ภาพรวม · ตรวจเบิก · รายงาน · ตั้งค่า','n','y','y'],['สต็อก: สั่งซื้อ','n','y','y'],['ลบคนไข้ · ลบบันทึกตัวชี้วัด','n','y','y'],['แก้ข้อมูลหน่วย แพทย์ ยา · กู้คืน/ล้างข้อมูล','n','y','y']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v==='y'?`<span class="yn y">${ic('check')}ได้</span>`:'<span class="yn n">ไม่ได้</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${[['บันทึกการฟอก · เวชระเบียน · ตัวชี้วัด','y','y','y'],['ตรวจเบิก · รายงาน','y','y','y'],['สต็อกและสั่งซื้อ','y','y','y'],['ข้อมูลหน่วย · แพทย์และยา · สำรองข้อมูล','y','y','y'],['ดูตารางเวร','y','y','y'],['จัดเวร · พนักงาน · ค่าแรง · ค่าแพทย์','n','y','y'],['ผู้ใช้ · ตั้งค่าค่าแรง · แพ็คเกจ','n','y','y'],['ลบคนไข้ · ลบบันทึกตัวชี้วัด · กู้คืนหรือล้างข้อมูล','n','y','y'],['เพิ่มหรือปิดบัญชี Admin','n','n','y']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v==='y'?`<span class="yn y">${ic('check')}ได้</span>`:'<span class="yn n">ไม่ได้</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="pnote">${ic('clock')}ออกจากระบบเองเมื่อไม่ได้ใช้งาน 30 นาที หรือเมื่อปิดแท็บ</p></section>`;
   $('[data-own]').onclick=()=>changePw(U,false);
   $$('#pane-users [data-reset]').forEach(b=>b.onclick=async()=>{const u=A.users.find(x=>x.id===b.dataset.reset);await setPwFor(u)});
@@ -1427,52 +1437,61 @@ async function setPwFor(u,role){role=role||'admin';
 /* ---------- ค่าตอบแทนแพทย์: ใช้หน้าคำนวณเดียวกับรายงาน ฝังไว้ในแอดมิน ---------- */
 function renderDf(){const p=$('#pane-df');if(!p.querySelector('iframe'))p.innerHTML=`<iframe class="dfr" scrolling="no" src="hd-report-prototype.html?embed=1#df" title="ค่าตอบแทนแพทย์"></iframe>`}
 window.addEventListener('message',e=>{const f=$('#pane-df iframe');if(f&&e.source===f.contentWindow&&e.data&&e.data.hdH)f.style.height=e.data.hdH+'px'});
-/* ---------- แพ็คเกจ (ร่าง ยังไม่ผูกกับการเก็บเงินจริง) ---------- */
+/* ---------- แพ็คเกจ (หน่วยเลือกและต่ออายุเอง เก็บใน A.pkg.sub ประวัติใน A.pkg.log · ยังไม่ผูกกับการชำระเงิน) ---------- */
 const PKG0={freeYears:2,freeCases:30000,start:DATA.RANGE[0],tiers:[
   {id:'t1',name:'เริ่มต้น',cases:300,price:'',feats:'คิวฟอก · คนไข้ · รายงาน · สำรองข้อมูล'},
   {id:'t2',name:'มาตรฐาน',cases:800,price:'',feats:'ทุกอย่างในเริ่มต้น · สต็อกยาและเวชภัณฑ์ · ค่าแรง · ค่าแพทย์ · ส่งออก Excel'},
   {id:'t3',name:'เต็มรูปแบบ',cases:0,price:'',feats:'ทุกอย่างในมาตรฐาน · ไม่จำกัดเคส · ผู้ใช้แอดมินหลายคน'}]};
 if(!A.pkg){A.pkg=clone(PKG0)}
 function casesUsed(){const P=A.pkg,end=today();let n=0,d=P.start,days=0;while(d<=end){for(const r of [1,2,3,4])n+=ptsIn(d,r);days++;d=addDay(d,1)}return {n,days}}
-function renderPkg(){
-  const me=auth(),god=me.role==='god',P=A.pkg,{n,days}=casesUsed();
+/* สถานะแพ็คเกจ: ช่วงใช้ฟรี → แพ็คเกจที่เลือกเริ่มวันถัดจากวันหมดฟรี → ต่ออายุเองทุกงวด หรือหมดอายุถ้าปิดต่ออายุอัตโนมัติ */
+let pkCyc='m';
+const addMon=(d,n)=>{const x=toD(d),k=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+n);x.setDate(Math.min(k,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return iso(x)};
+const cycN=c=>c==='y'?12:1,cycT=c=>c==='y'?'รายปี':'รายเดือน';
+function pkgState(){const P=A.pkg,{n,days}=casesUsed(),t=today();
   const endY=(()=>{const d=toD(P.start);d.setFullYear(d.getFullYear()+P.freeYears);return iso(d)})();
-  const perDay=days?n/days:0,left=Math.max(0,P.freeCases-n),endC=perDay?addDay(today(),Math.ceil(left/perDay)):null;
-  const first=endC&&endC<endY?'c':'y',endF=first==='c'?endC:endY;
-  const pY=Math.min(100,Math.round((days/((toD(endY)-toD(P.start))/864e5))*100)),pC=Math.min(100,Math.round(n/P.freeCases*100));
-  const perM=Math.round(perDay*30.4);
-  let h=`<p class="pnote">${ic('info')}ตัวเลขนับจากบันทึกการฟอก${god?'':' · แก้ไขได้เฉพาะ God Admin'}</p>
-  <section class="card pkgfree"><h2>${ic('check')}ช่วงใช้ฟรี <span class="note">หมดเมื่อถึงข้อใดข้อหนึ่งก่อน</span></h2>
-    <div class="pmeters">
-      <div class="pm"><div class="pmh"><span>${ic('cal')}ระยะเวลา</span><b>${fmt(days)} / ${fmt(Math.round((toD(endY)-toD(P.start))/864e5))} วัน</b></div><div class="bar"><i style="width:${pY}%"></i></div><small>เริ่ม ${dNice(P.start)} · ครบ ${P.freeYears} ปี ${dNice(endY)}</small></div>
-      <div class="pm"><div class="pmh"><span>${ic('drop')}จำนวนเคส</span><b>${fmt(n)} / ${fmt(P.freeCases)} เคส</b></div><div class="bar"><i style="width:${pC}%"></i></div><small>เหลือ ${fmt(left)} เคส · เฉลี่ย ${fmt(perM)} เคส/เดือน${endC?` · คาดว่าครบ ${dNice(endC)}`:''}</small></div>
-    </div>
-    <p class="pend">${ic('clock')}ใช้ฟรีถึงประมาณ <b>${dNice(endF)}</b> <span class="muted">(${first==='y'?`ครบ ${P.freeYears} ปีก่อนครบ ${fmt(P.freeCases)} เคส`:`ครบ ${fmt(P.freeCases)} เคสก่อนครบ ${P.freeYears} ปี`})</span></p>
-    ${god?`<div class="pset"><label class="f">ฟรีกี่ปี<select id="pkY">${[1,2].map(y=>`<option value="${y}"${y===P.freeYears?' selected':''}>${y} ปี</option>`).join('')}</select></label>
-      <label class="f">ฟรีกี่เคส<select id="pkC">${[10000,20000,30000,40000,50000].map(c=>`<option value="${c}"${c===P.freeCases?' selected':''}>${fmt(c)} เคส</option>`).join('')}</select></label>
-      <label class="f">เริ่มนับวันที่<button class="btn datebtn" type="button" id="pkS">${ic('cal')}${dNice(P.start)}</button></label></div>`:''}
-  </section>
-  <section class="card"><h2>${ic('wallet')}แพ็คเกจหลังหมดช่วงฟรี <span class="note">ร่าง · ราคายังไม่กำหนด</span></h2>
-    <div class="tiers">${P.tiers.map((t,i)=>{
-      return `<div class="tier"><h3>${esc(t.name)}</h3>
-      <p class="tq">${t.cases?`ถึง <b>${fmt(t.cases)}</b> เคส/เดือน`:'<b>ไม่จำกัด</b>เคส'}</p>
-      <p class="tp">${t.price?`<b>${fmt(t.price)}</b> บาท/เดือน`:'<span class="muted">ยังไม่กำหนดราคา</span>'}</p>
+  const perDay=days?n/days:0,left=Math.max(0,P.freeCases-n),endC=perDay?addDay(t,Math.ceil(left/perDay)):null;
+  const freeEnd=endC&&endC<endY?endC:endY,s=P.sub;let ch=false;
+  if(s&&s.auto&&s.from<=t)while(s.to<=t){s.to=addMon(s.to,cycN(s.cyc));ch=true}
+  if(ch)save();
+  const free=freeEnd>t&&left>0,st=s?(s.from>t?'wait':s.to>t?'on':'end'):free?'free':'none';
+  return {P,n,days,endY,endC,left,perDay,freeEnd,free,s,st,t}}
+function renderPkg(){
+  const K=pkgState(),{P,n,days,endY,endC,left,perDay,freeEnd,s,st}=K,T=id=>P.tiers.find(x=>x.id===id)||P.tiers[0];
+  const tot=Math.round((toD(endY)-toD(P.start))/864e5),pY=Math.min(100,Math.round(days/tot*100)),pC=Math.min(100,Math.round(n/P.freeCases*100));
+  const money=(t,c)=>t.price?`<b>${fmt(t.price*cycN(c))}</b> บาท/${c==='y'?'ปี':'เดือน'}`:'<span class="muted">ยังไม่กำหนดราคา</span>';
+  const cur=s?T(s.tier):null;
+  const head=s?`<div class="pcur"><div class="pcn"><small>แพ็คเกจของหน่วย</small><b>${esc(cur.name)}</b><span class="pst ${st}">${{wait:'รอเริ่ม',on:'ใช้งานอยู่',end:'หมดอายุแล้ว'}[st]}</span></div>
+      <dl><div><dt>รอบชำระ</dt><dd>${cycT(s.cyc)}</dd></div><div><dt>${st==='wait'?'เริ่มใช้':'เริ่มงวดแรก'}</dt><dd>${dNice(s.from)}</dd></div><div><dt>${st==='end'?'หมดอายุเมื่อ':s.auto?'ต่ออายุครั้งถัดไป':'ใช้ได้ถึง'}</dt><dd>${dNice(s.to)}</dd></div></dl>
+      <div class="pact2"><button class="btn primary" type="button" id="pkRenew">${ic('restore')}ต่ออายุ</button>${st==='end'?'':`<button class="btn" type="button" id="pkAuto">${s.auto?'ปิดต่ออายุอัตโนมัติ':'เปิดต่ออายุอัตโนมัติ'}</button>`}${st==='wait'?`<button class="btn" type="button" id="pkDrop">ยกเลิกแพ็คเกจ</button>`:''}</div></div>`
+    :`<div class="pcur"><div class="pcn"><small>แพ็คเกจของหน่วย</small><b>${st==='free'?'ใช้ฟรี':'ยังไม่มีแพ็คเกจ'}</b><span class="pst ${st==='free'?'on':'end'}">${st==='free'?'ใช้งานอยู่':'ครบช่วงใช้ฟรีแล้ว'}</span></div>
+      <p class="pcp">${st==='free'?`ใช้ฟรีถึงประมาณ <b>${dNice(freeEnd)}</b> เลือกแพ็คเกจไว้ก่อนได้ จะเริ่มหลังหมดช่วงฟรี`:'เลือกแพ็คเกจด้านล่างเพื่อใช้งานต่อ'}</p></div>`;
+  $('#pane-pkg').innerHTML=`<section class="card">${head}
+    ${K.free?`<div class="pmeters">
+      <div class="pm"><div class="pmh"><span>${ic('cal')}ช่วงใช้ฟรี</span><b>${fmt(days)} / ${fmt(tot)} วัน</b></div><div class="bar"><i style="width:${pY}%"></i></div><small>เริ่ม ${dNice(P.start)} · ครบ ${P.freeYears} ปี ${dNice(endY)}</small></div>
+      <div class="pm"><div class="pmh"><span>${ic('drop')}เคสที่ใช้ฟรี</span><b>${fmt(n)} / ${fmt(P.freeCases)} เคส</b></div><div class="bar"><i style="width:${pC}%"></i></div><small>เหลือ ${fmt(left)} เคส · เฉลี่ย ${fmt(Math.round(perDay*30.4))} เคส/เดือน${endC?` · คาดว่าครบ ${dNice(endC)}`:''}</small></div>
+    </div>`:''}</section>
+  <section class="card"><div class="phd"><h2>${ic('wallet')}เลือกแพ็คเกจ</h2><div class="pcy" role="radiogroup" aria-label="รอบชำระ">${['m','y'].map(c=>`<button type="button" role="radio" data-cyc="${c}" aria-checked="${pkCyc===c}">${cycT(c)}</button>`).join('')}</div></div>
+    <div class="tiers">${P.tiers.map(t=>{const me=s&&s.tier===t.id&&s.cyc===pkCyc&&st!=='end';
+      return `<div class="tier${me?' on':''}"><h3>${esc(t.name)}</h3>
+      <p class="tq">${t.cases?`ถึง <b>${fmt(t.cases)}</b> เคส/เดือน`:'<b>ไม่จำกัด</b>เคส'}</p><p class="tp">${money(t,pkCyc)}</p>
       <ul>${t.feats.split('·').map(f=>f.trim()).filter(Boolean).map(f=>`<li>${ic('check')}${esc(f)}</li>`).join('')}</ul>
-      ${god?`<button class="btn sm wide" type="button" data-tier="${i}">${ic('edit')}แก้ไข</button>`:''}</div>`}).join('')}</div>
-  </section>`;
-  $('#pane-pkg').innerHTML=h;
-  if(!god)return;
-  const done=()=>{save();renderPkg();toast('บันทึกแล้ว')};
-  $('#pkY').onchange=e=>{P.freeYears=+e.target.value;done()};
-  $('#pkC').onchange=e=>{P.freeCases=+e.target.value;done()};
-  $('#pkS').onclick=e=>openCal(e.currentTarget,P.start,d=>{P.start=d;done()});
-  $$('#pane-pkg [data-tier]').forEach(b=>b.onclick=async()=>{const t=P.tiers[+b.dataset.tier];
-    const ok=await modal('แก้ไขแพ็คเกจ',`<label class="f">ชื่อ<input id="tN" value="${esc(t.name)}"></label>
-      <label class="f">เคสต่อเดือน<select id="tC">${[100,200,300,400,500,600,800,1000,1500,2000,0].map(c=>`<option value="${c}"${c===t.cases?' selected':''}>${c?fmt(c)+' เคส':'ไม่จำกัด'}</option>`).join('')}</select></label>
-      <label class="f">ราคา (บาท/เดือน)<input id="tP" type="number" min="0" step="100" inputmode="numeric" value="${esc(t.price)}" placeholder="ยังไม่กำหนด"></label>
-      <label class="f">สิ่งที่ได้ <small class="muted">คั่นด้วย ·</small><input id="tF" value="${esc(t.feats)}"></label>`,
-      [{label:'ยกเลิก',value:false},{label:'บันทึก',value:true,cls:'primary',check:()=>$('#tN').value.trim()?'':'ใส่ชื่อแพ็คเกจ'}]);
-    if(!ok)return;Object.assign(t,{name:$('#tN').value.trim(),cases:+$('#tC').value,price:$('#tP').value===''?'':+$('#tP').value,feats:$('#tF').value});done()});
+      <button class="btn wide${me?'':' primary'}" type="button" data-tier="${t.id}"${me?' disabled':''}>${me?`${ic('check')}แพ็คเกจของหน่วย`:s&&st!=='end'?(s.tier===t.id?`เปลี่ยนเป็น${cycT(pkCyc)}`:'เปลี่ยนเป็นแพ็คเกจนี้'):'เลือกแพ็คเกจนี้'}</button></div>`}).join('')}</div>
+    <p class="pnote">${ic('info')}<span>ยังไม่มีการเรียกเก็บเงินในระบบ</span></p></section>
+  ${(P.log||[]).length?`<section class="card"><h2>${ic('clock')}ประวัติแพ็คเกจ</h2><div class="tblwrap"><table class="at plog"><thead><tr><th>วันที่ทำรายการ</th><th>รายการ</th><th>แพ็คเกจ</th><th>ใช้ได้ถึง</th><th>ผู้ทำรายการ</th></tr></thead><tbody>${P.log.slice().reverse().slice(0,20).map(l=>`<tr><td>${dNice(l.d)}</td><td>${esc(l.act)}</td><td>${esc(l.name)} · ${cycT(l.cyc)}</td><td>${l.to?dNice(l.to):'–'}</td><td>${esc(l.by)}</td></tr>`).join('')}</tbody></table></div></section>`:''}`;
+  const log=(act,x,to)=>{(P.log=P.log||[]).push({d:K.t,act,name:T(x.tier).name,cyc:x.cyc,to,by:auth().user})},done=m=>{save();renderPkg();toast(m)};
+  const note='<p>ยังไม่มีการเรียกเก็บเงินในระบบ</p>',ask=(h,b,l,c)=>hdAsk(h,b,[{label:'ยกเลิก',value:false},{label:l,value:true,cls:c||'primary'}]);
+  $$('#pane-pkg [data-cyc]').forEach(b=>b.onclick=()=>{pkCyc=b.dataset.cyc;renderPkg();$(`#pane-pkg [data-cyc="${pkCyc}"]`).focus()});
+  $$('#pane-pkg [data-tier]').forEach(b=>b.onclick=async()=>{const t=T(b.dataset.tier),c=pkCyc,live=s&&st!=='end',from=live&&st==='on'?K.t:K.free?addDay(freeEnd,1):K.t,to=addMon(from,cycN(c));
+    if(!(await ask(live?'เปลี่ยนแพ็คเกจ?':'เลือกแพ็คเกจนี้?',`<p><b>${esc(t.name)}</b> · ${cycT(c)} · ${money(t,c)}</p><p>เริ่มใช้ ${dNice(from)} · ต่ออายุอัตโนมัติ ${dNice(to)}</p>${note}`,live?'เปลี่ยนแพ็คเกจ':'ยืนยัน')))return;
+    P.sub={tier:t.id,cyc:c,from,to,auto:true};log(live?'เปลี่ยนแพ็คเกจ':'เลือกแพ็คเกจ',P.sub,to);done(live?'เปลี่ยนแพ็คเกจแล้ว':'เลือกแพ็คเกจแล้ว')});
+  if(!s)return;
+  $('#pkRenew').onclick=async()=>{const base=st==='end'?K.t:s.to,to=addMon(base,cycN(s.cyc));
+    if(!(await ask('ต่ออายุแพ็คเกจ?',`<p><b>${esc(cur.name)}</b> · ต่ออีก ${s.cyc==='y'?'1 ปี':'1 เดือน'} · ${money(cur,s.cyc)}</p><p>ใช้ได้ถึง ${dNice(to)}</p>${note}`,'ต่ออายุ')))return;
+    if(st==='end')s.from=K.t;s.to=to;log('ต่ออายุ',s,to);done('ต่ออายุแล้ว')};
+  if($('#pkAuto'))$('#pkAuto').onclick=async()=>{if(s.auto&&!(await ask('ปิดต่ออายุอัตโนมัติ?',`<p>แพ็คเกจใช้ได้ถึง ${dNice(s.to)} แล้วจะหมดอายุ กลับมาต่ออายุเองได้ทุกเมื่อ</p>`,'ปิดต่ออายุอัตโนมัติ')))return;
+    s.auto=!s.auto;log(s.auto?'เปิดต่ออายุอัตโนมัติ':'ปิดต่ออายุอัตโนมัติ',s,s.to);done(s.auto?'เปิดต่ออายุอัตโนมัติแล้ว':'ปิดต่ออายุอัตโนมัติแล้ว')};
+  if($('#pkDrop'))$('#pkDrop').onclick=async()=>{if(!(await ask('ยกเลิกแพ็คเกจ?','<p>แพ็คเกจยังไม่เริ่มใช้ ยกเลิกแล้วเลือกใหม่ได้ ช่วงใช้ฟรียังอยู่เหมือนเดิม</p>','ยกเลิกแพ็คเกจ','danger')))return;log('ยกเลิกแพ็คเกจ',s,'');delete P.sub;done('ยกเลิกแพ็คเกจแล้ว')};
 }
 
 let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -1555,18 +1574,13 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
 .mbar .whoall{margin-left:0}.mbar .whoall>.wout{display:none}.mbar .whoall .whoc{height:38px;padding:0 10px;border-radius:10px;cursor:pointer;gap:7px}.mbar .whoall .whoc:hover{background:var(--olive-50)}.mbar .whoall .whoc .rp{display:none}.mbar .whoall .whoc::after{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg) translateY(-2px);margin-left:2px}}
 @media(min-width:1100px){.mbar .mvm{display:grid}}
 @media(min-width:768px) and (max-width:1099px){.mbar{padding:0 12px}.mlinks a{padding:0 8px;font-size:.875rem}.mlinks a .ic{display:none}.mbar img{margin-right:6px}.mbar .whoall .whoc b{display:none}}
-@media(max-width:767px){.pback{display:grid}.mtitle{display:block;flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ptitle h2{font-size:1.25rem}.ptitle .ptl{flex:1 1 auto}.ptitle .ptl p{display:none}.ptitle .pact:has(.datenav){width:100%;justify-content:flex-start}.ptitle .pact .datenav{flex:1 1 0;min-width:0;display:flex}.ptitle .pact .datenav .datebtn .ic{display:none}.ptitle .pact .datenav .datebtn{padding:0 8px;justify-content:center}header.top .whoall>.wout{display:inline-flex!important}header.top .whoall .whoc{background:none!important;cursor:default;width:auto}header.top .whoall .whoc .ic{width:24px;height:24px}header.top .mhome{cursor:pointer}nav.bnav a{min-width:0;padding-left:0!important;padding-right:0!important}nav.bnav a span{font-size:12px!important;white-space:nowrap}main{padding-left:16px!important;padding-right:16px!important}header.top{padding-left:16px!important;padding-right:16px!important}.ptitle .pact .datenav .datebtn{flex:1;max-width:none}}
-dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:86vh;border-radius:20px 20px 0 0;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 -6px 28px rgba(20,30,45,.16);border-top:1px solid var(--line)}dialog.msheet[open]{display:flex;flex-direction:column}dialog.msheet::backdrop{background:transparent}
-.msheet .mh{display:flex;align-items:center;justify-content:space-between;padding:16px 8px;position:sticky;top:0;background:#fff}.msheet .mh b{font-size:1.125rem}.msheet .mh button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;padding:0}.msheet .mh .ic{width:20px;height:20px}
-.msheet .ml{padding:0 10px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;flex:1;min-height:0}.msheet a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}.msheet a .ic{width:22px;height:22px;color:var(--olive);flex:none}
-.msheet a.sub{min-height:42px;padding-left:46px;font-weight:500;color:var(--ink-2)}.msheet a[aria-current]{background:var(--olive-100);color:var(--olive-700)}.msheet a.sub.lk::after{content:"Admin";font-size:.8125rem;border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:auto;color:var(--muted)}`;
+@media(max-width:767px){.pback{display:grid}.mtitle{display:block;flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ptitle h2{font-size:1.25rem}.ptitle .ptl{flex:1 1 auto}.ptitle .ptl p{display:none}.ptitle .pact:has(.datenav){width:100%;justify-content:flex-start}.ptitle .pact .datenav{flex:1 1 0;min-width:0;display:flex}.ptitle .pact .datenav .datebtn .ic{display:none}.ptitle .pact .datenav .datebtn{padding:0 8px;justify-content:center}header.top .mhome{cursor:pointer}nav.bnav a{min-width:0;padding-left:0!important;padding-right:0!important}nav.bnav a span{font-size:12px!important;white-space:nowrap}main{padding-left:16px!important;padding-right:16px!important}header.top{padding-left:16px!important;padding-right:16px!important}.ptitle .pact .datenav .datebtn{flex:1;max-width:none}}
+`;
   {const c=document.createElement('style');c.textContent=CSS;document.head.appendChild(c)}
   const P='hd-today-prototype.html',PT='hd-patients-prototype.html',Q='hd-qi-prototype.html',S='hd-stock-prototype.html',A='hd-admin-prototype.html',R='hd-report-prototype.html',T='hd-settings-prototype.html';
   const sv=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   /* แต่ละรายการ: [ไฟล์, hash, ชื่อ, เฉพาะแอดมิน, คำอธิบายใต้ชื่อหน้า] · เมนูที่มีรายการเดียวจะไม่มีแท็บย่อย */
   const G=[
-    {k:'home',t:'ภาพรวม',s:'ภาพรวม',ic:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
-      it:[[R,'home','ภาพรวม',0,'จำนวนครั้งฟอก งานที่ต้องติดตาม และยอดเบิกโดยประมาณ']]},
     {k:'rec',t:'บันทึกการฟอก',s:'บันทึกฟอก',ic:sv('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
       it:[[P,'','บันทึกการฟอก',0,'จัดคิวและกรอกข้อมูลการฟอกของแต่ละวัน']]},
     {k:'pt',t:'เวชระเบียน',s:'เวชระเบียน',ic:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="13" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>'),
@@ -1583,8 +1597,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
       it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
       it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
-  const BOT=['home','rec','pt','claim','st']; /* แถบล่างบนมือถือ */
-  /*nurse97 บัญชีพนักงาน: ซ่อนเมนูที่ไม่ใช่งานประจำวัน*/if(window.hdNurse){for(let i=G.length-1;i>=0;i--){const g=G[i];if(['home','claim','rp','set'].includes(g.k)){G.splice(i,1);continue}g.it=g.it.filter(x=>!x[3]&&x[1]!=='po')}BOT.splice(0,BOT.length,'rec','pt','qi','st')}
+  const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
+  /*role116 บัญชีพนักงาน: ไม่แสดงเมนูที่เฉพาะแอดมินใช้ได้*/if(window.hdNurse)G.forEach(g=>{g.it=g.it.filter(x=>!x[3])});
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
   const page=location.pathname.split('/').pop()||P;
@@ -1606,11 +1620,13 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(top&&(page===R||page===PT)){const mw=top.querySelector('.menuwrap');if(mw){mw.hidden=true;mw.style.display='none'}}
   if(top)top.parentNode.insertBefore(bar,top);
   /* แถบล่าง (มือถือ) */
-  const sheet=document.createElement('dialog');sheet.className='msheet';document.body.appendChild(sheet);sheet.addEventListener('close',()=>{document.documentElement.style.overflow=''});
-  const openSheet=()=>{const [gi,ii]=where(),st=staff();
-    sheet.innerHTML=`<div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.t}</a>`:`<a href="${href(g.it[0])}">${g.ic}${g.t}</a>`+g.it.map((x,j)=>`<a class="sub${x[3]&&st?' lk':''}" href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')).join('')}</div>`;
-    sheet.querySelector('.mh button').onclick=()=>sheet.close();sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sheet.close()));
-    sheet.onclick=e=>{if(e.target===sheet)sheet.close()};sheet.showModal();document.documentElement.style.overflow='hidden'};
+  const sheet=document.createElement('div');sheet.className='msheet';document.body.appendChild(sheet);let shBack=null;
+  const closeSheet=()=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');if(shBack&&shBack.focus)shBack.focus({preventScroll:true})};
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});addEventListener('pagehide',closeSheet);
+  const openSheet=()=>{const [gi,ii]=where();shBack=document.activeElement;
+    sheet.innerHTML=`<div class="mss"></div><div class="msp" role="dialog" aria-modal="true" aria-label="เมนูทั้งหมด"><div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<div class="mg"><a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.k==='hr'?g.it[0][2]:g.t}</a></div>`:`<div class="mg"><b>${g.ic}${g.t}</b><div class="mgs">${g.it.map((x,j)=>`<a href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')}</div></div>`).join('')}</div></div>`;
+    sheet.querySelector('.mh button').onclick=closeSheet;sheet.querySelector('.mss').onclick=closeSheet;sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSheet));
+    sheet.classList.add('on');sheet.querySelector('.mh button').focus({preventScroll:true})};
   const bots=[...document.querySelectorAll('nav.bnav')];
   bots.forEach(b=>{b.querySelectorAll(':scope>a,:scope>button').forEach(a=>a.remove());
     BOT.forEach(k=>{const g=G.find(x=>x.k===k),a=document.createElement('a');a.href=href(g.it[0]);a.dataset.g=k;a.innerHTML=g.ic+'<span>'+g.s+'</span>';b.appendChild(a)});
@@ -1622,8 +1638,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(nav){nav.className='seg gnav';nav.setAttribute('aria-label','หน้าย่อย')}
   if(nav){const gfx=()=>{const o=nav.scrollWidth-nav.clientWidth;nav.classList.toggle('ml',o>2&&nav.scrollLeft>2);nav.classList.toggle('mr',o>2&&nav.scrollLeft<o-2)},gct=()=>{const a=nav.querySelector('[aria-current]');if(a&&nav.scrollWidth>nav.clientWidth+2){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=r.left-n.left-(n.width-r.width)/2}gfx()};nav.addEventListener('scroll',gfx,{passive:true});new MutationObserver(gct).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('resize',gct);setTimeout(gct,80)}
   let pt=null;if(main){pt=document.createElement('div');pt.className='ptitle';pt.innerHTML='<div class="ptl"></div><div class="pact"></div>';main.prepend(pt)}
-  /* มือถือ: ปุ่มกลับ (ไปภาพรวมเสมอ) + ชื่อหน้า อยู่ในหัวจอ */
-  const pb=document.createElement('button');pb.className='pback';pb.type='button';pb.setAttribute('aria-label','กลับไปภาพรวม');pb.innerHTML=I_BACK;pb.onclick=()=>{location.href=href(G[0].it[0])};
+  /* มือถือ: ปุ่มกลับ (ไปบันทึกการฟอกเสมอ) + ชื่อหน้า อยู่ในหัวจอ */
+  const pb=document.createElement('button');pb.className='pback';pb.type='button';pb.setAttribute('aria-label','กลับไปบันทึกการฟอก');pb.innerHTML=I_BACK;pb.onclick=()=>{location.href=href(G[0].it[0])};
   const mt=document.createElement('b');mt.className='mtitle';const lg=document.createElement('img');lg.className='mhome';lg.src='meya-logo.png';lg.alt='มียา.com';lg.style.cssText='width:40px;height:40px;flex:none';lg.onclick=()=>{location.href=href(G[0].it[0])};
   /* จอ PC/iPad: ผู้ใช้ไปอยู่ในแถบเมนู ปุ่มของหน้าไปอยู่บรรทัดเดียวกับชื่อหน้า · มือถือ: คงหัวจอเดิม */
   const mq=matchMedia('(min-width:768px)');let orig=null;
@@ -1635,8 +1651,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(document.readyState==='loading')addEventListener('DOMContentLoaded',place);else setTimeout(place,0);mq.addEventListener('change',place);
   let cur=-2;
   const draw=()=>{const [gi,ii]=where();if(gi<0)return;const g=G[gi],st=staff(),x=g.it[ii]||g.it[0];
-    if(pt){pt.querySelector('.ptl').innerHTML=`<h2>${x[2]}</h2><p>${x[4]||''}</p>`;pb.style.display=g.k==='home'?'none':'';mt.textContent=x[2];
-      const eb=document.getElementById('expBtn');if(eb){eb.classList.toggle('nox',g.k==='home');const t=eb.querySelector('.newtxt');if(t)t.textContent='ส่งออก Excel: '+x[2];eb.setAttribute('aria-label','ส่งออก Excel: '+x[2])}}
+    if(pt){pt.querySelector('.ptl').innerHTML=`<h2>${x[2]}</h2><p>${x[4]||''}</p>`;pb.style.display=g===G[0]?'none':'';mt.textContent=x[2];
+      const eb=document.getElementById('expBtn');if(eb){const t=eb.querySelector('.newtxt');if(t)t.textContent='ส่งออก Excel: '+x[2];eb.setAttribute('aria-label','ส่งออก Excel: '+x[2])}}
     if(gi!==cur){cur=gi;
       if(nav){nav.innerHTML=g.it.map(y=>`<a href="${href(y)}"${attr(y)}>${y[2]}</a>`).join('');nav.style.setProperty('display',g.it.length>1?'flex':'none','important')}
       }
@@ -1664,7 +1680,7 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
     else{if(/[?&]seed=1/.test(location.search))return;/*seed86*/location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
     box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.replace('hd-login-prototype.html')});
     const c=box.querySelector('.whoc'),m=box.querySelector('.wmenu');
-    if(c)c.onclick=e=>{{const w=box.querySelector(':scope>.wout');if(w&&getComputedStyle(w).display!=='none')return}e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
+    if(c)c.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
   document.addEventListener('click',e=>{const m=box.querySelector('.wmenu');if(m&&!m.hidden&&!box.contains(e.target)){m.hidden=true;box.querySelector('.whoc').setAttribute('aria-expanded','false')}});
   ['click','keydown'].forEach(e=>document.addEventListener(e,()=>me(true),{passive:true}));
   window.hdWho=draw;draw(true);setInterval(()=>draw(),30000);window.addEventListener('pageshow',()=>draw(true));

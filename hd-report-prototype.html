@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>รายงาน</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-dialog.js?v=115"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=116"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
@@ -534,10 +534,10 @@ html.embed #pane-df .rhead h2{display:none}
 .htodo a{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:10px;align-items:center;padding:12px 4px;text-decoration:none;color:inherit;border-radius:10px}.htodo a:hover{background:var(--olive-50)}
 .htodo b{display:block}.htodo small{display:block;color:var(--muted)}.htodo .ic{width:18px;height:18px;color:var(--muted)}
 .hcnt{font-size:.875rem;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}.hcnt.wn{background:var(--warn-bg);color:var(--warn-ink)}.hcnt.bad{background:var(--bad-bg);color:var(--bad-ink)}.hcnt.ok{background:#E3F4EA;color:#2E6B4A}.hcnt.na{background:#EEF1F4;color:var(--muted)}
-#pane-home .rt td:first-child,#pane-home .rt th:first-child{text-align:left}#pane-home .rt td b{color:var(--q5)}
-#pane-home .dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}#pane-home .dhead h2{font-size:1rem;margin:0;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}#pane-home .dhead h2 .ic{width:18px;height:18px;color:var(--q4)}#pane-home .dhead .note{font-weight:400;font-size:.875rem;color:var(--muted)}#pane-home .dhead a.btn{text-decoration:none;color:var(--ink-2);height:36px;font-size:.875rem}#pane-home .rt td{white-space:nowrap}
+#sumClaim .rt td:first-child,#sumClaim .rt th:first-child{text-align:left}#sumClaim .rt td b{color:var(--q5)}
+#pane-home .dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}#pane-home .dhead h2{font-size:1rem;margin:0;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}#pane-home .dhead h2 .ic{width:18px;height:18px;color:var(--q4)}#pane-home .dhead .note{font-weight:400;font-size:.875rem;color:var(--muted)}#pane-home .dhead a.btn{text-decoration:none;color:var(--ink-2);height:36px;font-size:.875rem}#sumClaim .rt td{white-space:nowrap}
 .demo{display:inline-block;font-size:.8125rem;font-weight:600;color:var(--warn-ink);background:var(--warn-bg);border-radius:99px;padding:1px 9px;vertical-align:middle;white-space:nowrap}
-#pane-home .hnote{font-size:.875rem;color:var(--muted);margin:10px 2px 0}
+#sumClaim .hnote{font-size:.875rem;color:var(--muted);margin:10px 2px 0}
 @media(max-width:1023px){.hgrid{grid-template-columns:1fr}}
 @media(max-width:767px){.hbars{gap:4px;height:150px}.hbar b{font-size:.8125rem}.hlab{gap:4px}.hlab span{font-size:.8125rem}#pane-home .hp2{display:none}}
 /*daily*/
@@ -709,7 +709,9 @@ table.vt td.who b{display:block;white-space:nowrap;overflow:hidden;text-overflow
 html.embed,html.embed body{overflow:hidden!important}html.embed main{padding:2px 10px 14px!important}
 /*drw101 แผงด้านข้างที่ปิดอยู่: ไม่ให้เงาโผล่ที่ขอบจอ*/.drawer:not(.on){box-shadow:none!important}
 /*kb102 ปุ่มลัดคีย์บอร์ด: อยู่มุมล่างซ้ายในจอ (เดิมอิงแถบเมนูด้านซ้ายที่เลิกใช้แล้ว) และซ่อนบนจอสัมผัส*/.keys{left:16px!important;bottom:16px!important}.keys>.btn{background:#fff!important;border-color:var(--line)!important;color:var(--ink-2)!important;box-shadow:0 2px 8px rgba(31,41,51,.12)}.keys>.btn:hover{background:var(--olive-50)!important}.keys .menu{left:0!important;bottom:calc(100% + 8px)!important}@media(max-width:1399px){.keys{display:none!important}}
+/*claim116*/#sumClaim>h2 .btn{margin-left:auto;color:var(--ink);text-decoration:none}#sumClaim>h2{flex-wrap:wrap}#sumClaim .rt td:first-child,#sumClaim .rt th:first-child{text-align:left}
 </style>
+<link rel="stylesheet" href="hd-base.css?v=116">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -792,6 +794,7 @@ html.embed,html.embed body{overflow:hidden!important}html.embed main{padding:2px
     <section class="card"><h2><svg class="ic"><use href="#i-shield"/></svg>สัดส่วนสิทธิ์ <span class="note">นับตามครั้งฟอก</span></h2><div class="mixbar" id="mixbar"></div><div class="mixleg" id="mixleg"></div></section>
     <section class="card" style="display:none!important" aria-hidden="true"><h2><svg class="ic"><use href="#i-chart"/></svg>ครั้งฟอกรายเดือน <span class="note"><span class="lvkey">น้อย<i></i>มาก</span> · กดที่เดือนเพื่อดูรายชื่อ</span></h2><div class="months" id="months"></div></section>
     <section class="card"><h2><svg class="ic"><use href="#i-cal"/></svg>ตารางรายเดือน</h2><div class="tblwrap" id="table"></div></section>
+    <section class="card" id="sumClaim"></section>
     <section class="card"><h2><svg class="ic"><use href="#i-info"/></svg>ตัวเลขในหน้านี้นับอย่างไร</h2><dl class="how">
       <dt>ครั้งฟอก</dt><dd>นับจากบันทึกการฟอก 1 รายการ = 1 ครั้ง</dd>
       <dt>คนไข้</dt><dd>นับคนที่มาฟอกอย่างน้อย 1 ครั้งในช่วงนั้น คนเดียวกันมาหลายครั้งนับเป็น 1 คน ยอดทั้งปีจึงไม่เท่ากับผลรวมของแต่ละเดือน</dd>
@@ -819,7 +822,6 @@ html.embed,html.embed body{overflow:hidden!important}html.embed main{padding:2px
 
     <div class="pane" id="pane-st15" hidden></div>
     <div class="pane" id="pane-daily" hidden></div>
-    <div class="pane" id="pane-home" hidden></div>
     <div class="pane" id="pane-visits" hidden>
       <div class="rhead">
         <h2>การเข้ารับบริการรายคน</h2>
@@ -844,7 +846,7 @@ html.embed,html.embed body{overflow:hidden!important}html.embed main{padding:2px
       </div>
       <div class="kpis" id="dfK"></div>
       <div class="chk" id="dfChk" role="note" hidden></div>
-      <section class="card"><h2><svg class="ic"><use href="#i-steth"/></svg>แยกตามแพทย์ <span class="note">กดที่ชื่อเพื่อดูรายชื่อคนไข้</span></h2><div id="dfL"></div></section>
+      <section class="card"><h2><svg class="ic"><use href="#i-steth"/></svg>แยกตามแพทย์ <span class="note">กดที่ชื่อเพื่อดูรายชื่อคนไข้</span></h2><div data-hs="df" data-ph="ค้นหาแพทย์ คนไข้ หรือ HN" data-rows="#dfL>.drow,#dfL>.dpts,#dfL table tbody tr"></div><div id="dfL"></div></section>
     </div>
   </main>
 </div>
@@ -1036,7 +1038,7 @@ function niceMsg(t){
   return {main,sub}}
 
 /* ===== หน้าย่อย ===== */
-const PANES=['sum','visits','stm','df','st15','daily','home'];let pane='sum';
+const PANES=['sum','visits','stm','df','st15','daily'];let pane='sum';
 const EMB=new URLSearchParams(location.search).has('embed')&&window.top!==window.self;
 if(!EMB&&location.hash==='#df')location.replace('hd-admin-prototype.html#df');
 if(EMB){document.documentElement.classList.add('embed');const mn=document.querySelector('main'),post=()=>parent.postMessage({hdH:Math.ceil(mn.getBoundingClientRect().height)+4},'*');new ResizeObserver(post).observe(mn);addEventListener('load',post);
@@ -1111,9 +1113,9 @@ document.addEventListener('keydown',e=>{const k=e.target.closest?.('.kpi.go');if
 function route(){const h=location.hash.slice(1);pane=EMB?'df':PANES.includes(h)&&h!=='df'?h:'sum';const lk=pane==='df'&&!adminOk(true);
   PANES.forEach(p=>{$('#pane-'+p).hidden=p!==pane||lk});$('#pane-lock').hidden=!lk;$('#expBtn').hidden=lk;
   $$('[data-p]:not([data-g])').forEach(a=>{if(a.dataset.p===pane)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=({sum:'รายงาน',visits:'การเข้ารับบริการ',stm:'ตรวจ STM',df:'ค่าตอบแทนแพทย์',st15:'Statement',daily:'บันทึกรวมรายวัน',home:'ภาพรวม'})[pane];
-  if(pane==='visits')renderVisits();if(pane==='st15')renderSt15();if(pane==='daily')renderDaily();if(pane==='home')renderHome();if(pane==='stm'){if(!$('#stmSub').innerHTML)$('#stmSub').innerHTML=SUBSEG('stm');if(!STM.ready)renderStm()}if(pane==='df'&&!lk&&!DF.ready)renderDF();
-  window.scrollTo(0,0)}
+  document.title=({sum:'รายงาน',visits:'การเข้ารับบริการ',stm:'ตรวจ STM',df:'ค่าตอบแทนแพทย์',st15:'Statement',daily:'บันทึกรวมรายวัน'})[pane];
+  if(pane==='visits')renderVisits();if(pane==='st15')renderSt15();if(pane==='daily')renderDaily();if(pane==='sum')renderClaim();if(pane==='stm'){if(!$('#stmSub').innerHTML)$('#stmSub').innerHTML=SUBSEG('stm');if(!STM.ready)renderStm()}if(pane==='df'&&!lk&&!DF.ready)renderDF();
+  hdTop()}
 window.addEventListener('hashchange',route);
 
 /* ===== ตรวจ STM ===== */
@@ -1217,8 +1219,8 @@ function renderDF(){DF.ready=true;
   $('#dfChk').hidden=!chk;$('#dfChk').innerHTML=chk?`${ic('warn')}<div><b>ข้อควรตรวจ</b>${chk}</div>`:'';
   const DSK=SK.filter(k=>R.list.some(D=>D.by[k]));/*df101 ช่องแยกสิทธิ์ในแถวแพทย์ (จอกว้าง)*/
   $('#dfL').innerHTML=R.list.length?R.list.map(D=>{const op=DF.open.has(D.d),sch=SK.filter(k=>D.by[k]);
-    return `<button type="button" class="drow" data-dd="${D.d}" aria-expanded="${op}"><span class="av" aria-hidden="true">${ini(DOCN[D.d])}</span><span class="nm"><b>${esc(DOCN[D.d])}</b><small>${esc(lic(D.d))} · ${rateTxt(D)}</small><span class="chs">${sch.map(k=>`<span class="badge s-${k}">${SCH[k]} ${fmt(D.by[k].n)}</span>`).join('')}</span></span><span class="dsc" aria-hidden="true">${DSK.map(k=>D.by[k]?`<span class="c"><small>${SCH[k]}</small><b>${fmt(D.by[k].n)} ครั้ง</b><small>${baht(D.by[k].amt)} บ.</small></span>`:`<span class="c z"><small>${SCH[k]}</small><b>–</b></span>`).join('')}</span><span class="amt"><b>${baht(D.total)}</b><small>${fmt(D.n)} ครั้ง · ${D.pt} คน</small></span><svg class="ic chev"><use href="#i-right"/></svg></button>`+
-      (op?`<div class="dpts">${D.pl.map(x=>`<div class="dpt"><span class="pn"><b>${esc(pName(x.p))}</b><small>HN ${esc(PTS[x.p].hn)} <span class="badge s-${x.sch}">${SCH[x.sch]}</span></small><small class="days">วันที่ ${x.days.map(n=>s2d(n).getDate()).join(', ')}</small></span><span class="pc">${x.n} ครั้ง<small>${x.noRate?'ไม่ได้ตั้งอัตรา':[...x.rates].map(baht).join(' / ')+' บ.'}</small></span><span class="pa">${baht(x.amt)}</span></div>`).join('')}<div class="dpt tot"><span class="pn">รวม ${esc(DOCN[D.d])}</span><span class="pc">${fmt(D.n)} ครั้ง</span><span class="pa">${baht(D.total)}</span></div></div>`:'')}).join('')
+    const fd=esc(DOCN[D.d]+' '+D.pl.map(x=>pName(x.p)+' '+PTS[x.p].hn).join(' '));return `<button type="button" class="drow" data-find="${fd}" data-dd="${D.d}" aria-expanded="${op}"><span class="av" aria-hidden="true">${ini(DOCN[D.d])}</span><span class="nm"><b>${esc(DOCN[D.d])}</b><small>${esc(lic(D.d))} · ${rateTxt(D)}</small><span class="chs">${sch.map(k=>`<span class="badge s-${k}">${SCH[k]} ${fmt(D.by[k].n)}</span>`).join('')}</span></span><span class="dsc" aria-hidden="true">${DSK.map(k=>D.by[k]?`<span class="c"><small>${SCH[k]}</small><b>${fmt(D.by[k].n)} ครั้ง</b><small>${baht(D.by[k].amt)} บ.</small></span>`:`<span class="c z"><small>${SCH[k]}</small><b>–</b></span>`).join('')}</span><span class="amt"><b>${baht(D.total)}</b><small>${fmt(D.n)} ครั้ง · ${D.pt} คน</small></span><svg class="ic chev"><use href="#i-right"/></svg></button>`+
+      (op?`<div class="dpts" data-find="${fd}">${D.pl.map(x=>`<div class="dpt"><span class="pn"><b>${esc(pName(x.p))}</b><small>HN ${esc(PTS[x.p].hn)} <span class="badge s-${x.sch}">${SCH[x.sch]}</span></small><small class="days">วันที่ ${x.days.map(n=>s2d(n).getDate()).join(', ')}</small></span><span class="pc">${x.n} ครั้ง<small>${x.noRate?'ไม่ได้ตั้งอัตรา':[...x.rates].map(baht).join(' / ')+' บ.'}</small></span><span class="pa">${baht(x.amt)}</span></div>`).join('')}<div class="dpt tot"><span class="pn">รวม ${esc(DOCN[D.d])}</span><span class="pc">${fmt(D.n)} ครั้ง</span><span class="pa">${baht(D.total)}</span></div></div>`:'')}).join('')
     :`<div class="empty">ยังไม่มีการฟอกใน${mn}</div>`}
 function renderDFYear(){
   const y=DF.ym/12|0,Ms=[...Array(12)].map((_,m)=>y*12+m),Rs=Ms.map(computeDF),docs=[...new Set(Rs.flatMap(R=>R.list.map(D=>D.d)))].sort((a,b)=>DOCN[a].localeCompare(DOCN[b],'th'));
@@ -1262,48 +1264,15 @@ const dxOf=s=>{const r=RECS[isoOf(s.day)+'|'+PTS[s.p].hn];return (r&&Array.isArr
 const dxQ=s=>dxOf(s).reduce((a,e)=>a+e.q,0),dxTxt=s=>dxOf(s).map(e=>DRUGS[e.d]+' × '+e.q).join(', ');
 const inj=l=>l.reduce((a,s)=>a+(s.drug?(+s.qty||1):0)+dxQ(s),0),claim=(k,l)=>l.length*FEE[k].fee+inj(l)*FEE[k].drug;
 
-/* ===== ภาพรวม ===== */
-function renderHome(){
-  const maxDay=S.reduce((a,s)=>Math.max(a,s.day),0),minDay=S.reduce((a,s)=>Math.min(a,s.day),Infinity);
-  const mk=s=>s.y*12+s.m,byM=new Map();S.forEach(s=>byM.set(mk(s),(byM.get(mk(s))||0)+1));
-  const ms=[...byM.keys()].sort((a,b)=>a-b).slice(-12),lastM=ms[ms.length-1],mx=Math.max(...ms.map(k=>byM.get(k)));
-  const ld=s2d(maxDay),part=new Date(ld.getFullYear(),ld.getMonth()+1,0).getDate()!==ld.getDate();
-  const L=S.filter(s=>mk(s)===lastM),T=dayCount(L),days=[...new Set(L.map(s=>s.day))],nSendDays=days.filter(d=>{const c=dayCount(L.filter(s=>s.day===d));return c.send&&!c.miss}).length;
-  const act=PTS.filter(p=>p.status==='active');
-  const lastOf=new Map(),tot=new Map(),inM=new Map();S.forEach(s=>{lastOf.set(s.p,Math.max(lastOf.get(s.p)||0,s.day));tot.set(s.p,(tot.get(s.p)||0)+1);if(mk(s)===lastM)inM.set(s.p,(inM.get(s.p)||0)+1)});
-  const absent=act.filter(p=>!lastOf.get(p.i)||lastOf.get(p.i)<=maxDay-7).length;
-  let rfW=0,rfX=0;try{const R=(JSON.parse(localStorage.getItem('hdRefer')||'null')||{}).r||[],t=new Date(),iso=`${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`;
-    R.filter(x=>!x.cancel&&x.exp).forEach(x=>{if(x.exp<iso)rfX++;else if(x.type==='HR'&&(new Date(x.exp+'T00:00')-new Date(iso+'T00:00'))/864e5<=21)rfW++})}catch(e){}
-  const chip=(n,cls,unit)=>n?`<span class="hcnt ${cls}">${fmt(n)} ${unit}</span>`:`<span class="hcnt ok">เรียบร้อย</span>`;
-  const todo=[['#daily','ข้อมูลการฟอกยังไม่ครบ','กรอกในคิวฟอกให้ครบก่อนส่งเบิก',chip(T.miss,'wn','ครั้ง'),'miss'],
-    ['#daily','รอส่งเบิก',`${MONF[lastM%12]} · วันที่กรอกครบแล้วแต่ยังไม่ได้ส่ง`,chip(nSendDays,'wn','วัน'),'ready'],
-    ['#daily','ติดแก้ไขจากผลตรวจ','ต้องแก้แล้วส่งใหม่',chip(T.bad,'bad','ครั้ง'),'bad'],
-    ['hd-patients-prototype.html#absent','คนไข้ไม่มาฟอกเกิน 7 วัน',`นับถึง ${dShort(maxDay)}`,chip(absent,'wn','คน')],
-    ['hd-patients-prototype.html','ใบส่งตัวใกล้หมดอายุ',rfX?`หมดอายุแล้ว ${rfX} ใบ`:'ใบแบบประจำที่เหลือไม่ถึง 3 สัปดาห์',chip(rfW+rfX,rfX?'bad':'wn','ใบ')],
-    ['hd-stock-prototype.html#dash','สต็อกยาและวัสดุ','ดูของใกล้หมดและใกล้หมดอายุ','<span class="hcnt na">เปิดดู</span>']];
-  const top=[...tot.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const bySch=SK.map(k=>[k,L.filter(s=>s.sch===k)]).filter(x=>x[1].length),feeTot=bySch.reduce((a,[k,l])=>a+claim(k,l),0),gainTot=bySch.reduce((a,[k,l])=>a+inj(l)*FEE[k].gain,0);
-  $('#pane-home').innerHTML=`<div class="rhead"><h2>ภาพรวม</h2><span class="note">${ic('info')}<span>ข้อมูลจากไฟล์ Backup ${dShort(minDay)} – ${dShort(maxDay)}</span></span></div>
-    <div class="kpis">
-      <div class="kpi"><span>${ic('users')}คนไข้ที่ใช้งาน</span><b>${fmt(act.length)}</b><small>คน · ทั้งหมดในทะเบียน ${fmt(PTS.length)}</small></div>
-      <div class="kpi"><span>${ic('drop')}ฟอกสะสม</span><b>${fmt(S.length)}</b><small>ครั้ง · ตลอดช่วงข้อมูล</small></div>
-      <div class="kpi" data-mo="1"><span>${ic('cal')}${MONF[lastM%12]}</span><b>${fmt(byM.get(lastM))}</b><small>ครั้ง${part?` · ข้อมูลถึง ${dShort(maxDay)}`:''}</small></div>
-      <div class="kpi${T.bad?' bad':''}"><span>${ic('warn')}งานเบิกค้าง</span><b>${fmt(T.miss+T.send+T.bad)}</b><small>ครั้ง · ขาดข้อมูล รอส่ง ติดแก้ไข</small></div></div>
-    <div class="hgrid">
-      <section class="card"><h2>${ic('chart')}จำนวนครั้งฟอกรายเดือน <span class="note">หน่วย: ครั้ง</span></h2>
-        <div class="hbars" role="img" aria-label="กราฟจำนวนครั้งฟอกรายเดือน ${ms.map(k=>MONS[k%12]+' '+byM.get(k)).join(', ')}">${ms.map(k=>{const v=byM.get(k);return `<div class="hbar${k===lastM&&part?' part':v===mx?' max':''}" title="${MONF[k%12]} ${(k/12|0)+543}: ${fmt(v)} ครั้ง"><b>${fmt(v)}</b><i style="height:${Math.max(2,v/mx*100)}%"></i></div>`}).join('')}</div>
-        <div class="hlab">${ms.map(k=>`<span>${MONS[k%12]}</span>`).join('')}</div>
-        ${part?`<p class="hnote">${MONF[lastM%12]} เป็นข้อมูลบางเดือน (ถึง ${dShort(maxDay)}) ยังไม่ควรเทียบกับเดือนเต็ม</p>`:''}</section>
-      <section class="card"><h2>${ic('check')}งานที่ต้องติดตาม</h2><ul class="htodo">${todo.map(t=>`<li><a href="${t[0]}"${t[4]?` data-df="${t[4]}"`:''}><span><b>${t[1]}</b><small>${t[2]}</small></span>${t[3]}${ic('right')}</a></li>`).join('')}</ul></section></div>
-    <section class="card"><div class="dhead"><h2>${ic('note')}ยอดเบิกโดยประมาณ ${MONF[lastM%12]}</h2><span class="grow"></span><a class="btn" href="#st15">ดู Statement${ic('right')}</a></div>
+/* ===== ยอดเบิกโดยประมาณของเดือนล่าสุด (ในหน้าสรุปรายเดือน) ===== */
+function renderClaim(){
+  const maxDay=S.reduce((a,s)=>Math.max(a,s.day),0),ld=s2d(maxDay),y=ld.getFullYear(),m=ld.getMonth(),part=new Date(y,m+1,0).getDate()!==ld.getDate();
+  const L=S.filter(s=>s.y===y&&s.m===m),by=SK.map(k=>[k,L.filter(s=>s.sch===k)]).filter(x=>x[1].length),tot=by.reduce((a,[k,l])=>a+claim(k,l),0),gain=by.reduce((a,[k,l])=>a+inj(l)*FEE[k].gain,0);
+  $('#sumClaim').innerHTML=`<h2>${ic('note')}ยอดเบิกโดยประมาณ ${MONF[m]} ${y+543}<a class="btn" href="#st15">ดู Statement${ic('right')}</a></h2>
       <div class="tblwrap"><table class="rt"><thead><tr><th>สิทธิ์</th><th>ครั้งฟอก</th><th>ค่าบริการต่อครั้ง</th><th>ฉีดยา</th><th>ค่ายาต่อครั้ง</th><th>รวมเบิก (บาท)</th></tr></thead><tbody>
-      ${bySch.map(([k,l])=>`<tr><td>${SCH[k]}</td><td>${fmt(l.length)}</td><td>${FEE[k].fee?baht(FEE[k].fee):'ไม่เก็บ'}</td><td>${fmt(inj(l))}</td><td>${FEE[k].drug?baht(FEE[k].drug):'–'}</td><td><b>${baht(claim(k,l))}</b></td></tr>`).join('')}</tbody>
-      <tfoot><tr><td>รวม</td><td>${fmt(L.length)}</td><td></td><td>${fmt(inj(L))}</td><td></td><td>${baht(feeTot)}</td></tr></tfoot></table></div>
-      <p class="hnote">${gainTot?`กำไรยาประกันสังคมโดยประมาณ ${baht(gainTot)} บาท (${baht(FEE.SOCD.gain)} บาทต่อการฉีด 1 ครั้ง) · `:''}อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · เงินสดและอื่นๆ แต่ละ รพ. ตั้งเอง${part?` · ${MONF[lastM%12]} เป็นข้อมูลบางเดือน`:''}</p></section>
-    <section class="card"><div class="dhead"><h2>${ic('users')}คนไข้มาฟอกแล้วกี่ครั้ง <span class="note">5 อันดับแรก ตามจำนวนสะสม</span></h2><span class="grow"></span><a class="btn" href="#visits">ดูทั้งหมด${ic('right')}</a></div>
-      <div class="tblwrap"><table class="rt"><thead><tr><th>HN</th><th class="hp2">สิทธิ์</th><th>สะสม</th><th>${MONS[lastM%12]}</th><th>ฟอกล่าสุด</th></tr></thead><tbody>
-      ${top.map(([p,n])=>`<tr><td>${esc(PTS[p].hn)}</td><td class="hp2">${SCH[PTS[p].scheme]||''}</td><td><b>${fmt(n)}</b> ครั้ง</td><td>${fmt(inM.get(p)||0)} ครั้ง</td><td>${dShort(lastOf.get(p))}</td></tr>`).join('')}</tbody></table></div>
-      <p class="hnote">นับ 1 รายการฟอก = 1 ครั้ง จัดกลุ่มตาม HN · หน้าภาพรวมไม่แสดงชื่อคนไข้</p></section>`;
+      ${by.map(([k,l])=>`<tr><td>${SCH[k]}</td><td>${fmt(l.length)}</td><td>${FEE[k].fee?baht(FEE[k].fee):'ไม่เก็บ'}</td><td>${fmt(inj(l))}</td><td>${FEE[k].drug?baht(FEE[k].drug):'–'}</td><td><b>${baht(claim(k,l))}</b></td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>รวม</td><td>${fmt(L.length)}</td><td></td><td>${fmt(inj(L))}</td><td></td><td>${baht(tot)}</td></tr></tfoot></table></div>
+      <p class="hnote">${gain?`กำไรยาประกันสังคมโดยประมาณ ${baht(gain)} บาท (${baht(FEE.SOCD.gain)} บาทต่อการฉีด 1 ครั้ง) · `:''}อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · เงินสดและอื่นๆ แต่ละ รพ. ตั้งเอง${part?` · ข้อมูลถึง ${dShort(maxDay)}`:''}</p>`;
 }
 
 /* ===== บันทึกรวมรายวัน ===== */
@@ -1366,7 +1335,7 @@ function dayHtml(d,list){const c=dayCount(list),lv=dayLv(c),sent=SENT[d],ord={ba
       ${c.send&&!c.miss?`<button class="btn sm primary" type="button" id="dSend">${ic('up')}บันทึกว่าส่งแล้ว</button>`:''}
       <a class="btn sm" href="hd-today-prototype.html?d=${d}">${ic('note')}แก้ในคิวฟอก</a></div></div>
     ${c.miss?`<p class="warnline">${ic('warn')}ขาดข้อมูล ${c.miss} คน ต้องกรอกในคิวฟอกให้ครบก่อนส่ง</p>`:''}
-    <ul class="dl">${list.map(s=>{const k=dst(s),ms=missOf(s);return `<li data-go="${PTS[s.p].hn}" data-blk="${k==='miss'?(ms[0]==='แพทย์'?'bDoc':'bW'):k==='bad'?'bSch':''}" tabindex="0" role="link" aria-label="เปิด ${esc(pName(s.p))} ในคิวฟอก"><span class="rs">${s.r}-${s.seat}</span><span class="nm"><b>${esc(pName(s.p))}</b><small>HN ${PTS[s.p].hn} · ${SCH[s.sch]}${s.drug?' · '+esc(DRUGS[s.drug])+' × '+fmt(+s.qty||0):''}${dxQ(s)?' · ยาเพิ่ม '+esc(dxTxt(s)):''}${s.doc?' · '+esc(DOCN[s.doc]):''}</small></span><span class="dpill ${k}">${DST[k]}</span><span class="go">${ic('right')}</span>
+    <div data-hs="daily" data-ph="ค้นหา HN หรือชื่อ" data-rows="#dDay .dl>li"></div><ul class="dl">${list.map(s=>{const k=dst(s),ms=missOf(s);return `<li data-go="${PTS[s.p].hn}" data-blk="${k==='miss'?(ms[0]==='แพทย์'?'bDoc':'bW'):k==='bad'?'bSch':''}" tabindex="0" role="link" aria-label="เปิด ${esc(pName(s.p))} ในคิวฟอก"><span class="rs">${s.r}-${s.seat}</span><span class="nm"><b>${esc(pName(s.p))}</b><small>HN ${PTS[s.p].hn} · ${SCH[s.sch]}${s.drug?' · '+esc(DRUGS[s.drug])+' × '+fmt(+s.qty||0):''}${dxQ(s)?' · ยาเพิ่ม '+esc(dxTxt(s)):''}${s.doc?' · '+esc(DOCN[s.doc]):''}</small></span><span class="dpill ${k}">${DST[k]}</span><span class="go">${ic('right')}</span>
       ${k==='bad'&&s.parts.length?`<span class="pr">${esc(s.parts.join(' · '))}</span>`:k==='miss'?`<span class="pr" style="color:var(--warn-ink)">ขาด: ${ms.join(', ')}</span>`:''}</li>`}).join('')}</ul>`}
 const isoToSer=t=>{const d=new Date(t);return (Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5+(d.getHours()*60+d.getMinutes())/1440};
 function wireDay(){$$('#dDay [data-go]').forEach(l=>{const go=()=>{try{sessionStorage.setItem('hdOpen',JSON.stringify({d:DY.day,hn:l.dataset.go,blk:l.dataset.blk,from:'daily'}))}catch(e){}location.href='hd-today-prototype.html?d='+DY.day};l.onclick=go;l.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}});
@@ -1418,7 +1387,7 @@ function renderSt15(){
     ${bad.length?`<section class="card" id="s15B"><h2>${ic('warn')}ต้องแก้ก่อนส่ง <span class="note"><a href="#stm">ดูผลตรวจ STM ›</a></span></h2><ul class="s15bad">${bad.slice(0,8).map(s=>`<li><span class="st ${ST_CLS[s.st]}">${ST_TXT[s.st]}</span><span><b>${esc(pName(s.p))}</b> <small>HN ${PTS[s.p].hn} · ${dShort(s.day)} · รอบ ${s.r}</small><small>${esc(s.parts.join(' · ')||'')}</small></span></li>`).join('')}</ul>${bad.length>8?`<p class="muted">และอีก ${bad.length-8} รายการ ดูทั้งหมดในไฟล์ Excel</p>`:''}</section>`:''}
     
     <section class="card" id="s15L"><h2>${ic('note')}รายการตามคนไข้ <span class="note">${fmt(rows.length)} คน · ${fmt(L.length)} ครั้ง</span>${rows.length?`<button class="btn sm" type="button" id="s15p">${ic('print')}พิมพ์รายการนี้</button>`:''}</h2>
-    ${rows.length?`<div class="tblwrap"><table class="rt st15"><thead><tr><th>HN</th><th>ชื่อ - สกุล</th><th class="n">ครั้ง</th><th class="n">ยอดเบิก (บาท)</th><th>วันที่ฟอก</th><th>ยา</th><th>แพทย์</th><th>สถานะ</th></tr></thead>
+    ${rows.length?`<div data-hs="st15" data-ph="ค้นหา HN หรือชื่อ" data-rows="#pane-st15 table.st15 tbody tr"></div><div class="tblwrap"><table class="rt st15"><thead><tr><th>HN</th><th>ชื่อ - สกุล</th><th class="n">ครั้ง</th><th class="n">ยอดเบิก (บาท)</th><th>วันที่ฟอก</th><th>ยา</th><th>แพทย์</th><th>สถานะ</th></tr></thead>
       <tbody>${rows.map(r=>`<tr><td class="mono">${PTS[r.p].hn}</td><td><b>${esc(PTS[r.p].name)}</b></td><td class="n">${r.l.length}</td><td class="n">${baht(claim(P15.sch,r.l))}</td><td class="dd">${r.days.join(', ')}</td><td>${esc(r.drugs)||'<small>–</small>'}</td><td>${esc(r.doc)||'<small>–</small>'}</td><td>${st15St(r)}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td colspan="2">รวม</td><td class="n">${fmt(L.length)}</td><td class="n">${baht(claim(P15.sch,L))}</td><td></td><td>${Object.entries(tot).map(([d,q])=>`${DRUGS[d]} × ${fmt(q)}`).join(', ')}</td><td></td><td></td></tr></tfoot></table></div>`:'<p class="muted">ช่วงนี้ไม่มีการฟอกของสิทธิ์นี้</p>'}</section>
     <p class="pnote">${ic('info')}<span>ยอดเบิกของ${SCH[P15.sch]} = ${FEE[P15.sch].fee?`ค่าบริการ ${baht(FEE[P15.sch].fee)} บาทต่อครั้ง`:'ไม่เก็บค่าบริการ'}${FEE[P15.sch].drug?` + ค่ายา ${baht(FEE[P15.sch].drug)} บาทต่อการฉีด 1 ครั้ง (นับยาที่เพิ่มในบันทึกการฟอกด้วย)`:''} · อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · คอลัมน์และรูปแบบจะปรับตามแบบฟอร์มส่งเบิกจริงของแต่ละสิทธิ์</span></p>`;
@@ -1469,7 +1438,6 @@ function exportNow(){
   if(pane==='visits'){exportVisits();return}
   if(pane==='st15'){exportSt15();return}
   if(pane==='daily'){exportDaily();return}
-  if(pane==='home'){toast('หน้าภาพรวมไม่มีไฟล์ส่งออก ดูรายงานแต่ละหน้าแทน',true);return}
   if(pane==='df'&&!adminOk()){route();return}
   if(pane==='sum'){const y=+$('#year').value,rows=[['เดือน','ครั้งฟอก','คนไข้',...SK.flatMap(k=>[`${SCH[k]} (คน)`,`${SCH[k]} (ครั้ง)`]),'วันที่มีฟอก','ฉีด EPO']];
     for(let m=0;m<12;m++){const s=MS(y,m);if(s.n)rows.push([`${MONF[m]} ${y+543}`,s.n,s.pt,...SK.flatMap(k=>[s.pts[k],s.ses[k]]),s.days,s.epo])}
@@ -1539,18 +1507,13 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
 .mbar .whoall{margin-left:0}.mbar .whoall>.wout{display:none}.mbar .whoall .whoc{height:38px;padding:0 10px;border-radius:10px;cursor:pointer;gap:7px}.mbar .whoall .whoc:hover{background:var(--olive-50)}.mbar .whoall .whoc .rp{display:none}.mbar .whoall .whoc::after{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg) translateY(-2px);margin-left:2px}}
 @media(min-width:1100px){.mbar .mvm{display:grid}}
 @media(min-width:768px) and (max-width:1099px){.mbar{padding:0 12px}.mlinks a{padding:0 8px;font-size:.875rem}.mlinks a .ic{display:none}.mbar img{margin-right:6px}.mbar .whoall .whoc b{display:none}}
-@media(max-width:767px){.pback{display:grid}.mtitle{display:block;flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ptitle h2{font-size:1.25rem}.ptitle .ptl{flex:1 1 auto}.ptitle .ptl p{display:none}.ptitle .pact:has(.datenav){width:100%;justify-content:flex-start}.ptitle .pact .datenav{flex:1 1 0;min-width:0;display:flex}.ptitle .pact .datenav .datebtn .ic{display:none}.ptitle .pact .datenav .datebtn{padding:0 8px;justify-content:center}header.top .whoall>.wout{display:inline-flex!important}header.top .whoall .whoc{background:none!important;cursor:default;width:auto}header.top .whoall .whoc .ic{width:24px;height:24px}header.top .mhome{cursor:pointer}nav.bnav a{min-width:0;padding-left:0!important;padding-right:0!important}nav.bnav a span{font-size:12px!important;white-space:nowrap}main{padding-left:16px!important;padding-right:16px!important}header.top{padding-left:16px!important;padding-right:16px!important}.ptitle .pact .datenav .datebtn{flex:1;max-width:none}}
-dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:86vh;border-radius:20px 20px 0 0;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 -6px 28px rgba(20,30,45,.16);border-top:1px solid var(--line)}dialog.msheet[open]{display:flex;flex-direction:column}dialog.msheet::backdrop{background:transparent}
-.msheet .mh{display:flex;align-items:center;justify-content:space-between;padding:16px 8px;position:sticky;top:0;background:#fff}.msheet .mh b{font-size:1.125rem}.msheet .mh button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;padding:0}.msheet .mh .ic{width:20px;height:20px}
-.msheet .ml{padding:0 10px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;flex:1;min-height:0}.msheet a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}.msheet a .ic{width:22px;height:22px;color:var(--olive);flex:none}
-.msheet a.sub{min-height:42px;padding-left:46px;font-weight:500;color:var(--ink-2)}.msheet a[aria-current]{background:var(--olive-100);color:var(--olive-700)}.msheet a.sub.lk::after{content:"Admin";font-size:.8125rem;border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:auto;color:var(--muted)}`;
+@media(max-width:767px){.pback{display:grid}.mtitle{display:block;flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ptitle h2{font-size:1.25rem}.ptitle .ptl{flex:1 1 auto}.ptitle .ptl p{display:none}.ptitle .pact:has(.datenav){width:100%;justify-content:flex-start}.ptitle .pact .datenav{flex:1 1 0;min-width:0;display:flex}.ptitle .pact .datenav .datebtn .ic{display:none}.ptitle .pact .datenav .datebtn{padding:0 8px;justify-content:center}header.top .mhome{cursor:pointer}nav.bnav a{min-width:0;padding-left:0!important;padding-right:0!important}nav.bnav a span{font-size:12px!important;white-space:nowrap}main{padding-left:16px!important;padding-right:16px!important}header.top{padding-left:16px!important;padding-right:16px!important}.ptitle .pact .datenav .datebtn{flex:1;max-width:none}}
+`;
   {const c=document.createElement('style');c.textContent=CSS;document.head.appendChild(c)}
   const P='hd-today-prototype.html',PT='hd-patients-prototype.html',Q='hd-qi-prototype.html',S='hd-stock-prototype.html',A='hd-admin-prototype.html',R='hd-report-prototype.html',T='hd-settings-prototype.html';
   const sv=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   /* แต่ละรายการ: [ไฟล์, hash, ชื่อ, เฉพาะแอดมิน, คำอธิบายใต้ชื่อหน้า] · เมนูที่มีรายการเดียวจะไม่มีแท็บย่อย */
   const G=[
-    {k:'home',t:'ภาพรวม',s:'ภาพรวม',ic:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
-      it:[[R,'home','ภาพรวม',0,'จำนวนครั้งฟอก งานที่ต้องติดตาม และยอดเบิกโดยประมาณ']]},
     {k:'rec',t:'บันทึกการฟอก',s:'บันทึกฟอก',ic:sv('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
       it:[[P,'','บันทึกการฟอก',0,'จัดคิวและกรอกข้อมูลการฟอกของแต่ละวัน']]},
     {k:'pt',t:'เวชระเบียน',s:'เวชระเบียน',ic:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="13" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>'),
@@ -1567,8 +1530,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
       it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
       it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
-  const BOT=['home','rec','pt','claim','st']; /* แถบล่างบนมือถือ */
-  /*nurse97 บัญชีพนักงาน: ซ่อนเมนูที่ไม่ใช่งานประจำวัน*/if(window.hdNurse){for(let i=G.length-1;i>=0;i--){const g=G[i];if(['home','claim','rp','set'].includes(g.k)){G.splice(i,1);continue}g.it=g.it.filter(x=>!x[3]&&x[1]!=='po')}BOT.splice(0,BOT.length,'rec','pt','qi','st')}
+  const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
+  /*role116 บัญชีพนักงาน: ไม่แสดงเมนูที่เฉพาะแอดมินใช้ได้*/if(window.hdNurse)G.forEach(g=>{g.it=g.it.filter(x=>!x[3])});
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
   const page=location.pathname.split('/').pop()||P;
@@ -1590,11 +1553,13 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(top&&(page===R||page===PT)){const mw=top.querySelector('.menuwrap');if(mw){mw.hidden=true;mw.style.display='none'}}
   if(top)top.parentNode.insertBefore(bar,top);
   /* แถบล่าง (มือถือ) */
-  const sheet=document.createElement('dialog');sheet.className='msheet';document.body.appendChild(sheet);sheet.addEventListener('close',()=>{document.documentElement.style.overflow=''});
-  const openSheet=()=>{const [gi,ii]=where(),st=staff();
-    sheet.innerHTML=`<div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.t}</a>`:`<a href="${href(g.it[0])}">${g.ic}${g.t}</a>`+g.it.map((x,j)=>`<a class="sub${x[3]&&st?' lk':''}" href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')).join('')}</div>`;
-    sheet.querySelector('.mh button').onclick=()=>sheet.close();sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sheet.close()));
-    sheet.onclick=e=>{if(e.target===sheet)sheet.close()};sheet.showModal();document.documentElement.style.overflow='hidden'};
+  const sheet=document.createElement('div');sheet.className='msheet';document.body.appendChild(sheet);let shBack=null;
+  const closeSheet=()=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');if(shBack&&shBack.focus)shBack.focus({preventScroll:true})};
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});addEventListener('pagehide',closeSheet);
+  const openSheet=()=>{const [gi,ii]=where();shBack=document.activeElement;
+    sheet.innerHTML=`<div class="mss"></div><div class="msp" role="dialog" aria-modal="true" aria-label="เมนูทั้งหมด"><div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<div class="mg"><a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.k==='hr'?g.it[0][2]:g.t}</a></div>`:`<div class="mg"><b>${g.ic}${g.t}</b><div class="mgs">${g.it.map((x,j)=>`<a href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')}</div></div>`).join('')}</div></div>`;
+    sheet.querySelector('.mh button').onclick=closeSheet;sheet.querySelector('.mss').onclick=closeSheet;sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSheet));
+    sheet.classList.add('on');sheet.querySelector('.mh button').focus({preventScroll:true})};
   const bots=[...document.querySelectorAll('nav.bnav')];
   bots.forEach(b=>{b.querySelectorAll(':scope>a,:scope>button').forEach(a=>a.remove());
     BOT.forEach(k=>{const g=G.find(x=>x.k===k),a=document.createElement('a');a.href=href(g.it[0]);a.dataset.g=k;a.innerHTML=g.ic+'<span>'+g.s+'</span>';b.appendChild(a)});
@@ -1606,8 +1571,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(nav){nav.className='seg gnav';nav.setAttribute('aria-label','หน้าย่อย')}
   if(nav){const gfx=()=>{const o=nav.scrollWidth-nav.clientWidth;nav.classList.toggle('ml',o>2&&nav.scrollLeft>2);nav.classList.toggle('mr',o>2&&nav.scrollLeft<o-2)},gct=()=>{const a=nav.querySelector('[aria-current]');if(a&&nav.scrollWidth>nav.clientWidth+2){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=r.left-n.left-(n.width-r.width)/2}gfx()};nav.addEventListener('scroll',gfx,{passive:true});new MutationObserver(gct).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('resize',gct);setTimeout(gct,80)}
   let pt=null;if(main){pt=document.createElement('div');pt.className='ptitle';pt.innerHTML='<div class="ptl"></div><div class="pact"></div>';main.prepend(pt)}
-  /* มือถือ: ปุ่มกลับ (ไปภาพรวมเสมอ) + ชื่อหน้า อยู่ในหัวจอ */
-  const pb=document.createElement('button');pb.className='pback';pb.type='button';pb.setAttribute('aria-label','กลับไปภาพรวม');pb.innerHTML=I_BACK;pb.onclick=()=>{location.href=href(G[0].it[0])};
+  /* มือถือ: ปุ่มกลับ (ไปบันทึกการฟอกเสมอ) + ชื่อหน้า อยู่ในหัวจอ */
+  const pb=document.createElement('button');pb.className='pback';pb.type='button';pb.setAttribute('aria-label','กลับไปบันทึกการฟอก');pb.innerHTML=I_BACK;pb.onclick=()=>{location.href=href(G[0].it[0])};
   const mt=document.createElement('b');mt.className='mtitle';const lg=document.createElement('img');lg.className='mhome';lg.src='meya-logo.png';lg.alt='มียา.com';lg.style.cssText='width:40px;height:40px;flex:none';lg.onclick=()=>{location.href=href(G[0].it[0])};
   /* จอ PC/iPad: ผู้ใช้ไปอยู่ในแถบเมนู ปุ่มของหน้าไปอยู่บรรทัดเดียวกับชื่อหน้า · มือถือ: คงหัวจอเดิม */
   const mq=matchMedia('(min-width:768px)');let orig=null;
@@ -1619,8 +1584,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(document.readyState==='loading')addEventListener('DOMContentLoaded',place);else setTimeout(place,0);mq.addEventListener('change',place);
   let cur=-2;
   const draw=()=>{const [gi,ii]=where();if(gi<0)return;const g=G[gi],st=staff(),x=g.it[ii]||g.it[0];
-    if(pt){pt.querySelector('.ptl').innerHTML=`<h2>${x[2]}</h2><p>${x[4]||''}</p>`;pb.style.display=g.k==='home'?'none':'';mt.textContent=x[2];
-      const eb=document.getElementById('expBtn');if(eb){eb.classList.toggle('nox',g.k==='home');const t=eb.querySelector('.newtxt');if(t)t.textContent='ส่งออก Excel: '+x[2];eb.setAttribute('aria-label','ส่งออก Excel: '+x[2])}}
+    if(pt){pt.querySelector('.ptl').innerHTML=`<h2>${x[2]}</h2><p>${x[4]||''}</p>`;pb.style.display=g===G[0]?'none':'';mt.textContent=x[2];
+      const eb=document.getElementById('expBtn');if(eb){const t=eb.querySelector('.newtxt');if(t)t.textContent='ส่งออก Excel: '+x[2];eb.setAttribute('aria-label','ส่งออก Excel: '+x[2])}}
     if(gi!==cur){cur=gi;
       if(nav){nav.innerHTML=g.it.map(y=>`<a href="${href(y)}"${attr(y)}>${y[2]}</a>`).join('');nav.style.setProperty('display',g.it.length>1?'flex':'none','important')}
       }
@@ -1648,7 +1613,7 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
     else{location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
     box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.replace('hd-login-prototype.html')});
     const c=box.querySelector('.whoc'),m=box.querySelector('.wmenu');
-    if(c)c.onclick=e=>{{const w=box.querySelector(':scope>.wout');if(w&&getComputedStyle(w).display!=='none')return}e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
+    if(c)c.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
   document.addEventListener('click',e=>{const m=box.querySelector('.wmenu');if(m&&!m.hidden&&!box.contains(e.target)){m.hidden=true;box.querySelector('.whoc').setAttribute('aria-expanded','false')}});
   ['click','keydown'].forEach(e=>document.addEventListener(e,()=>me(true),{passive:true}));
   window.hdWho=draw;draw(true);setInterval(()=>draw(),30000);window.addEventListener('pageshow',()=>draw(true));
@@ -1664,7 +1629,7 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
     return [['แพทย์',(docs||[]).filter(Boolean)],['พยาบาล',st.filter(s=>s.role!=='aide').map(s=>s.name)],['ผู้ช่วย',st.filter(s=>s.role==='aide').map(s=>s.name)]].filter(g=>g[1].length)};
   window.hdNeedAdmin=(what,toastFn)=>{if(hdIsAdmin())return true;(toastFn||(()=>{}))(`${what}ได้เฉพาะบัญชี Admin`,true);return false};
 })();</script>
-<script>/*rsp70*/(()=>{const CFG=[['table.st15',2,1],['table.pay',1,0],['table.perm',1,0],['table.yt',1,0],['#pane-home table.rt',1,0]];
+<script>/*rsp70*/(()=>{const CFG=[['table.st15',2,1],['table.pay',1,0],['table.perm',1,0],['table.yt',1,0],['#sumClaim table.rt',1,0]];
 const lab=t=>{const h=t.tHead&&t.tHead.rows[0];if(!h)return;const L=[];[...h.cells].forEach(c=>{for(let i=0;i<c.colSpan;i++)L.push(c.textContent.replace(/\s+/g,' ').trim())});
   const ti=+t.dataset.rspT||1;[...t.tBodies].concat(t.tFoot?[t.tFoot]:[]).forEach(b=>[...b.rows].forEach(r=>{let k=0;[...r.cells].forEach(c=>{if(c.colSpan===1){c.setAttribute('data-l',L[k]||'');c.classList.toggle('rsp-t',k===ti-1);c.classList.toggle('rsp-e',!c.textContent.trim()&&!c.querySelector('input,select,button,svg'))}k+=c.colSpan})}))};
 let q=0;const run=()=>{q=0;CFG.forEach(([s,ti,md])=>document.querySelectorAll(s).forEach(t=>{t.classList.add('rsp');if(md)t.classList.add('rsp-md');t.dataset.rspT=ti;lab(t)}))};
@@ -1674,7 +1639,7 @@ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(document.
 <script>/*tbl92 แบ่งตารางยาวเป็นหน้าละ 15 แถว (ยอดรวมท้ายตารางยังนับทุกแถว)*/
 (()=>{const N=15;
 const chev=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6'}"/></svg>`;
-const main=r=>!r.classList.contains('vd');
+const main=r=>!r.classList.contains('vd')&&!r.classList.contains('qhide');addEventListener('hdsearch',()=>{if(!q)q=requestAnimationFrame(run)});
 function show(t){const nav=t.__pg,rows=[...t.tBodies[0].rows],m=rows.filter(main),pages=Math.ceil(m.length/N);
   t.__p=Math.max(0,Math.min(t.__p||0,pages-1));const a=t.__p*N,b=a+N;let k=-1,vis=false;
   rows.forEach(r=>{if(main(r)){k++;vis=k>=a&&k<b}const v=vis?'':'none';if(r.style.display!==v)r.style.display=v});

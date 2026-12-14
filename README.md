@@ -23,7 +23,7 @@
 | หน้า | ไฟล์ |
 |---|---|
 | เข้าสู่ระบบ | `hd-login-prototype.html` |
-| ภาพรวม · ตรวจเบิก · รายงาน | `hd-report-prototype.html` |
+| ตรวจเบิก · รายงาน | `hd-report-prototype.html` |
 | บันทึกการฟอก | `hd-today-prototype.html` |
 | เวชระเบียน | `hd-patients-prototype.html` |
 | ตัวชี้วัด | `hd-qi-prototype.html` |

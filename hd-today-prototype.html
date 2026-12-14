@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>คิวฟอก</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=114"></script><script src="hd-dialog.js?v=115"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=116"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
 <script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
 try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
 const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
@@ -561,7 +561,25 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 /*hct102 ไม่มี Hct ครั้งก่อนเป็นข้อมูลประกอบ ไม่ใช่ข้อผิดพลาด*/.hctr #hctPrev.none{color:var(--muted)!important;font-weight:400!important}
 /*mv114*/.qt .c-mv{width:64px;text-align:right}.qt .mvb{height:40px;padding:0 14px}.mvn{margin:0 8px 8px;color:var(--muted);font-size:.9375rem}.mvr{display:flex;flex-wrap:wrap;gap:8px;padding:0 8px 12px}.mvr .chip{cursor:pointer;gap:6px;display:inline-flex;align-items:center;height:40px;padding:0 12px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;color:var(--ink)}.mvr .chip small{color:inherit;opacity:.8;font-size:.875rem}.mvr .chip[aria-pressed="true"]{background:var(--olive-700);border-color:var(--olive-700);color:#fff}.mvs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0 8px 10px}.mvs button{height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:1rem;font-weight:600;color:var(--olive-700);cursor:pointer}.mvs button:hover{background:var(--olive-50)}.mvs button:disabled{background:var(--olive-50);color:var(--muted);border-color:transparent;cursor:default;opacity:.65}.mvs button.me{background:var(--olive-900);color:#fff;opacity:1}.mvs button:focus-visible,.mvr .chip:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
 @media(max-width:767px){.qt .c-mv{grid-column:2/4;width:auto;text-align:left}.tlbar{flex-wrap:wrap}.tlbar>span{flex:1 0 100%}}
+.rtm{display:none}#board.finding .addq,#board.finding .tlbar,main:has(#board .blank) #qFind,main:has(#board .blank) #qFind+.hsn{display:none}
+@media(min-width:1024px) and (max-width:1199px){.tl{--tw:76px;--tg:16px}.qt .c-go,.qt th:last-child{display:none}.qt th,.qt td{padding-left:6px;padding-right:6px}.qt .c-epo{white-space:normal}}
+/*ph116 คิวฟอกบนมือถือ: เต็มความกว้าง หัวรอบ 2 บรรทัด การ์ดคนไข้จัดเป็นชั้น*/
+@media(max-width:767px){
+.tl{gap:12px}.tl::before,.slot .tm{display:none}.slot{display:block}
+.dayh{gap:8px;margin-bottom:10px}.dayh h2{display:none}.dayh .tbtn{margin-left:auto}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 4px;margin-bottom:12px}.summary .num,.summary .num.go{padding:0 4px;margin:0;align-items:center;text-align:center;border-radius:0;border-left:1px solid var(--line)}.summary .num:first-of-type{border-left:0}.summary .num b{font-size:1.375rem}.summary #dayState{display:none}.summary .mix{grid-column:1/-1;justify-content:center;margin:10px 8px 0;padding-top:10px;border-top:1px solid var(--line);width:auto}
+.tlbar{flex-wrap:nowrap}.tlbar>span{display:none}.tlbar .btn{flex:1;justify-content:center;background:#fff;border:1px solid var(--line)}
+.rtog{display:grid;grid-template-columns:18px auto auto minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px}.rtog .grow{display:none}.rtog>b{font-size:1.125rem!important;white-space:nowrap}.rtog .now-tag{white-space:nowrap;justify-self:start}.rtog .cnt{grid-column:5;grid-row:1;white-space:nowrap}.rtog .rtm{display:block;grid-column:2/5;grid-row:2;color:var(--muted);font-size:.875rem;white-space:nowrap}.rtog .rdc{grid-column:5;grid-row:2;justify-self:end}
+tr.q{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:14px}
+.qt .c-sn{grid-column:1;grid-row:1/span 2;align-self:start}.qt .c-sn .sn{width:36px;height:36px}
+.qt .c-nm{grid-column:2/4;grid-row:1;padding-right:72px}.qt .c-nm b{font-size:1.0625rem;line-height:1.35}
+.qt .c-sch{grid-column:3;grid-row:1;justify-self:end;align-self:start}
+.qt .c-hn{grid-column:2;grid-row:2;font-size:.9375rem}.qt .c-epo{grid-column:3;grid-row:2;justify-self:end;font-size:.9375rem;white-space:normal;text-align:right}
+.qt .c-w,.qt .c-w[data-l]{display:block;grid-row:3}.qt .c-w[data-l="นน.ก่อน"]{grid-column:2}.qt .c-w[data-l="นน.หลัง"]{grid-column:3}.qt .c-w::before{display:block;width:auto;font-size:.875rem;margin-bottom:2px}.qt .c-w .qw{width:100%;height:44px;border-radius:12px;text-align:center;font-size:1.0625rem}
+.qt .c-st{grid-column:2/4;grid-row:4;display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start!important;min-height:40px;padding-right:66px;text-align:left}.qt .c-mv{grid-column:3;grid-row:4;justify-self:end;width:auto;text-align:right}
+}
 </style>
+<link rel="stylesheet" href="hd-base.css?v=116">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -657,6 +675,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
       <div class="num rdy"><b id="nReady">0</b><span>ส่งได้</span></div>
       <div class="mix" id="mix"></div>
     </section>
+    <div data-hs="queue" data-ph="ค้นหา HN หรือชื่อคนไข้" data-rows="#board tr.q" id="qFind"></div>
     <section id="board" aria-label="คิวตามเวลา"></section>
   </main>
 </div>
@@ -1039,7 +1058,7 @@ function renderBoard(){
   let h=`<div class="tlbar"><span>${ic('drop')}${order.length} รอบ · กดที่รอบเพื่อดูรายชื่อ</span>${D.rows.length?`<button class="btn sm ghost clr" type="button" data-clr>${ic('trash')}ล้างทั้งวัน</button>`:''}<button class="btn sm ghost" type="button" data-allr="${allO?0:1}">${allO?'ย่อทุกรอบ':'เปิดทุกรอบ'}</button></div><div class="tl">`;
   order.forEach(r=>{
     const [st,en]=RT[r-1]||[-1,-1],rs=D.rows.filter(x=>x.r===r).sort((a,b)=>a.seat-b.seat),cap=seatsOf(r),live=nowM>=st&&nowM<en,epo=rs.filter(x=>x.drug).length;
-    h+=`<section class="slot${live?' now':''}" id="round-${r}" aria-label="รอบ ${r} ${rtTxt(r)}"><div class="tm">${st<0?`<b>–</b><small>ไม่ได้ตั้งเวลา</small>`:`<b>${hm(st)}</b><small>ถึง ${hm(en)}</small>`}</div><div class="rc${OPEN.has(r)?' open':''}"><header><button class="rtog" type="button" data-tog="${r}" aria-expanded="${OPEN.has(r)}" aria-controls="rb-${r}"><svg class="ic chev"><use href="#i-down"/></svg><b>รอบ ${r}</b>${live?'<span class="now-tag">กำลังฟอก</span>':''}<span class="grow"></span>${rs.length&&D.day<=NOWS?(()=>{const k=rs.filter(x=>!needs(x).length).length;return `<span class="rdc${k===rs.length?' ok':''}">ส่งได้ ${k}/${rs.length}</span>`})():''}${epo?`<span class="ep">EPO ${epo}</span>`:''}<span class="cnt">${rs.length}<small>/${cap} ที่</small></span></button></header><div class="rb" id="rb-${r}"${OPEN.has(r)?'':' hidden'}>`;
+    h+=`<section class="slot${live?' now':''}" id="round-${r}" aria-label="รอบ ${r} ${rtTxt(r)}"><div class="tm">${st<0?`<b>–</b><small>ไม่ได้ตั้งเวลา</small>`:`<b>${hm(st)}</b><small>ถึง ${hm(en)}</small>`}</div><div class="rc${OPEN.has(r)?' open':''}"><header><button class="rtog" type="button" data-tog="${r}" aria-expanded="${OPEN.has(r)}" aria-controls="rb-${r}"><svg class="ic chev"><use href="#i-down"/></svg><b>รอบ ${r}</b><span class="rtm">${rtTxt(r)}</span>${live?'<span class="now-tag">กำลังฟอก</span>':''}<span class="grow"></span>${rs.length&&D.day<=NOWS?(()=>{const k=rs.filter(x=>!needs(x).length).length;return `<span class="rdc${k===rs.length?' ok':''}">ส่งได้ ${k}/${rs.length}</span>`})():''}${epo?`<span class="ep">EPO ${epo}</span>`:''}<span class="cnt">${rs.length}<small>/${cap} ที่</small></span></button></header><div class="rb" id="rb-${r}"${OPEN.has(r)?'':' hidden'}>`;
     if(!rs.length)h+='<div class="none">ยังไม่มีคนไข้ในรอบนี้</div>';
     if(rs.length)h+='<table class="qt"><thead><tr><th>ที่</th><th>HN</th><th>ชื่อ-สกุล</th><th class="c-t g1">รับ</th><th class="g1">นน.ก่อน (กก.)</th><th class="c-t g1">จำหน่าย</th><th class="g1">นน.หลัง (กก.)</th><th class="g2">สิทธิ์</th><th class="g2">ยา ESA</th><th>การฟอก · การเบิก</th><th class="c-mv"><span class="sr">ย้าย</span></th><th><span class="sr">เปิดฟอร์ม</span></th></tr></thead><tbody>';
       rs.forEach(x=>{const p=PTS[x.p],docDiff=x.doc&&p.doc&&x.doc!==p.doc,rc=recOf(x);
@@ -1048,8 +1067,12 @@ function renderBoard(){
     const free=cap-rs.length;
     h+=`<button class="addq" type="button" data-add="${r}">${ic('plus')}เพิ่มคนไข้${free>0?`<small>ว่าง ${free} ที่</small>`:'<small>เต็มแล้ว</small>'}</button></div></div></section>`;
   });
-  $('#board').innerHTML=h+'</div>';
+  $('#board').innerHTML=h+'</div>';findR();
 }
+/*find116 ค้นหาชื่อ: เปิดเฉพาะรอบที่เจอ ล้างคำค้นแล้วกลับเป็นเหมือนเดิม*/
+function findR(){const i=$('#qFind input'),q=!!(i&&i.value.trim());$('#board').classList.toggle('finding',q);
+  document.querySelectorAll('#board .slot').forEach(s=>{const r=+s.id.slice(6),hit=!!s.querySelector('tr.q:not(.qhide)'),o=q?hit:OPEN.has(r);s.classList.toggle('qhide',q&&!hit);s.querySelector('.rb').hidden=!o;s.querySelector('.rc').classList.toggle('open',o)})}
+addEventListener('hdsearch',findR);
 function freeSeat(r){const taken=new Set(D.rows.filter(x=>x.r===r).map(x=>x.seat));let s=1;while(taken.has(s))s++;return s}
 
 /* ===== board events ===== */
@@ -1392,18 +1415,13 @@ b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb)
 .mbar .whoall{margin-left:0}.mbar .whoall>.wout{display:none}.mbar .whoall .whoc{height:38px;padding:0 10px;border-radius:10px;cursor:pointer;gap:7px}.mbar .whoall .whoc:hover{background:var(--olive-50)}.mbar .whoall .whoc .rp{display:none}.mbar .whoall .whoc::after{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg) translateY(-2px);margin-left:2px}}
 @media(min-width:1100px){.mbar .mvm{display:grid}}
 @media(min-width:768px) and (max-width:1099px){.mbar{padding:0 12px}.mlinks a{padding:0 8px;font-size:.875rem}.mlinks a .ic{display:none}.mbar img{margin-right:6px}.mbar .whoall .whoc b{display:none}}
-@media(max-width:767px){.pback{display:grid}.mtitle{display:block;flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ptitle h2{font-size:1.25rem}.ptitle .ptl{flex:1 1 auto}.ptitle .ptl p{display:none}.ptitle .pact:has(.datenav){width:100%;justify-content:flex-start}.ptitle .pact .datenav{flex:1 1 0;min-width:0;display:flex}.ptitle .pact .datenav .datebtn .ic{display:none}.ptitle .pact .datenav .datebtn{padding:0 8px;justify-content:center}header.top .whoall>.wout{display:inline-flex!important}header.top .whoall .whoc{background:none!important;cursor:default;width:auto}header.top .whoall .whoc .ic{width:24px;height:24px}header.top .mhome{cursor:pointer}nav.bnav a{min-width:0;padding-left:0!important;padding-right:0!important}nav.bnav a span{font-size:12px!important;white-space:nowrap}main{padding-left:16px!important;padding-right:16px!important}header.top{padding-left:16px!important;padding-right:16px!important}.ptitle .pact .datenav .datebtn{flex:1;max-width:none}}
-dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:86vh;border-radius:20px 20px 0 0;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 -6px 28px rgba(20,30,45,.16);border-top:1px solid var(--line)}dialog.msheet[open]{display:flex;flex-direction:column}dialog.msheet::backdrop{background:transparent}
-.msheet .mh{display:flex;align-items:center;justify-content:space-between;padding:16px 8px;position:sticky;top:0;background:#fff}.msheet .mh b{font-size:1.125rem}.msheet .mh button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;padding:0}.msheet .mh .ic{width:20px;height:20px}
-.msheet .ml{padding:0 10px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;flex:1;min-height:0}.msheet a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}.msheet a .ic{width:22px;height:22px;color:var(--olive);flex:none}
-.msheet a.sub{min-height:42px;padding-left:46px;font-weight:500;color:var(--ink-2)}.msheet a[aria-current]{background:var(--olive-100);color:var(--olive-700)}.msheet a.sub.lk::after{content:"Admin";font-size:.8125rem;border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:auto;color:var(--muted)}`;
+@media(max-width:767px){.pback{display:grid}.mtitle{display:block;flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ptitle h2{font-size:1.25rem}.ptitle .ptl{flex:1 1 auto}.ptitle .ptl p{display:none}.ptitle .pact:has(.datenav){width:100%;justify-content:flex-start}.ptitle .pact .datenav{flex:1 1 0;min-width:0;display:flex}.ptitle .pact .datenav .datebtn .ic{display:none}.ptitle .pact .datenav .datebtn{padding:0 8px;justify-content:center}header.top .mhome{cursor:pointer}nav.bnav a{min-width:0;padding-left:0!important;padding-right:0!important}nav.bnav a span{font-size:12px!important;white-space:nowrap}main{padding-left:16px!important;padding-right:16px!important}header.top{padding-left:16px!important;padding-right:16px!important}.ptitle .pact .datenav .datebtn{flex:1;max-width:none}}
+`;
   {const c=document.createElement('style');c.textContent=CSS;document.head.appendChild(c)}
   const P='hd-today-prototype.html',PT='hd-patients-prototype.html',Q='hd-qi-prototype.html',S='hd-stock-prototype.html',A='hd-admin-prototype.html',R='hd-report-prototype.html',T='hd-settings-prototype.html';
   const sv=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   /* แต่ละรายการ: [ไฟล์, hash, ชื่อ, เฉพาะแอดมิน, คำอธิบายใต้ชื่อหน้า] · เมนูที่มีรายการเดียวจะไม่มีแท็บย่อย */
   const G=[
-    {k:'home',t:'ภาพรวม',s:'ภาพรวม',ic:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
-      it:[[R,'home','ภาพรวม',0,'จำนวนครั้งฟอก งานที่ต้องติดตาม และยอดเบิกโดยประมาณ']]},
     {k:'rec',t:'บันทึกการฟอก',s:'บันทึกฟอก',ic:sv('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
       it:[[P,'','บันทึกการฟอก',0,'จัดคิวและกรอกข้อมูลการฟอกของแต่ละวัน']]},
     {k:'pt',t:'เวชระเบียน',s:'เวชระเบียน',ic:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="13" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>'),
@@ -1420,8 +1438,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
       it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
       it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
-  const BOT=['home','rec','pt','claim','st']; /* แถบล่างบนมือถือ */
-  /*nurse97 บัญชีพนักงาน: ซ่อนเมนูที่ไม่ใช่งานประจำวัน*/if(window.hdNurse){for(let i=G.length-1;i>=0;i--){const g=G[i];if(['home','claim','rp','set'].includes(g.k)){G.splice(i,1);continue}g.it=g.it.filter(x=>!x[3]&&x[1]!=='po')}BOT.splice(0,BOT.length,'rec','pt','qi','st')}
+  const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
+  /*role116 บัญชีพนักงาน: ไม่แสดงเมนูที่เฉพาะแอดมินใช้ได้*/if(window.hdNurse)G.forEach(g=>{g.it=g.it.filter(x=>!x[3])});
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
   const page=location.pathname.split('/').pop()||P;
@@ -1443,11 +1461,13 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(top&&(page===R||page===PT)){const mw=top.querySelector('.menuwrap');if(mw){mw.hidden=true;mw.style.display='none'}}
   if(top)top.parentNode.insertBefore(bar,top);
   /* แถบล่าง (มือถือ) */
-  const sheet=document.createElement('dialog');sheet.className='msheet';document.body.appendChild(sheet);sheet.addEventListener('close',()=>{document.documentElement.style.overflow=''});
-  const openSheet=()=>{const [gi,ii]=where(),st=staff();
-    sheet.innerHTML=`<div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.t}</a>`:`<a href="${href(g.it[0])}">${g.ic}${g.t}</a>`+g.it.map((x,j)=>`<a class="sub${x[3]&&st?' lk':''}" href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')).join('')}</div>`;
-    sheet.querySelector('.mh button').onclick=()=>sheet.close();sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sheet.close()));
-    sheet.onclick=e=>{if(e.target===sheet)sheet.close()};sheet.showModal();document.documentElement.style.overflow='hidden'};
+  const sheet=document.createElement('div');sheet.className='msheet';document.body.appendChild(sheet);let shBack=null;
+  const closeSheet=()=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');if(shBack&&shBack.focus)shBack.focus({preventScroll:true})};
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});addEventListener('pagehide',closeSheet);
+  const openSheet=()=>{const [gi,ii]=where();shBack=document.activeElement;
+    sheet.innerHTML=`<div class="mss"></div><div class="msp" role="dialog" aria-modal="true" aria-label="เมนูทั้งหมด"><div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<div class="mg"><a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.k==='hr'?g.it[0][2]:g.t}</a></div>`:`<div class="mg"><b>${g.ic}${g.t}</b><div class="mgs">${g.it.map((x,j)=>`<a href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')}</div></div>`).join('')}</div></div>`;
+    sheet.querySelector('.mh button').onclick=closeSheet;sheet.querySelector('.mss').onclick=closeSheet;sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSheet));
+    sheet.classList.add('on');sheet.querySelector('.mh button').focus({preventScroll:true})};
   const bots=[...document.querySelectorAll('nav.bnav')];
   bots.forEach(b=>{b.querySelectorAll(':scope>a,:scope>button').forEach(a=>a.remove());
     BOT.forEach(k=>{const g=G.find(x=>x.k===k),a=document.createElement('a');a.href=href(g.it[0]);a.dataset.g=k;a.innerHTML=g.ic+'<span>'+g.s+'</span>';b.appendChild(a)});
@@ -1459,8 +1479,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(nav){nav.className='seg gnav';nav.setAttribute('aria-label','หน้าย่อย')}
   if(nav){const gfx=()=>{const o=nav.scrollWidth-nav.clientWidth;nav.classList.toggle('ml',o>2&&nav.scrollLeft>2);nav.classList.toggle('mr',o>2&&nav.scrollLeft<o-2)},gct=()=>{const a=nav.querySelector('[aria-current]');if(a&&nav.scrollWidth>nav.clientWidth+2){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=r.left-n.left-(n.width-r.width)/2}gfx()};nav.addEventListener('scroll',gfx,{passive:true});new MutationObserver(gct).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('resize',gct);setTimeout(gct,80)}
   let pt=null;if(main){pt=document.createElement('div');pt.className='ptitle';pt.innerHTML='<div class="ptl"></div><div class="pact"></div>';main.prepend(pt)}
-  /* มือถือ: ปุ่มกลับ (ไปภาพรวมเสมอ) + ชื่อหน้า อยู่ในหัวจอ */
-  const pb=document.createElement('button');pb.className='pback';pb.type='button';pb.setAttribute('aria-label','กลับไปภาพรวม');pb.innerHTML=I_BACK;pb.onclick=()=>{location.href=href(G[0].it[0])};
+  /* มือถือ: ปุ่มกลับ (ไปบันทึกการฟอกเสมอ) + ชื่อหน้า อยู่ในหัวจอ */
+  const pb=document.createElement('button');pb.className='pback';pb.type='button';pb.setAttribute('aria-label','กลับไปบันทึกการฟอก');pb.innerHTML=I_BACK;pb.onclick=()=>{location.href=href(G[0].it[0])};
   const mt=document.createElement('b');mt.className='mtitle';const lg=document.createElement('img');lg.className='mhome';lg.src='meya-logo.png';lg.alt='มียา.com';lg.style.cssText='width:40px;height:40px;flex:none';lg.onclick=()=>{location.href=href(G[0].it[0])};
   /* จอ PC/iPad: ผู้ใช้ไปอยู่ในแถบเมนู ปุ่มของหน้าไปอยู่บรรทัดเดียวกับชื่อหน้า · มือถือ: คงหัวจอเดิม */
   const mq=matchMedia('(min-width:768px)');let orig=null;
@@ -1472,8 +1492,8 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
   if(document.readyState==='loading')addEventListener('DOMContentLoaded',place);else setTimeout(place,0);mq.addEventListener('change',place);
   let cur=-2;
   const draw=()=>{const [gi,ii]=where();if(gi<0)return;const g=G[gi],st=staff(),x=g.it[ii]||g.it[0];
-    if(pt){pt.querySelector('.ptl').innerHTML=`<h2>${x[2]}</h2><p>${x[4]||''}</p>`;pb.style.display=g.k==='home'?'none':'';mt.textContent=x[2];
-      const eb=document.getElementById('expBtn');if(eb){eb.classList.toggle('nox',g.k==='home');const t=eb.querySelector('.newtxt');if(t)t.textContent='ส่งออก Excel: '+x[2];eb.setAttribute('aria-label','ส่งออก Excel: '+x[2])}}
+    if(pt){pt.querySelector('.ptl').innerHTML=`<h2>${x[2]}</h2><p>${x[4]||''}</p>`;pb.style.display=g===G[0]?'none':'';mt.textContent=x[2];
+      const eb=document.getElementById('expBtn');if(eb){const t=eb.querySelector('.newtxt');if(t)t.textContent='ส่งออก Excel: '+x[2];eb.setAttribute('aria-label','ส่งออก Excel: '+x[2])}}
     if(gi!==cur){cur=gi;
       if(nav){nav.innerHTML=g.it.map(y=>`<a href="${href(y)}"${attr(y)}>${y[2]}</a>`).join('');nav.style.setProperty('display',g.it.length>1?'flex':'none','important')}
       }
@@ -1501,7 +1521,7 @@ dialog.msheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-h
     else{location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
     box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.replace('hd-login-prototype.html')});
     const c=box.querySelector('.whoc'),m=box.querySelector('.wmenu');
-    if(c)c.onclick=e=>{{const w=box.querySelector(':scope>.wout');if(w&&getComputedStyle(w).display!=='none')return}e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
+    if(c)c.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
   document.addEventListener('click',e=>{const m=box.querySelector('.wmenu');if(m&&!m.hidden&&!box.contains(e.target)){m.hidden=true;box.querySelector('.whoc').setAttribute('aria-expanded','false')}});
   ['click','keydown'].forEach(e=>document.addEventListener(e,()=>me(true),{passive:true}));
   window.hdWho=draw;draw(true);setInterval(()=>draw(),30000);window.addEventListener('pageshow',()=>draw(true));
@@ -1599,7 +1619,6 @@ $('#rtF').addEventListener('submit',e=>{e.preventDefault();$$('#rtL input').forE
     if(L.length&&a<L[L.length-1][1])return bad(`รอบ ${ROUNDS[i]} เริ่มก่อนรอบ ${ROUNDS[i-1]} จบ`,si);
     L.push([a,b])}
   if(!L.length)return bad('ใส่เวลาอย่างน้อย 1 รอบ',$('[data-rs="0"]'));
-  if(!hdNeedAdmin('แก้เวลารอบ',toast))return;
   const all=$('#rtS input:checked').value==='all',wd=s2d(D.day).getDay();
   for(let d=0;d<7;d++){if(all?(H[d]&&H[d].length)||d===wd:d===wd)H[d]=L.map(x=>x.slice())}
   try{localStorage.setItem('hdHours',JSON.stringify(H))}catch(err){toast('บันทึกในเครื่องไม่ได้',true);return}
