@@ -629,7 +629,7 @@ label.f input:focus,label.f select:focus,.msel:focus,.hadd input:focus,table.ed 
 .pm .bar{height:10px;border-radius:99px;background:var(--olive-100);overflow:hidden}.pm .bar i{display:block;height:100%;background:var(--olive);border-radius:99px}.pm small{color:var(--muted)}
 .pend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:12px 14px;background:var(--olive-50);border-radius:12px}.pend .ic{width:18px;height:18px;color:var(--olive-700)}
 .pset{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.pset .f{min-width:150px}
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tier{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:8px}.tier.rec{border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tier{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
 .tier h3{margin:0;font-size:1.125rem}.tier .tq,.tier .tp{margin:0}.tier .tp b{font-size:1.125rem}.tier ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1}.tier li{display:flex;gap:6px;align-items:flex-start;font-size:.875rem;color:var(--ink-2)}.tier li .ic{width:16px;height:16px;flex:none;margin-top:3px;color:var(--olive)}
 .tbadge{position:absolute;top:-11px;left:14px;background:var(--olive);color:#fff;font-size:.8125rem;padding:2px 10px;border-radius:99px}
 @media (max-width:900px){.pmeters,.tiers{grid-template-columns:1fr}}
@@ -1453,8 +1453,8 @@ function renderPkg(){
       <label class="f">เริ่มนับวันที่<button class="btn datebtn" type="button" id="pkS">${ic('cal')}${dNice(P.start)}</button></label></div>`:''}
   </section>
   <section class="card"><h2>${ic('wallet')}แพ็คเกจหลังหมดช่วงฟรี <span class="note">ร่าง · ราคายังไม่กำหนด</span></h2>
-    <div class="tiers">${P.tiers.map((t,i)=>{const fit=t.cases===0||perM<=t.cases;const rec=fit&&!P.tiers.slice(0,i).some(x=>x.cases===0||perM<=x.cases);
-      return `<div class="tier${rec?' rec':''}">${rec?'<span class="tbadge">เหมาะกับปริมาณตอนนี้</span>':''}<h3>${esc(t.name)}</h3>
+    <div class="tiers">${P.tiers.map((t,i)=>{
+      return `<div class="tier"><h3>${esc(t.name)}</h3>
       <p class="tq">${t.cases?`ถึง <b>${fmt(t.cases)}</b> เคส/เดือน`:'<b>ไม่จำกัด</b>เคส'}</p>
       <p class="tp">${t.price?`<b>${fmt(t.price)}</b> บาท/เดือน`:'<span class="muted">ยังไม่กำหนดราคา</span>'}</p>
       <ul>${t.feats.split('·').map(f=>f.trim()).filter(Boolean).map(f=>`<li>${ic('check')}${esc(f)}</li>`).join('')}</ul>
