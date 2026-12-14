@@ -1,5 +1,5 @@
 /* สิทธิ์: เปิดระบบแล้วใช้งานได้เลยไม่ต้องเข้าสู่ระบบ (แบบโปรแกรมเดิม)
-   ต้องเป็น Admin เฉพาะ: พนักงาน · ค่าแรง · ค่าแพทย์ · ผู้ใช้ · ตั้งค่าค่าแรง · แพ็คเกจ · แก้ข้อมูลหน่วย แพทย์ ยา · ลบคนไข้/ตัวชี้วัด · กู้คืนหรือล้างข้อมูล
+   ต้องเป็น Admin เฉพาะ: พนักงาน · ค่าแรง · ค่าแพทย์ · ผู้ใช้ · ตั้งค่าค่าแรง · แพ็คเกจ · สต็อก · ตั้งค่า (ทั้งหน้า) · ลบคนไข้/ตัวชี้วัด
    hdAdm() = บัญชี Admin ที่เข้าอยู่ (หมดอายุเมื่อไม่ใช้งาน 30 นาที) · hdLogin(ข้อความ) = กล่องเข้าสู่ระบบกลางจอ คืน true เมื่อสำเร็จ
    hdNeedAdmin(เรื่องที่จะทำ) = true ถ้าเป็น Admin ถ้าไม่ใช่จะเปิดกล่อง แล้วกดปุ่มเดิมให้ต่อเมื่อเข้าสำเร็จ */
 (()=>{
@@ -27,17 +27,22 @@ const me=()=>{const a=J(sessionStorage,AK);if(!a||Date.now()-a.t>IDLE)return nul
 window.hdAdm=()=>{const u=me();return u&&u.role!=='staff'?u:null};
 let last=null;document.addEventListener('click',e=>{if(!e.target.closest||e.target.closest('dialog.hdlg'))return;last=e.target.closest('button,a,label,[role=button],tr')||e.target},true);
 const done=()=>{window.hdWho&&hdWho(true);dispatchEvent(new Event('hdauth'))};
-window.hdLogin=why=>new Promise(res=>{
+/* ฟอร์มเต็มหน้า วางกลางจอ สำหรับหน้าที่ล็อกทั้งหน้า (สต็อก ตั้งค่า บุคลากร) */
+const mid=()=>document.querySelectorAll('.hdpg').forEach(d=>{const h=d.parentElement;if(!d.offsetHeight)return;d.style.marginTop='0px';const sc=document.querySelector('.app'),y=h.getBoundingClientRect().top+(sc?sc.scrollTop:0)+scrollY,bn=document.querySelector('nav.bnav'),b=bn&&bn.offsetHeight?bn.offsetHeight:0;d.style.marginTop=Math.max(8,(innerHeight-b-y-d.offsetHeight)/2)+'px'});
+addEventListener('resize',mid);
+window.hdLoginPage=(host,why)=>hdLogin(why,host);
+window.hdLogin=(why,host)=>new Promise(res=>{
   if(document.querySelector('dialog.hdlg')){res(false);return}
-  const d=document.createElement('dialog'),back=document.activeElement;d.className='hdx hdlg';d.setAttribute('aria-labelledby','lgT');document.body.appendChild(d);
-  const fin=v=>{try{d.close()}catch(e){}d.remove();if(back&&back.isConnected&&back.focus)back.focus({preventScroll:true});res(v)};
+  const pgf=!host&&[...document.querySelectorAll('.hdpg')].find(x=>x.offsetHeight);if(pgf){const i=pgf.querySelector('input');i.scrollIntoView({block:'center'});i.focus();res(false);return}
+  const d=document.createElement(host?'div':'dialog'),back=document.activeElement;d.className=host?'hdx hdlg hdpg':'hdx hdlg';d.setAttribute('aria-labelledby','lgT');if(host)host.replaceChildren(d);else document.body.appendChild(d);
+  const fin=v=>{if(host){d.remove();res(v);return}try{d.close()}catch(e){}d.remove();if(back&&back.isConnected&&back.focus)back.focus({preventScroll:true});res(v)};
   const pw=(id,l,ac)=>`<label>${l}<span class="lgp"><input id="${id}" type="password" autocomplete="${ac}"><button type="button" data-eye="${id}" aria-pressed="false">แสดง</button></span></label>`;
-  const form=(t,sub,body,ok,no)=>{d.innerHTML=`<form novalidate><h2 id="lgT">${t}</h2><div class="hb"><p>${sub}</p>${body}<p class="lgh" aria-live="polite"></p><p class="lge" role="alert" hidden></p></div><div class="ha"><button type="button" data-no>${no}</button><button type="submit" class="primary">${ok}</button></div></form>`;
+  const form=(t,sub,body,ok,no)=>{d.innerHTML=`<form novalidate><h2 id="lgT">${t}</h2><div class="hb"><p>${sub}</p>${body}<p class="lgh" aria-live="polite"></p><p class="lge" role="alert" hidden></p></div><div class="ha">${no?`<button type="button" data-no>${no}</button>`:''}<button type="submit" class="primary">${ok}</button></div></form>`;
     d.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=d.querySelector('#'+b.dataset.eye),on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'ซ่อน':'แสดง';b.setAttribute('aria-pressed',on)})};
   const err=m=>{const e=d.querySelector('.lge');e.textContent=m;e.hidden=false};
-  form('เข้าสู่ระบบแอดมิน',E(why||'ส่วนนี้เปิดได้เฉพาะ Admin'),'<label>ชื่อผู้ใช้<input id="lgU" autocomplete="username" autocapitalize="off" spellcheck="false"></label>'+pw('lgP','รหัสผ่าน','current-password'),'เข้าสู่ระบบ','ยกเลิก');
-  d.querySelector('[data-no]').onclick=()=>fin(false);
-  d.addEventListener('cancel',e=>{e.preventDefault();fin(!!window.hdAdm())});d.addEventListener('keydown',e=>e.stopPropagation());d.addEventListener('click',e=>e.stopPropagation());
+  form('เข้าสู่ระบบแอดมิน',E(why||'ส่วนนี้เปิดได้เฉพาะ Admin'),'<label>ชื่อผู้ใช้<input id="lgU" autocomplete="username" autocapitalize="off" spellcheck="false"></label>'+pw('lgP','รหัสผ่าน','current-password'),'เข้าสู่ระบบ',host?'':'ยกเลิก');
+  if(!host)d.querySelector('[data-no]').onclick=()=>fin(false);
+  d.addEventListener('cancel',e=>{e.preventDefault();fin(!!window.hdAdm())});if(!host){d.addEventListener('keydown',e=>e.stopPropagation());d.addEventListener('click',e=>e.stopPropagation())}
   const U=d.querySelector('#lgU'),p=d.querySelector('#lgP'),hint=e=>{const caps=e.getModifierState&&e.getModifierState('CapsLock');d.querySelector('.lgh').textContent=/[\u0E00-\u0E7F]/.test(p.value)?'รหัสผ่านมีตัวอักษรไทย ตรวจว่าแป้นพิมพ์เป็นภาษาอังกฤษ':caps?'เปิด Caps Lock อยู่':''};
   p.addEventListener('keyup',hint);p.addEventListener('input',hint);
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();const go=d.querySelector('[type=submit]'),bad=m=>{err(m);p.value='';p.focus()};
@@ -53,6 +58,6 @@ window.hdLogin=why=>new Promise(res=>{
     d.querySelector('[data-no]').onclick=()=>fin(true);d.querySelector('#lgN').focus();
     d.querySelector('form').onsubmit=e=>{e.preventDefault();const a=d.querySelector('#lgN').value,m=pwRule(a)||(a!==d.querySelector('#lgM').value?'รหัสผ่านทั้งสองช่องไม่ตรงกัน':'');if(m)return err(m);
       const L=J(localStorage,'hdAdmin'),x=L.users.find(y=>y.id===u.id),salt=uid()+uid();Object.assign(x,{salt,hash:hash(salt,a),mustChange:false});delete x.alt;localStorage.setItem('hdAdmin',JSON.stringify(L));fin(true)}};
-  d.showModal();U.focus()});
+  if(host){mid();setTimeout(mid,300);if(innerWidth>1023)U.focus({preventScroll:true})}else{d.showModal();U.focus()}});
 window.hdNeedAdmin=what=>{if(window.hdAdm())return true;const el=last;hdLogin(`${what}ได้เฉพาะ Admin`).then(ok=>{if(ok&&el&&el.isConnected)el.click()});return false};
 })();

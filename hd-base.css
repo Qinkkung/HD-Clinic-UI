@@ -82,6 +82,14 @@ html nav.gnav a.lk::after,.msheet a.lk::after{content:"";display:inline-block;wi
 html .whoall .whoc.win::after{display:none!important}
 @media(min-width:768px){html .mbar .whoall .whoc.win{border:1px solid var(--line);background:#fff}}
 
-/* กล่องเข้าสู่ระบบ: จอกว้างวางสองช่องข้างกัน */
-@media(min-width:640px){dialog.hdx.hdlg{width:640px}.hdlg .hb{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.hdlg .hb>p{grid-column:1/-1}.hdlg .hb label{margin-bottom:4px}}
-@media(max-width:639px){dialog.hdx.hdlg{width:calc(100vw - 24px)}}
+/* กล่องเข้าสู่ระบบ: ตัวใหญ่กว่าช่องกรอกทั่วไป ชื่อผู้ใช้กับรหัสผ่านคนละบรรทัด */
+.hdx.hdlg{width:min(520px,calc(100vw - 24px));max-width:none;box-sizing:border-box}
+.hdx.hdlg h2{padding:32px 36px 0;font-size:1.5rem}.hdx.hdlg .hb{padding:6px 36px 4px;font-size:1rem}.hdx.hdlg .hb>p:first-child{margin-bottom:20px}
+.hdx.hdlg label{font-size:1.0625rem;margin-bottom:18px}html body .hdx.hdlg input{height:54px!important;min-height:54px!important;font-size:1.125rem!important;padding:0 16px!important;margin:6px 0 0}html body .hdx.hdlg .lgp{margin-top:6px}html body .hdx.hdlg .lgp input{margin:0;padding-right:84px!important}
+html body .hdx.hdlg .lgp button{top:4px;height:46px!important;min-height:0!important;font-size:1rem}
+.hdx.hdlg .ha{padding:12px 36px 34px;gap:12px}html body .hdx.hdlg .ha button{flex:1;height:54px!important;font-size:1.0625rem!important}
+.hdpg{margin:0 auto;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 28px rgba(20,40,60,.08);color:var(--ink)}
+main .hdx.hdpg{width:min(520px,100%)}
+@media(max-width:639px){.hdx.hdlg h2{padding:24px 20px 0;font-size:1.375rem}.hdx.hdlg .hb{padding:6px 20px 4px}.hdx.hdlg .ha{padding:8px 20px 24px}}
+body:has(.pane:not([hidden])>.hdpg) #expBtn,body:has(.pane:not([hidden])>.hdpg) .ptitle .pact{display:none!important}
+body.hdlocked main>.pane:not(#pane-lock){display:none!important}

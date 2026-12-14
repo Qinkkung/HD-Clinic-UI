@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>สต็อก</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=117"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -971,7 +971,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 .bkey i{width:12px;height:12px;border-radius:3px;flex:none}
 /*clean95*/[data-demo],.ln .dm,#scDemo{display:none!important}
 </style>
-<link rel="stylesheet" href="hd-base.css?v=118">
+<link rel="stylesheet" href="hd-base.css?v=119">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1118,45 +1118,11 @@ const AK='hdAuth',IDLE=18e5,ROLE_U={god:'God Admin',admin:'Admin',staff:'พน�
 const ADM=()=>{try{return JSON.parse(localStorage.getItem('hdAdmin')||'null')}catch(e){return null}};
 const USERS=()=>{const L=ADM();return (L&&L.users)||[]};
 const me=touch=>{try{const a=JSON.parse(sessionStorage.getItem(AK)||'null');if(!a||Date.now()-a.t>IDLE)return null;const u=USERS().find(x=>x.id===a.id&&x.active!==false);if(!u)return null;if(touch){a.t=Date.now();sessionStorage.setItem(AK,JSON.stringify({id:a.id,t:a.t}))}return {id:u.id,user:u.user,role:u.role}}catch(e){return null}};
-const adminOk=()=>true;/*สต็อกใช้ได้ทุกคน ไม่ต้องเข้าสู่ระบบ*/
+const adminOk=()=>!!hdAdm();
 const byMe=()=>(me()||{}).user||'';
 ['click','keydown'].forEach(e=>document.addEventListener(e,()=>me(true),{passive:true}));
 let wasIn=!!me();setInterval(()=>{const now=!!me();if(wasIn&&!now){toast('ออกจากระบบอัตโนมัติ (ไม่ได้ใช้งาน 30 นาที)',1);render()}wasIn=now},30000);
-let fails=0,lockUntil=0;
-function renderLogin(){
-  const n=USERS().length;
-  $('#pane-login').innerHTML=`<section class="card login"><div class="lic">${ic('lock')}</div><h2>เข้าสู่ระบบ</h2>
-    <p class="muted">สต็อกยาและวัสดุ ใช้บัญชีพนักงานหรือแอดมิน</p>
-    ${n?`<form id="lgForm" autocomplete="off" novalidate>
-      <label class="f">ชื่อผู้ใช้<input id="lgUser" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
-      <label class="f">รหัสผ่าน<span class="pwrow"><input id="lgPass" type="password" autocomplete="current-password"><button type="button" class="btn icon ghost" id="lgEye" aria-label="แสดงรหัสผ่าน" aria-pressed="false">${ic('eye')}</button></span></label>
-      <p class="hint" id="lgHint" aria-live="polite"></p><p class="ferr" id="lgErr" hidden></p>
-      <button class="btn primary wide" type="submit" id="lgGo">เข้าสู่ระบบ</button></form>`
-    :`<p class="warnbox">${ic('info')}<span>ยังไม่มีบัญชีผู้ใช้ <a href="hd-admin-prototype.html#users">เพิ่มที่หน้าแอดมิน › ผู้ใช้</a></span></p>`}</section>`;
-  if(!n)return;
-  const p=$('#lgPass');
-  $('#lgEye').onclick=e=>{const on=p.type==='password';p.type=on?'text':'password';e.currentTarget.setAttribute('aria-pressed',on)};
-  const hint=e=>{const v=p.value,caps=e&&e.getModifierState&&e.getModifierState('CapsLock');$('#lgHint').textContent=/[฀-๿]/.test(v)?'รหัสผ่านมีตัวอักษรไทย ตรวจว่าแป้นพิมพ์เป็นภาษาอังกฤษ':caps?'เปิด Caps Lock อยู่':''};
-  p.addEventListener('keyup',hint);p.addEventListener('input',hint);
-  setTimeout(()=>$('#lgUser')&&$('#lgUser').focus(),0);
-  $('#lgForm').onsubmit=async e=>{e.preventDefault();
-    const err=m=>{$('#lgErr').textContent=m;$('#lgErr').hidden=false;p.value='';p.focus()};
-    if(Date.now()<lockUntil)return err(`ใส่ผิดหลายครั้ง ลองใหม่ในอีก ${Math.ceil((lockUntil-Date.now())/1000)} วินาที`);
-    $('#lgGo').disabled=true;
-    const L=ADM(),name=$('#lgUser').value.trim().toLowerCase(),raw=p.value,u=L.users.find(x=>x.user.toLowerCase()===name);
-    await new Promise(r=>setTimeout(r,u?50:600));
-    const hs=[pwHash(u?u.salt:'',raw),pwHash(u?u.salt:'',raw.trim())],ok=u&&u.active!==false&&hs.some(h=>h===u.hash||(u.alt&&h===u.alt));
-    $('#lgGo').disabled=false;
-    if(!ok){fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}await new Promise(r=>setTimeout(r,500));return err('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง')}
-    fails=0;u.lastLogin=new Date().toISOString();localStorage.setItem('hdAdmin',JSON.stringify(L));
-    sessionStorage.setItem(AK,JSON.stringify({id:u.id,t:Date.now()}));wasIn=true;toast('ยินดีต้อนรับ '+u.user);
-    if(u.mustChange)await newPw(u.id);
-    render()};
-}
-async function newPw(id){
-  const ok=await modal('ตั้งรหัสผ่านใหม่','<p class="muted">เข้าครั้งแรก ต้องตั้งรหัสผ่านของตัวเองก่อน</p><label class="f">รหัสผ่านใหม่<input id="np1" type="password" autocomplete="new-password"></label><label class="f">ยืนยันรหัสผ่านใหม่<input id="np2" type="password" autocomplete="new-password"></label>',
-    [{label:'ไว้ทีหลัง',value:false},{label:'บันทึก',value:true,cls:'primary',check:()=>{const a=$('#np1').value;return pwRule(a)||(a!==$('#np2').value?'รหัสผ่านทั้งสองช่องไม่ตรงกัน':'')}}]);
-  if(!ok)return;const L=ADM(),u=L.users.find(x=>x.id===id);if(!u)return;const salt=uid()+uid();Object.assign(u,{salt,hash:pwHash(salt,$('#np1').value),mustChange:false});delete u.alt;localStorage.setItem('hdAdmin',JSON.stringify(L));toast('ตั้งรหัสผ่านใหม่แล้ว')}
+function renderLogin(){hdLoginPage($('#pane-login'),'สต็อก เปิดได้เฉพาะ Admin').then(ok=>{if(ok)render()})}
 const loginUrl=h=>`hd-admin-prototype.html?next=${encodeURIComponent('hd-stock-prototype.html#'+h)}#pay`;
 
 /* ---------- คำนวณยอด ---------- */
@@ -1359,7 +1325,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-fk]');if(
 function render(){
   const m=me();document.body.classList.toggle('staff',!!m&&m.role==='staff');
   window.hdWho&&hdWho(true);
-  if(!m){$$('.pane').forEach(p=>p.hidden=p.id!=='pane-login');renderLogin();return}
+  if(!hdAdm()){$$('.pane').forEach(p=>p.hidden=p.id!=='pane-login');renderLogin();return}
   $$('.seg a[data-pane]').forEach(x=>x.toggleAttribute('aria-current',x.dataset.pane===pane));
   $$('.pane').forEach(p=>p.hidden=p.id!=='pane-'+pane);
   ({dash:renderDash,bal:renderBal,po:renderPo,hist:renderHist})[pane]();
@@ -1802,13 +1768,13 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
     {k:'claim',t:'ตรวจเบิก',s:'ตรวจเบิก',ic:sv('<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/>'),
       it:[[R,'daily','ตรวจรายวัน',0,'ดูว่าแต่ละวันกรอกครบ ส่งเบิก และผ่านแล้วหรือยัง'],[R,'st15','Statement เบิก',0,'รายการเบิกของแต่ละสิทธิ์ตามช่วงวันที่'],[R,'stm','ผลตรวจ STM',0,'เทียบข้อมูลที่กรอกกับ Statement ที่ได้รับกลับมา']]},
     {k:'st',t:'สต็อก',s:'สต็อก',ic:sv('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
-      it:[[S,'dash','สรุปสต็อก',0,'ของใกล้หมด ใกล้หมดอายุ และมูลค่าคงเหลือ'],[S,'bal','ยาและวัสดุ',0,'ยอดคงเหลือ รับเข้า เบิกออก แยกตามล็อต'],[S,'po','สั่งซื้อ',0,'ใบสั่งซื้อและบริษัทยา'],[S,'hist','ประวัติเคลื่อนไหว',0,'รายการรับเข้าและเบิกออกย้อนหลัง']]},
+      it:[[S,'dash','สรุปสต็อก',1,'ของใกล้หมด ใกล้หมดอายุ และมูลค่าคงเหลือ'],[S,'bal','ยาและวัสดุ',1,'ยอดคงเหลือ รับเข้า เบิกออก แยกตามล็อต'],[S,'po','สั่งซื้อ',1,'ใบสั่งซื้อและบริษัทยา'],[S,'hist','ประวัติเคลื่อนไหว',1,'รายการรับเข้าและเบิกออกย้อนหลัง']]},
     {k:'hr',t:'บุคลากร',s:'บุคลากร',ic:sv('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
       it:[[A,'roster','เวร',0,'จัดเวรพยาบาลและผู้ช่วยรายวัน'],[A,'staff','พนักงาน',1,'รายชื่อและระดับของพนักงาน'],[A,'pay','ค่าแรง',1,'สรุปค่าแรงรายเดือน'],[A,'df','ค่าแพทย์',1,'สรุปค่าตอบแทนแพทย์']]},
     {k:'rp',t:'รายงาน',s:'รายงาน',ic:sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>'),
       it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
-      it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
+      it:[[T,'unit','ข้อมูลหน่วย',1,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',1,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',1,'สำรองและกู้คืนข้อมูล']]}];
   const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};

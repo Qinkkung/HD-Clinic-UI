@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แอดมิน</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=117"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -866,15 +866,8 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 .phd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}.phd h2{margin:0!important;display:flex;align-items:center;gap:8px}.pcy{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--olive-50);border-radius:12px}.pcy button{height:40px;padding:0 20px;border:0;border-radius:9px;background:none;font:inherit;font-weight:700;color:var(--ink-2);cursor:pointer}.pcy button[aria-checked="true"]{background:#fff;color:var(--olive);box-shadow:0 1px 2px rgba(31,41,51,.14)}.pcy button:focus-visible{outline:3px solid var(--lime)}
 .tier.on{border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}.tier .btn{justify-content:center;width:100%;margin-top:8px}
 @media(max-width:767px){.pcur{grid-template-columns:1fr}.pcur dl{grid-row:auto;gap:8px 24px}.pact2{justify-content:stretch}.pact2 .btn{flex:1 1 100%;justify-content:center}.pcy{width:100%}}
-/*lk118 หน้าที่ล็อก: แถวเดียวเต็มความกว้าง*/
-main .card.login{max-width:none;margin:0;padding:20px 24px;text-align:left;display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:18px;align-items:center}
-main .card.login .lic{grid-row:1/3;margin:0}
-main .card.login h2{justify-content:flex-start;margin:0!important;align-self:end}
-main .card.login>p.muted{margin:2px 0 0;align-self:start;grid-column:2}
-main .card.login>.btn{grid-column:3;grid-row:1/3;width:auto;min-width:220px;margin:0}
-@media(max-width:767px){main .card.login{grid-template-columns:48px minmax(0,1fr);padding:18px 16px;column-gap:14px}main .card.login .lic{width:48px;height:48px;border-radius:14px}main .card.login>.btn{grid-column:1/-1;grid-row:3;width:100%;margin-top:16px}}
 </style>
-<link rel="stylesheet" href="hd-base.css?v=118">
+<link rel="stylesheet" href="hd-base.css?v=119">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1045,12 +1038,7 @@ function render(){
 }
 
 /* ---------- หน้าเข้าสู่ระบบ ---------- */
-function renderLogin(){
-  $('#pane-lock').innerHTML=`<section class="card login"><div class="lic">${ic('lock')}</div><h2>${esc(PANES[pane])}</h2>
-    <p class="muted">${pane==='pkg'?'ข้อมูลการใช้งานและแพ็คเกจ':pane==='users'?'การจัดการผู้ใช้':'มีข้อมูลค่าตอบแทนของพนักงาน'} เปิดได้เฉพาะ Admin</p>
-    <button class="btn primary wide" type="button" id="lgOpen">เข้าสู่ระบบแอดมิน</button></section>`;
-  $('#lgOpen').onclick=async()=>{if(await hdLogin(`เข้าสู่ระบบเพื่อเปิดหน้า${PANES[pane]}`))location.reload()};
-}
+function renderLogin(){hdLoginPage($('#pane-lock'),`${PANES[pane]} เปิดได้เฉพาะ Admin`).then(ok=>{if(ok)location.reload()})}
 
 /* ---------- กล่องโต้ตอบ ---------- */
 function modal(title,body,btns){return new Promise(res=>{
@@ -1382,7 +1370,7 @@ function renderUsers(){
       <span class="acts2">${u.id===me.id?`<button class="btn sm" type="button" data-own>${ic('lock')}เปลี่ยนรหัสผ่าน</button>`:(god&&u.role!=='god')||u.role==='staff'?`<button class="btn sm" type="button" data-reset="${u.id}">ตั้งรหัสใหม่</button><button class="btn sm" type="button" data-tog="${u.id}">${u.active===false?'เปิดใช้งาน':'ปิดใช้งาน'}</button><button class="btn icon ghost sm" type="button" data-udel="${u.id}" aria-label="ลบ ${esc(u.user)}">${ic('trash')}</button>`:''}</span></div>`).join('')}
     ${god?`<div class="acts uadd"><button class="btn" type="button" id="uAdd">${ic('plus')}เพิ่ม Admin</button></div>`:''}</section>
     <section class="card"><h2>${ic('info')}สิทธิ์การใช้งาน</h2><div class="tblwrap"><table class="at perm"><thead><tr><th>เมนู</th><th>ไม่ต้องเข้าสู่ระบบ</th><th>Admin</th><th>God Admin</th></tr></thead><tbody>
-    ${[['บันทึกการฟอก · เวชระเบียน · ตัวชี้วัด','y','y','y'],['ตรวจเบิก · รายงาน','y','y','y'],['สต็อกและสั่งซื้อ · เวร','y','y','y'],['ดูข้อมูลหน่วย แพทย์ ยา · ดาวน์โหลดสำรองข้อมูล','y','y','y'],['แก้ข้อมูลหน่วย แพทย์ ยา','n','y','y'],['พนักงาน · ค่าแรง · ค่าแพทย์','n','y','y'],['ผู้ใช้ · ตั้งค่าค่าแรง · แพ็คเกจ','n','y','y'],['ลบคนไข้ · ลบบันทึกตัวชี้วัด · กู้คืนหรือล้างข้อมูล','n','y','y'],['เพิ่มหรือปิดบัญชี Admin','n','n','y']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v==='y'?`<span class="yn y">${ic('check')}ได้</span>`:'<span class="yn n">ไม่ได้</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${[['บันทึกการฟอก · เวชระเบียน · ตัวชี้วัด','y','y','y'],['ตรวจเบิก · รายงาน','y','y','y'],['เวร','y','y','y'],['สต็อกและสั่งซื้อ','n','y','y'],['ตั้งค่าหน่วย แพทย์ ยา · สำรองข้อมูล','n','y','y'],['พนักงาน · ค่าแรง · ค่าแพทย์','n','y','y'],['ผู้ใช้ · ตั้งค่าค่าแรง · แพ็คเกจ','n','y','y'],['ลบคนไข้ · ลบบันทึกตัวชี้วัด','n','y','y'],['เพิ่มหรือปิดบัญชี Admin','n','n','y']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v==='y'?`<span class="yn y">${ic('check')}ได้</span>`:'<span class="yn n">ไม่ได้</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="pnote">${ic('clock')}ออกจากระบบเองเมื่อไม่ได้ใช้งาน 30 นาที หรือเมื่อปิดแท็บ</p></section>`;
   $('[data-own]').onclick=()=>changePw(U,false);
   $$('#pane-users [data-reset]').forEach(b=>b.onclick=async()=>{const u=A.users.find(x=>x.id===b.dataset.reset);await setPwFor(u)});
@@ -1559,13 +1547,13 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
     {k:'claim',t:'ตรวจเบิก',s:'ตรวจเบิก',ic:sv('<path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="m9 13 2 2 4-4"/>'),
       it:[[R,'daily','ตรวจรายวัน',0,'ดูว่าแต่ละวันกรอกครบ ส่งเบิก และผ่านแล้วหรือยัง'],[R,'st15','Statement เบิก',0,'รายการเบิกของแต่ละสิทธิ์ตามช่วงวันที่'],[R,'stm','ผลตรวจ STM',0,'เทียบข้อมูลที่กรอกกับ Statement ที่ได้รับกลับมา']]},
     {k:'st',t:'สต็อก',s:'สต็อก',ic:sv('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
-      it:[[S,'dash','สรุปสต็อก',0,'ของใกล้หมด ใกล้หมดอายุ และมูลค่าคงเหลือ'],[S,'bal','ยาและวัสดุ',0,'ยอดคงเหลือ รับเข้า เบิกออก แยกตามล็อต'],[S,'po','สั่งซื้อ',0,'ใบสั่งซื้อและบริษัทยา'],[S,'hist','ประวัติเคลื่อนไหว',0,'รายการรับเข้าและเบิกออกย้อนหลัง']]},
+      it:[[S,'dash','สรุปสต็อก',1,'ของใกล้หมด ใกล้หมดอายุ และมูลค่าคงเหลือ'],[S,'bal','ยาและวัสดุ',1,'ยอดคงเหลือ รับเข้า เบิกออก แยกตามล็อต'],[S,'po','สั่งซื้อ',1,'ใบสั่งซื้อและบริษัทยา'],[S,'hist','ประวัติเคลื่อนไหว',1,'รายการรับเข้าและเบิกออกย้อนหลัง']]},
     {k:'hr',t:'บุคลากร',s:'บุคลากร',ic:sv('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
       it:[[A,'roster','เวร',0,'จัดเวรพยาบาลและผู้ช่วยรายวัน'],[A,'staff','พนักงาน',1,'รายชื่อและระดับของพนักงาน'],[A,'pay','ค่าแรง',1,'สรุปค่าแรงรายเดือน'],[A,'df','ค่าแพทย์',1,'สรุปค่าตอบแทนแพทย์']]},
     {k:'rp',t:'รายงาน',s:'รายงาน',ic:sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>'),
       it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
-      it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
+      it:[[T,'unit','ข้อมูลหน่วย',1,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',1,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',1,'สำรองและกู้คืนข้อมูล']]}];
   const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
