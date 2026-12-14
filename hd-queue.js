@@ -1,21 +1,22 @@
 /* คิวที่จัดเองในหน้าบันทึกการฟอก เก็บใน localStorage 'hdQueue' แล้ววางทับข้อมูลจาก Backup ให้ทุกหน้าเห็นตรงกัน
    d[วัน] = {l:[{h:HN,r:รอบ,s:ที่นั่ง,c:สิทธิ์,o:แพทย์,g:ชื่อยา,q:โดส,n:หมายเหตุ,b:[รอบ,ชื่อยา,โดส] ค่าเดิมจาก Backup ถ้ามี}], x:[คนที่อยู่ใน Backup แต่ถูกเอาออก {h,r,g,q}]}
-   หน้าอื่นนับเฉพาะครั้งที่มีใน Backup หรือกดรับเข้าฟอกแล้ว คิวที่จัดล่วงหน้าจึงไม่ถูกนับเป็นการฟอกและไม่ตัดสต็อก */
+   หน้าอื่นนับครั้งที่มีใน Backup, กดรับเข้าฟอกแล้ว หรือเป็นวันที่ผ่านมาแล้ว (ลงย้อนหลัง) คิวของวันนี้ที่ยังไม่กดรับและคิวล่วงหน้าจึงไม่ถูกนับและไม่ตัดสต็อก */
 window.hdQ=(()=>{
   const K='hdQueue',EP=Date.UTC(1899,11,30);
   const num=i=>{const[y,m,d]=i.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-EP)/864e5)};
   const read=()=>{try{const q=JSON.parse(localStorage.getItem(K)||'null');if(q&&q.v===1&&q.d)return q}catch(e){}return {v:1,d:{}}};
   const recs=()=>{try{return (JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{}}catch(e){return {}}};
   const came=r=>!!r&&!!(r.adm||r.dis||r.wPost!=null);
-  const days=()=>{const q=read(),R=recs();return Object.keys(q.d).sort().map(i=>({i,day:num(i),all:q.d[i].l||[],out:q.d[i].x||[],real:(q.d[i].l||[]).filter(e=>e.b||came(R[i+'|'+e.h]))}))};
+  const days=()=>{const q=read(),R=recs(),t=new Date(),now=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;return Object.keys(q.d).sort().map(i=>({i,day:num(i),all:q.d[i].l||[],out:q.d[i].x||[],real:(q.d[i].l||[]).filter(e=>e.b||i<now||came(R[i+'|'+e.h]))}))};
   const save=(i,l,x)=>{const q=read();q.d[i]={l,x};localStorage.setItem(K,JSON.stringify(q))};
   const row=(i,h)=>{const d=read().d[i];return d?(d.l||[]).find(e=>e.h===h)||null:null};
   /* รายการฟอกแบบแถว: หน้ารายงาน ตัวชี้วัด และไฟล์ส่งออก */
   const sessions=D=>{const Q=days();if(!Q.length)return;
     const ix=new Map(D.P.map((p,i)=>[p[0],i])),by=new Map(Q.map(d=>[d.day,d])),old=new Map(),A=[];
-    D.S.forEach((s,i)=>{const x=D.X?D.X[i]:null;if(by.has(s[1]))old.set(s[0]+'|'+s[1],x);else A.push([s,x])});
+    Q.forEach(d=>{d.off=new Set(d.out.concat(d.real).map(e=>e.h))});
+    D.S.forEach((s,i)=>{const x=D.X?D.X[i]:null,d=by.get(s[1]);if(d&&d.off.has(D.P[s[0]][0]))old.set(s[0]+'|'+s[1],x);else A.push([s,x])});
     const dr=g=>{if(!D.DRUGS||!g)return 0;let i=D.DRUGS.indexOf(g);if(i<0){D.DRUGS.push(g);i=D.DRUGS.length-1}return i};let top=0;
-    Q.forEach(d=>d.real.forEach(e=>{const p=ix.get(e.h);if(p==null)return;top=Math.max(top,d.day);A.push([[p,d.day,e.r,e.s,e.c,e.o,dr(e.g),e.q,e.n||''],old.get(p+'|'+d.day)||null])}));
+    Q.forEach(d=>d.real.forEach(e=>{const p=ix.get(e.h);if(p==null)return;top=Math.max(top,d.day);A.push([[p,d.day,e.r,e.s,e.c,e.o,dr(e.g),e.q,e.n||'',e.b?0:1],old.get(p+'|'+d.day)||null])}));
     A.sort((a,b)=>a[0][1]-b[0][1]);D.S=A.map(a=>a[0]);if(D.X)D.X=A.map(a=>a[1]);
     if(D.ref&&top){const t=new Date(EP+top*864e5),c=Date.UTC(...D.ref);if(+t>c)D.ref=[t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()]}};
   /* จำนวนคนไข้ต่อรอบ: หน้าเวรและค่าแรง */
