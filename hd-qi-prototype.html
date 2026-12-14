@@ -5,11 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ตัวชี้วัดคุณภาพ</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=116"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
-<script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
-try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html')return;/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
-const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
-if(a&&Date.now()-a.t<=18e5&&U.some(u=>u.id===a.id&&u.active!==false))return;sessionStorage.removeItem('hdAuth');out()}catch(e){out()}})();</script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=117"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -450,7 +446,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 /*kb102 ปุ่มลัดคีย์บอร์ด: อยู่มุมล่างซ้ายในจอ (เดิมอิงแถบเมนูด้านซ้ายที่เลิกใช้แล้ว) และซ่อนบนจอสัมผัส*/.keys{left:16px!important;bottom:16px!important}.keys>.btn{background:#fff!important;border-color:var(--line)!important;color:var(--ink-2)!important;box-shadow:0 2px 8px rgba(31,41,51,.12)}.keys>.btn:hover{background:var(--olive-50)!important}.keys .menu{left:0!important;bottom:calc(100% + 8px)!important}@media(max-width:1399px){.keys{display:none!important}}
 /*tap102 กราฟเดือนบนมือถือ: แท่งกว้างพอกด เลื่อนข้างได้ในกราฟ*/@media(max-width:600px){.months{grid-template-columns:repeat(12,44px)!important;gap:4px!important;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin}.mo{min-width:44px}}
 </style>
-<link rel="stylesheet" href="hd-base.css?v=116">
+<link rel="stylesheet" href="hd-base.css?v=117">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1090,11 +1086,10 @@ b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb)
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
       it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
   const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
-  /*role116 บัญชีพนักงาน: ไม่แสดงเมนูที่เฉพาะแอดมินใช้ได้*/if(window.hdNurse)G.forEach(g=>{g.it=g.it.filter(x=>!x[3])});
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
   const page=location.pathname.split('/').pop()||P;
-  const staff=()=>{try{const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),L=JSON.parse(localStorage.getItem('hdAdmin')||'null');const u=((L&&L.users)||[]).find(x=>a&&x.id===a.id);return !!u&&u.role==='staff'}catch(e){return false}};
+  const staff=()=>!hdAdm();/*รายการที่ต้องเข้าสู่ระบบแอดมิน แสดงรูปกุญแจ*/
   const where=()=>{const h0=location.hash.slice(1),h=h0;let gi=-1,ii=-1;
     G.forEach((g,i)=>g.it.forEach((x,j)=>{if(gi<0&&x[0]===page&&(x[1]===h||(!x[1])))gi=i,ii=j}));
     if(gi<0)G.forEach((g,i)=>g.it.forEach((x,j)=>{if(gi<0&&x[0]===page&&x[1]===DEF[page])gi=i,ii=j}));
@@ -1116,7 +1111,7 @@ b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb)
   const closeSheet=()=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');if(shBack&&shBack.focus)shBack.focus({preventScroll:true})};
   addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});addEventListener('pagehide',closeSheet);
   const openSheet=()=>{const [gi,ii]=where();shBack=document.activeElement;
-    sheet.innerHTML=`<div class="mss"></div><div class="msp" role="dialog" aria-modal="true" aria-label="เมนูทั้งหมด"><div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<div class="mg"><a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.k==='hr'?g.it[0][2]:g.t}</a></div>`:`<div class="mg"><b>${g.ic}${g.t}</b><div class="mgs">${g.it.map((x,j)=>`<a href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')}</div></div>`).join('')}</div></div>`;
+    sheet.innerHTML=`<div class="mss"></div><div class="msp" role="dialog" aria-modal="true" aria-label="เมนูทั้งหมด"><div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<div class="mg"><a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.k==='hr'?g.it[0][2]:g.t}</a></div>`:`<div class="mg"><b>${g.ic}${g.t}</b><div class="mgs">${g.it.map((x,j)=>`<a href="${href(x)}"${x[3]&&staff()?' class="lk"':''}${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')}</div></div>`).join('')}</div></div>`;
     sheet.querySelector('.mh button').onclick=closeSheet;sheet.querySelector('.mss').onclick=closeSheet;sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSheet));
     sheet.classList.add('on');sheet.querySelector('.mh button').focus({preventScroll:true})};
   const bots=[...document.querySelectorAll('nav.bnav')];
@@ -1151,7 +1146,7 @@ b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb)
     bar.querySelectorAll('a[data-g]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===g.k));
     bots.forEach(b=>b.querySelectorAll('a[data-g]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===g.k||(a.dataset.g==='menu'&&!BOT.includes(g.k)))));
     if(nav)[...nav.children].forEach((a,j)=>{a.toggleAttribute('aria-current',j===ii);a.classList.toggle('lk',!!g.it[j][3]&&st)})};
-  draw();addEventListener('hashchange',()=>setTimeout(draw,0));
+  draw();addEventListener('hashchange',()=>setTimeout(draw,0));addEventListener('hdauth',()=>setTimeout(draw,0));
 })();
 </script>
 <script>/*whoall*/
@@ -1164,13 +1159,13 @@ b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb)
     const L=JSON.parse(localStorage.getItem('hdAdmin')||'null'),u=((L&&L.users)||[]).find(x=>x.id===a.id&&x.active!==false);if(!u)return null;
     if(touch)sessionStorage.setItem(AK,JSON.stringify({id:a.id,t:Date.now()}));return u}catch(e){return null}};
   const page=location.pathname.split('/').pop(),isAdmin=page==='hd-admin-prototype.html';
-  const inUrl=()=>isAdmin?'#pay':'hd-admin-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:''))+'#pay';
   const icU='<svg class="ic"><use href="#i-user"/></svg>';const icA='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 8-4.9"/><path d="M17.5 12.5l4 1.5v3c0 2.3-1.6 3.9-4 4.8-2.4-.9-4-2.5-4-4.8v-3z"/><path d="m15.9 17.2 1.2 1.2 2-2.2"/></svg>';
   let last=null;
   const draw=force=>{const u=me(),k=u?u.id+u.role+u.user:'';if(!force&&k===last)return;last=k;
     if(u)box.innerHTML=`<button type="button" class="whoc" aria-label="${E(u.user)} ${R[u.role]||''}" aria-expanded="false">${u.role==='staff'?icU:icA}<b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></button><button class="wbtn wout" type="button">ออกจากระบบ</button><div class="wmenu" hidden><span><b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></span><button class="wbtn wout" type="button">ออกจากระบบ</button></div>`;
-    else{location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
-    box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.replace('hd-login-prototype.html')});
+    else{box.innerHTML='<button type="button" class="whoc win" aria-label="เข้าสู่ระบบแอดมิน"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>เข้าสู่ระบบแอดมิน</b></button>';
+      box.querySelector('.win').onclick=async()=>{if(await hdLogin('เข้าแล้วเปิดดูค่าแรง พนักงาน ผู้ใช้ และแก้ตั้งค่าได้'))dispatchEvent(new Event('hdin'))};return}
+    box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.reload()});
     const c=box.querySelector('.whoc'),m=box.querySelector('.wmenu');
     if(c)c.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
   document.addEventListener('click',e=>{const m=box.querySelector('.wmenu');if(m&&!m.hidden&&!box.contains(e.target)){m.hidden=true;box.querySelector('.whoc').setAttribute('aria-expanded','false')}});
@@ -1180,13 +1175,9 @@ b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb)
 </script>
 <script>/*hdx*/
 (()=>{const J=(s,k)=>{try{return JSON.parse(s.getItem(k)||'null')}catch(e){return null}};
-  window.hdMe=()=>{const a=J(sessionStorage,'hdAuth'),L=J(localStorage,'hdAdmin');return ((L&&L.users)||[]).find(x=>a&&x.id===a.id)||null};
-  window.hdRole=()=>{const u=hdMe();return u?u.role:'staff'};
-  window.hdIsAdmin=()=>hdRole()!=='staff';
   /* รายชื่อให้เลือกเป็นผู้บันทึก: แพทย์ (จากหน้านี้) + พยาบาล/ผู้ช่วย (จากหน้าพนักงาน) */
   window.hdPeople=docs=>{const L=J(localStorage,'hdAdmin'),st=((L&&L.staff)||[]).filter(s=>s.active!==false&&s.name);
     return [['แพทย์',(docs||[]).filter(Boolean)],['พยาบาล',st.filter(s=>s.role!=='aide').map(s=>s.name)],['ผู้ช่วย',st.filter(s=>s.role==='aide').map(s=>s.name)]].filter(g=>g[1].length)};
-  window.hdNeedAdmin=(what,toastFn)=>{if(hdIsAdmin())return true;(toastFn||(()=>{}))(`${what}ได้เฉพาะบัญชี Admin`,true);return false};
 })();</script>
 <script>/*rsp70*/(()=>{const CFG=[['table.st15',2,1],['table.pay',1,0],['table.perm',1,0],['table.yt',1,0],['#pane-home table.rt',1,0]];
 const lab=t=>{const h=t.tHead&&t.tHead.rows[0];if(!h)return;const L=[];[...h.cells].forEach(c=>{for(let i=0;i<c.colSpan;i++)L.push(c.textContent.replace(/\s+/g,' ').trim())});

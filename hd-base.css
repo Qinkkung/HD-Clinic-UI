@@ -66,3 +66,18 @@ dialog,dialog *,.drawer,.drawer *,.msheet *,body.smodal #sForm{overscroll-behavi
 .qhide{display:none!important}
 table.qon tfoot{display:none}
 @media(max-width:767px){.hs{width:100%}}
+
+/* กล่องเข้าสู่ระบบแอดมิน (hd-role.js) */
+.hdlg label{display:block;margin:0 0 12px;font-weight:600;color:var(--ink)}
+.hdlg input{display:block;width:100%;height:44px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-weight:400;font-size:16px;background:#fff;color:var(--ink);box-sizing:border-box}
+.hdlg input:focus{outline:3px solid var(--lime);border-color:var(--olive)}
+.hdlg .lgp{position:relative;display:block}.hdlg .lgp input{padding-right:72px}
+.hdlg .lgp button{position:absolute;right:4px;top:4px;height:36px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--olive-700);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+.hdlg .lgh{margin:0;color:var(--warn-ink);font-size:.875rem}.hdlg .lge{margin:4px 0 0!important;color:#A33A2B;font-weight:600}
+
+/* เมนูที่ต้องเข้าสู่ระบบแอดมิน: รูปกุญแจ */
+html nav.gnav a.lk::after,.msheet a.lk::after{content:"";display:inline-block;width:14px;height:14px;margin-left:6px;border-radius:0;opacity:.7;vertical-align:-2px;background:currentColor;-webkit-mask:var(--lock) center/contain no-repeat;mask:var(--lock) center/contain no-repeat}
+:root{--lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
+.msheet a.lk{gap:0}
+html .whoall .whoc.win::after{display:none!important}
+@media(min-width:768px){html .mbar .whoall .whoc.win{border:1px solid var(--line);background:#fff}}

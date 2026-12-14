@@ -5,11 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แอดมิน</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=116"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
-<script>/*gate*/(()=>{if(!/^(https?|file):$/.test(location.protocol)){const m='<div style="font-family:sans-serif;padding:40px"><p>เปิดไฟล์ตรง ๆ ไม่ได้ ให้เปิดผ่าน http://localhost:8765/hd-login-prototype.html</p><a href="http://localhost:8765/hd-login-prototype.html">เปิดหน้าเข้าสู่ระบบ</a></div>';document.documentElement.style.visibility='hidden';addEventListener('DOMContentLoaded',()=>{document.body.innerHTML=m;document.documentElement.style.visibility=''});throw 0}const pg=location.pathname.split('/').pop(),out=()=>{document.documentElement.style.visibility='hidden';location.replace('hd-login-prototype.html?next='+encodeURIComponent(pg+(/^#[a-z]+$/.test(location.hash)?location.hash:'')))};
-try{const L=localStorage.getItem('hdAdmin');if(!L&&pg==='hd-admin-prototype.html'){/*seed86 เปิดครั้งแรก: สร้างบัญชีตั้งต้นแล้วกลับหน้าเข้าสู่ระบบ ไม่ต้องเห็นหน้านี้*/if(/[?&]seed=1/.test(location.search))document.documentElement.style.visibility='hidden';return}/* เครื่องใหม่: ให้หน้าแอดมินสร้างบัญชีตั้งต้นก่อน */
-const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),U=(JSON.parse(L||'null')||{}).users||[];
-if(a&&Date.now()-a.t<=18e5&&U.some(u=>u.id===a.id&&u.active!==false))return;sessionStorage.removeItem('hdAuth');out()}catch(e){out()}})();</script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=117"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -871,7 +867,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 .tier.on{border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}.tier .btn{justify-content:center;width:100%;margin-top:8px}
 @media(max-width:767px){.pcur{grid-template-columns:1fr}.pcur dl{grid-row:auto;gap:8px 24px}.pact2{justify-content:stretch}.pact2 .btn{flex:1 1 100%;justify-content:center}.pcy{width:100%}}
 </style>
-<link rel="stylesheet" href="hd-base.css?v=116">
+<link rel="stylesheet" href="hd-base.css?v=117">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1029,7 +1025,7 @@ const LOCKED=['pay','df','staff','set','users','pkg'];
 const NEXT=new URLSearchParams(location.search).get('next');
 let pane='roster';
 function route(){const h=location.hash.slice(1);pane=PANES[h]?h:'roster';render()}
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',route);window.addEventListener('hdin',()=>location.reload());
 function render(){
   const a=auth();
   $$('.seg a').forEach(x=>{x.toggleAttribute('aria-current',x.dataset.pane===pane);x.classList.toggle('lk',LOCKED.includes(x.dataset.pane)&&!isAdm(a))});
@@ -1042,42 +1038,11 @@ function render(){
 }
 
 /* ---------- หน้าเข้าสู่ระบบ ---------- */
-let fails=0,lockUntil=0;
 function renderLogin(){
-  $('#pane-lock').innerHTML=`<section class="card login">
-    <div class="lic">${ic('lock')}</div>
-    <h2>เข้าสู่ระบบแอดมิน</h2>
-    ${(()=>{const a=auth();return a?`<p class="warnbox">${ic('info')}<span>ตอนนี้เข้าสู่ระบบเป็น <b>${esc(a.user)}</b> (พนักงาน) หน้านี้ต้องใช้บัญชีแอดมิน</span></p>`:''})()}
-    <p class="muted">${esc(PANES[pane])} ${pane==='pkg'?'เป็นข้อมูลการใช้งานและแพ็คเกจ':pane==='users'?'เป็นการจัดการผู้ใช้':'มีข้อมูลค่าตอบแทนของพนักงาน'} เปิดได้เฉพาะแอดมิน</p>
-    <form id="lgForm" autocomplete="off" novalidate>
-      <label class="f">ชื่อผู้ใช้<input id="lgUser" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
-      <label class="f">รหัสผ่าน<span class="pwrow"><input id="lgPass" type="password" autocomplete="current-password"><button type="button" class="btn icon ghost" id="lgEye" aria-label="แสดงรหัสผ่าน" aria-pressed="false">${ic('eye')}</button></span></label>
-      <p class="hint" id="lgHint" aria-live="polite"></p>
-      <p class="ferr" id="lgErr" hidden></p>
-      <button class="btn primary wide" type="submit" id="lgGo">เข้าสู่ระบบ</button>
-    </form>
-      </section>`;
-  const p=$('#lgPass');
-  $('#lgEye').onclick=e=>{const on=p.type==='password';p.type=on?'text':'password';e.currentTarget.setAttribute('aria-pressed',on)};
-  const hint=e=>{const v=p.value,caps=e&&e.getModifierState&&e.getModifierState('CapsLock');$('#lgHint').textContent=/[฀-๿]/.test(v)?'รหัสผ่านมีตัวอักษรไทย ตรวจว่าแป้นพิมพ์เป็นภาษาอังกฤษ':caps?'เปิด Caps Lock อยู่':''};
-  p.addEventListener('keyup',hint);p.addEventListener('input',hint);
-  setTimeout(()=>$('#lgUser').focus(),0);
-  $('#lgForm').onsubmit=async e=>{e.preventDefault();
-    const err=m=>{$('#lgErr').textContent=m;$('#lgErr').hidden=false;p.value='';p.focus()};
-    if(Date.now()<lockUntil)return err(`ใส่ผิดหลายครั้ง ลองใหม่ในอีก ${Math.ceil((lockUntil-Date.now())/1000)} วินาที`);
-    $('#lgGo').disabled=true;
-    const name=$('#lgUser').value.trim().toLowerCase(),raw=p.value;
-    const u=A.users.find(x=>x.user.toLowerCase()===name);
-    await new Promise(r=>setTimeout(r,u?50:600));
-    const hs=[pwHash(u?u.salt:'',raw),pwHash(u?u.salt:'',raw.trim())];const ok=u&&u.active!==false&&hs.some(h=>h===u.hash||(u.alt&&h===u.alt));
-    $('#lgGo').disabled=false;
-    if(!ok){fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}await new Promise(r=>setTimeout(r,500));return err('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง')}
-    fails=0;u.lastLogin=new Date().toISOString();save();
-    sessionStorage.setItem(AK,JSON.stringify({id:u.id,t:Date.now()}));wasIn=true;
-    toast('ยินดีต้อนรับ '+u.user);
-    if(u.mustChange){await changePw(u,true)}
-    if(NEXT&&/^hd-[a-z]+-prototype\.html(#[a-z]+)?$/.test(NEXT)){location.href=NEXT;return}
-    render()};
+  $('#pane-lock').innerHTML=`<section class="card login"><div class="lic">${ic('lock')}</div><h2>${esc(PANES[pane])}</h2>
+    <p class="muted">${pane==='pkg'?'ข้อมูลการใช้งานและแพ็คเกจ':pane==='users'?'การจัดการผู้ใช้':'มีข้อมูลค่าตอบแทนของพนักงาน'} เปิดได้เฉพาะ Admin</p>
+    <button class="btn primary wide" type="button" id="lgOpen">เข้าสู่ระบบแอดมิน</button></section>`;
+  $('#lgOpen').onclick=async()=>{if(await hdLogin(`เข้าสู่ระบบเพื่อเปิดหน้า${PANES[pane]}`))location.reload()};
 }
 
 /* ---------- กล่องโต้ตอบ ---------- */
@@ -1159,7 +1124,6 @@ function renderRoster(){
     <tbody>${rows||`<tr><td colspan="6" class="empty">ยังไม่มีพนักงาน <a href="#staff">เพิ่มพนักงาน</a></td></tr>`}</tbody></table></div>
     <p class="lvkey">${ic('info')}<span>กดช่องเพื่อลงเวร บันทึกทันที · ลา: ${lvc.map(l=>`<b>${esc(l.code)}</b> ${esc(l.name.replace(/\s*\(.*\)$/,''))}`).join(' · ')} · เฉพาะพนักงานประจำได้เคสชดเชย</span></p></section>`;
   $('#pane-roster').innerHTML=h;
-  /*role116 พนักงานดูเวรได้อย่างเดียว*/const vo=!isAdm(auth());$('#pane-roster').classList.toggle('ro',vo);if(vo){$$('#pane-roster .rtab input,#pane-roster .rtab select').forEach(e=>e.disabled=true);$$('#pane-roster [data-po],#dCopy,#dExtra').forEach(e=>e.remove());const k=$('#pane-roster .lvkey span');if(k)k.innerHTML=k.innerHTML.replace('กดช่องเพื่อลงเวร บันทึกทันที','ดูได้อย่างเดียว Admin เป็นผู้จัดเวร')}
   const go=d=>{day=d;renderRoster()};
   $('#dPrev').onclick=()=>go(addDay(day,-1));$('#dNext').onclick=()=>go(addDay(day,1));$('#dToday').onclick=()=>go(today());
   $('#dPick').onclick=e=>openCal(e.currentTarget,day,go);
@@ -1172,8 +1136,7 @@ function renderRoster(){
     const ok=await modal(`จำนวนคนไข้ รอบ ${r}`,`<p class="muted">จากบันทึกการฟอก: ${base} คน ใช้กรณีบันทึกการฟอกยังไม่ครบ</p><div class="stepper" data-min="0" data-max="20" data-step="1"><button type="button" data-st="-1" aria-label="ลด">${ic('minus')}</button><output id="poV">${cur}</output><button type="button" data-st="1" aria-label="เพิ่ม">${ic('plus')}</button><span class="u">คน</span></div>`,
       [{label:'ใช้ตามบันทึก',value:'reset'},{label:'ยกเลิก',value:false},{label:'บันทึก',value:true,cls:'primary'}]);
     if(!ok)return;const x=rRound(day,r,true);x.po=ok==='reset'?'':+$('#poV').textContent;if(x.po===base)x.po='';cleanDay(day);save();renderRoster();toast('บันทึกจำนวนคนไข้แล้ว')});
-  if(vo)return;
-  if($('#dExtra'))$('#dExtra').onclick=()=>{extraR=extraR===day?null:day;renderRoster()};
+    if($('#dExtra'))$('#dExtra').onclick=()=>{extraR=extraR===day?null:day;renderRoster()};
   $('#dCopy').onclick=async()=>{let d=addDay(day,-1),k=0;while(!A.roster[d]&&k<60){d=addDay(d,-1);k++}
     if(!A.roster[d])return toast('ไม่พบเวรใน 60 วันก่อนหน้า',1);
     if(A.roster[day]&&!(await confirmBox('คัดลอกเวร',`<p>แทนที่เวรของ ${dNice(day)} ด้วยเวรของ <b>${dNice(d)}</b>?</p>`,'คัดลอก')))return;
@@ -1407,19 +1370,18 @@ function renderSet(){
 function renderUsers(){
   const me=auth(),god=me.role==='god',U=A.users.find(x=>x.id===me.id);
   const when=s=>{if(!s)return 'ยังไม่เคยเข้า';const d=new Date(s);return `เข้าล่าสุด ${dNice(iso(d))} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
-  $('#pane-users').innerHTML=`<section class="card"><h2>${ic('shield')}ผู้ใช้ระบบ <span class="note">${god?'God Admin เพิ่ม Admin และพนักงานได้':'Admin เพิ่มและแก้ไขบัญชีพนักงานได้'}</span></h2>
+  $('#pane-users').innerHTML=`<section class="card"><h2>${ic('shield')}ผู้ใช้ระบบ <span class="note">${god?'God Admin เพิ่มและปิดบัญชี Admin ได้':'เพิ่มหรือปิดบัญชีทำได้เฉพาะ God Admin'}</span></h2>
     <div data-hs="users" data-ph="ค้นหาชื่อผู้ใช้" data-rows="#pane-users .urow"></div>${A.users.map(u=>`<div class="lrow urow${u.active===false?' off':''}"><span class="av">${ic(u.role==='god'?'shield':'user')}</span><span><b>${esc(u.user)}${u.id===me.id?' <small class="you">คุณ</small>':''}</b><small><span class="rp ${u.role}">${ROLE_U[u.role]}</span> · ${u.active===false?'ปิดใช้งาน':when(u.lastLogin)}${u.mustChange?' · ต้องตั้งรหัสใหม่':''}</small></span>
       <span class="acts2">${u.id===me.id?`<button class="btn sm" type="button" data-own>${ic('lock')}เปลี่ยนรหัสผ่าน</button>`:(god&&u.role!=='god')||u.role==='staff'?`<button class="btn sm" type="button" data-reset="${u.id}">ตั้งรหัสใหม่</button><button class="btn sm" type="button" data-tog="${u.id}">${u.active===false?'เปิดใช้งาน':'ปิดใช้งาน'}</button><button class="btn icon ghost sm" type="button" data-udel="${u.id}" aria-label="ลบ ${esc(u.user)}">${ic('trash')}</button>`:''}</span></div>`).join('')}
-    <div class="acts uadd"><button class="btn" type="button" id="uStaff">${ic('plus')}เพิ่มพนักงาน</button>${god?`<button class="btn" type="button" id="uAdd">${ic('plus')}เพิ่ม Admin</button>`:''}</div></section>
-    <section class="card"><h2>${ic('info')}สิทธิ์การใช้งาน</h2><div class="tblwrap"><table class="at perm"><thead><tr><th>เมนู</th><th>พนักงาน</th><th>Admin</th><th>God Admin</th></tr></thead><tbody>
-    ${[['บันทึกการฟอก · เวชระเบียน · ตัวชี้วัด','y','y','y'],['ตรวจเบิก · รายงาน','y','y','y'],['สต็อกและสั่งซื้อ','y','y','y'],['ข้อมูลหน่วย · แพทย์และยา · สำรองข้อมูล','y','y','y'],['ดูตารางเวร','y','y','y'],['จัดเวร · พนักงาน · ค่าแรง · ค่าแพทย์','n','y','y'],['ผู้ใช้ · ตั้งค่าค่าแรง · แพ็คเกจ','n','y','y'],['ลบคนไข้ · ลบบันทึกตัวชี้วัด · กู้คืนหรือล้างข้อมูล','n','y','y'],['เพิ่มหรือปิดบัญชี Admin','n','n','y']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v==='y'?`<span class="yn y">${ic('check')}ได้</span>`:'<span class="yn n">ไม่ได้</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${god?`<div class="acts uadd"><button class="btn" type="button" id="uAdd">${ic('plus')}เพิ่ม Admin</button></div>`:''}</section>
+    <section class="card"><h2>${ic('info')}สิทธิ์การใช้งาน</h2><div class="tblwrap"><table class="at perm"><thead><tr><th>เมนู</th><th>ไม่ต้องเข้าสู่ระบบ</th><th>Admin</th><th>God Admin</th></tr></thead><tbody>
+    ${[['บันทึกการฟอก · เวชระเบียน · ตัวชี้วัด','y','y','y'],['ตรวจเบิก · รายงาน','y','y','y'],['สต็อกและสั่งซื้อ · เวร','y','y','y'],['ดูข้อมูลหน่วย แพทย์ ยา · ดาวน์โหลดสำรองข้อมูล','y','y','y'],['แก้ข้อมูลหน่วย แพทย์ ยา','n','y','y'],['พนักงาน · ค่าแรง · ค่าแพทย์','n','y','y'],['ผู้ใช้ · ตั้งค่าค่าแรง · แพ็คเกจ','n','y','y'],['ลบคนไข้ · ลบบันทึกตัวชี้วัด · กู้คืนหรือล้างข้อมูล','n','y','y'],['เพิ่มหรือปิดบัญชี Admin','n','n','y']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v==='y'?`<span class="yn y">${ic('check')}ได้</span>`:'<span class="yn n">ไม่ได้</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="pnote">${ic('clock')}ออกจากระบบเองเมื่อไม่ได้ใช้งาน 30 นาที หรือเมื่อปิดแท็บ</p></section>`;
   $('[data-own]').onclick=()=>changePw(U,false);
   $$('#pane-users [data-reset]').forEach(b=>b.onclick=async()=>{const u=A.users.find(x=>x.id===b.dataset.reset);await setPwFor(u)});
   $$('#pane-users [data-tog]').forEach(b=>b.onclick=()=>{const u=A.users.find(x=>x.id===b.dataset.tog);u.active=u.active===false;save();renderUsers();toast(u.active?'เปิดใช้งานแล้ว':'ปิดใช้งานแล้ว')});
   $$('#pane-users [data-udel]').forEach(b=>b.onclick=async()=>{const u=A.users.find(x=>x.id===b.dataset.udel);if(await confirmBox('ลบผู้ใช้',`<p>ลบผู้ใช้ <b>${esc(u.user)}</b> (${ROLE_U[u.role]})? เข้าระบบด้วยชื่อนี้ไม่ได้อีก</p>`,'ลบ',true)){A.users=A.users.filter(x=>x!==u);save();renderUsers();toast('ลบผู้ใช้แล้ว')}});
   if($('#uAdd'))$('#uAdd').onclick=()=>setPwFor(null,'admin');
-  $('#uStaff').onclick=()=>setPwFor(null,'staff');
 }
 async function setPwFor(u,role){role=role||'admin';
   const html=`${u?`<p>ตั้งรหัสผ่านใหม่ให้ <b>${esc(u.user)}</b></p>`:'<label class="f">ชื่อผู้ใช้<input id="nu" autocomplete="off" autocapitalize="off" spellcheck="false"><small>ภาษาอังกฤษ ตัวเลข . _ - อย่างน้อย 3 ตัว</small></label>'}
@@ -1598,11 +1560,10 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
       it:[[T,'unit','ข้อมูลหน่วย',0,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',0,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',0,'สำรองและกู้คืนข้อมูล']]}];
   const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
-  /*role116 บัญชีพนักงาน: ไม่แสดงเมนูที่เฉพาะแอดมินใช้ได้*/if(window.hdNurse)G.forEach(g=>{g.it=g.it.filter(x=>!x[3])});
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
   const page=location.pathname.split('/').pop()||P;
-  const staff=()=>{try{const a=JSON.parse(sessionStorage.getItem('hdAuth')||'null'),L=JSON.parse(localStorage.getItem('hdAdmin')||'null');const u=((L&&L.users)||[]).find(x=>a&&x.id===a.id);return !!u&&u.role==='staff'}catch(e){return false}};
+  const staff=()=>!hdAdm();/*รายการที่ต้องเข้าสู่ระบบแอดมิน แสดงรูปกุญแจ*/
   const where=()=>{const h0=location.hash.slice(1),h=h0;let gi=-1,ii=-1;
     G.forEach((g,i)=>g.it.forEach((x,j)=>{if(gi<0&&x[0]===page&&(x[1]===h||(!x[1])))gi=i,ii=j}));
     if(gi<0)G.forEach((g,i)=>g.it.forEach((x,j)=>{if(gi<0&&x[0]===page&&x[1]===DEF[page])gi=i,ii=j}));
@@ -1624,7 +1585,7 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
   const closeSheet=()=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');if(shBack&&shBack.focus)shBack.focus({preventScroll:true})};
   addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});addEventListener('pagehide',closeSheet);
   const openSheet=()=>{const [gi,ii]=where();shBack=document.activeElement;
-    sheet.innerHTML=`<div class="mss"></div><div class="msp" role="dialog" aria-modal="true" aria-label="เมนูทั้งหมด"><div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<div class="mg"><a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.k==='hr'?g.it[0][2]:g.t}</a></div>`:`<div class="mg"><b>${g.ic}${g.t}</b><div class="mgs">${g.it.map((x,j)=>`<a href="${href(x)}"${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')}</div></div>`).join('')}</div></div>`;
+    sheet.innerHTML=`<div class="mss"></div><div class="msp" role="dialog" aria-modal="true" aria-label="เมนูทั้งหมด"><div class="mh"><b>เมนูทั้งหมด</b><button type="button" aria-label="ปิด">${I_X}</button></div><div class="ml">${G.map((g,i)=>g.it.length===1?`<div class="mg"><a href="${href(g.it[0])}"${i===gi?' aria-current="page"':''}>${g.ic}${g.k==='hr'?g.it[0][2]:g.t}</a></div>`:`<div class="mg"><b>${g.ic}${g.t}</b><div class="mgs">${g.it.map((x,j)=>`<a href="${href(x)}"${x[3]&&staff()?' class="lk"':''}${i===gi&&j===ii?' aria-current="page"':''}>${x[2]}</a>`).join('')}</div></div>`).join('')}</div></div>`;
     sheet.querySelector('.mh button').onclick=closeSheet;sheet.querySelector('.mss').onclick=closeSheet;sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSheet));
     sheet.classList.add('on');sheet.querySelector('.mh button').focus({preventScroll:true})};
   const bots=[...document.querySelectorAll('nav.bnav')];
@@ -1659,7 +1620,7 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
     bar.querySelectorAll('a[data-g]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===g.k));
     bots.forEach(b=>b.querySelectorAll('a[data-g]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.g===g.k||(a.dataset.g==='menu'&&!BOT.includes(g.k)))));
     if(nav)[...nav.children].forEach((a,j)=>{a.toggleAttribute('aria-current',j===ii);a.classList.toggle('lk',!!g.it[j][3]&&st)})};
-  draw();addEventListener('hashchange',()=>setTimeout(draw,0));
+  draw();addEventListener('hashchange',()=>setTimeout(draw,0));addEventListener('hdauth',()=>setTimeout(draw,0));
 })();
 </script>
 <script>/*whoall*/
@@ -1672,13 +1633,13 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
     const L=JSON.parse(localStorage.getItem('hdAdmin')||'null'),u=((L&&L.users)||[]).find(x=>x.id===a.id&&x.active!==false);if(!u)return null;
     if(touch)sessionStorage.setItem(AK,JSON.stringify({id:a.id,t:Date.now()}));return u}catch(e){return null}};
   const page=location.pathname.split('/').pop(),isAdmin=page==='hd-admin-prototype.html';
-  const inUrl=()=>isAdmin?'#pay':'hd-admin-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:''))+'#pay';
   const icU='<svg class="ic"><use href="#i-user"/></svg>';const icA='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 8-4.9"/><path d="M17.5 12.5l4 1.5v3c0 2.3-1.6 3.9-4 4.8-2.4-.9-4-2.5-4-4.8v-3z"/><path d="m15.9 17.2 1.2 1.2 2-2.2"/></svg>';
   let last=null;
   const draw=force=>{const u=me(),k=u?u.id+u.role+u.user:'';if(!force&&k===last)return;last=k;
     if(u)box.innerHTML=`<button type="button" class="whoc" aria-label="${E(u.user)} ${R[u.role]||''}" aria-expanded="false">${u.role==='staff'?icU:icA}<b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></button><button class="wbtn wout" type="button">ออกจากระบบ</button><div class="wmenu" hidden><span><b>${E(u.user)}</b><span class="rp ${u.role}">${R[u.role]||''}</span></span><button class="wbtn wout" type="button">ออกจากระบบ</button></div>`;
-    else{if(/[?&]seed=1/.test(location.search))return;/*seed86*/location.replace('hd-login-prototype.html?next='+encodeURIComponent(page+(/^#[a-z]+$/.test(location.hash)?location.hash:'')));return}
-    box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.replace('hd-login-prototype.html')});
+    else{box.innerHTML='<button type="button" class="whoc win" aria-label="เข้าสู่ระบบแอดมิน"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>เข้าสู่ระบบแอดมิน</b></button>';
+      box.querySelector('.win').onclick=async()=>{if(await hdLogin('เข้าแล้วเปิดดูค่าแรง พนักงาน ผู้ใช้ และแก้ตั้งค่าได้'))dispatchEvent(new Event('hdin'))};return}
+    box.querySelectorAll('.wout').forEach(b=>b.onclick=()=>{sessionStorage.removeItem(AK);location.reload()});
     const c=box.querySelector('.whoc'),m=box.querySelector('.wmenu');
     if(c)c.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;c.setAttribute('aria-expanded',!m.hidden)}};
   document.addEventListener('click',e=>{const m=box.querySelector('.wmenu');if(m&&!m.hidden&&!box.contains(e.target)){m.hidden=true;box.querySelector('.whoc').setAttribute('aria-expanded','false')}});
@@ -1688,20 +1649,16 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
 </script>
 <script>/*hdx*/
 (()=>{const J=(s,k)=>{try{return JSON.parse(s.getItem(k)||'null')}catch(e){return null}};
-  window.hdMe=()=>{const a=J(sessionStorage,'hdAuth'),L=J(localStorage,'hdAdmin');return ((L&&L.users)||[]).find(x=>a&&x.id===a.id)||null};
-  window.hdRole=()=>{const u=hdMe();return u?u.role:'staff'};
-  window.hdIsAdmin=()=>hdRole()!=='staff';
   /* รายชื่อให้เลือกเป็นผู้บันทึก: แพทย์ (จากหน้านี้) + พยาบาล/ผู้ช่วย (จากหน้าพนักงาน) */
   window.hdPeople=docs=>{const L=J(localStorage,'hdAdmin'),st=((L&&L.staff)||[]).filter(s=>s.active!==false&&s.name);
     return [['แพทย์',(docs||[]).filter(Boolean)],['พยาบาล',st.filter(s=>s.role!=='aide').map(s=>s.name)],['ผู้ช่วย',st.filter(s=>s.role==='aide').map(s=>s.name)]].filter(g=>g[1].length)};
-  window.hdNeedAdmin=(what,toastFn)=>{if(hdIsAdmin())return true;(toastFn||(()=>{}))(`${what}ได้เฉพาะบัญชี Admin`,true);return false};
 })();</script>
 <script>/*rsp70*/(()=>{const CFG=[['table.st15',2,1],['table.pay',1,0],['table.perm',1,0],['table.yt',1,0],['#pane-home table.rt',1,0]];
 const lab=t=>{const h=t.tHead&&t.tHead.rows[0];if(!h)return;const L=[];[...h.cells].forEach(c=>{for(let i=0;i<c.colSpan;i++)L.push(c.textContent.replace(/\s+/g,' ').trim())});
   const ti=+t.dataset.rspT||1;[...t.tBodies].concat(t.tFoot?[t.tFoot]:[]).forEach(b=>[...b.rows].forEach(r=>{let k=0;[...r.cells].forEach(c=>{if(c.colSpan===1){c.setAttribute('data-l',L[k]||'');c.classList.toggle('rsp-t',k===ti-1);c.classList.toggle('rsp-e',!c.textContent.trim()&&!c.querySelector('input,select,button,svg'))}k+=c.colSpan})}))};
 let q=0;const run=()=>{q=0;CFG.forEach(([s,ti,md])=>document.querySelectorAll(s).forEach(t=>{t.classList.add('rsp');if(md)t.classList.add('rsp-md');t.dataset.rspT=ti;lab(t)}))};
 const sch=()=>{if(!q)q=requestAnimationFrame(run)};new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',sch);sch()})();</script>
-<script>/*seed86*/(()=>{const q=new URLSearchParams(location.search);if(q.get('seed')!=='1')return;const nx=q.get('next')||'',ok=/^hd-[a-z]+-prototype\.html(#[a-z]+)?$/.test(nx)&&nx.indexOf('hd-login')<0;
-if(localStorage.getItem('hdAdmin'))location.replace('hd-login-prototype.html'+(ok?'?next='+encodeURIComponent(nx):''));else document.documentElement.style.visibility=''})();</script>
+<script>/*seed86*/(()=>{const q=new URLSearchParams(location.search);if(q.get('seed')!=='1')return;const nx=q.get('next')||'',ok=/^hd-[a-z]+-prototype\.html(#[a-z0-9]+)?$/i.test(nx)&&nx.indexOf('hd-login')<0;
+if(localStorage.getItem('hdAdmin'))location.replace(ok?nx:'hd-today-prototype.html');else document.documentElement.style.visibility=''})();</script>
 </body>
 </html>

@@ -6,7 +6,9 @@
 
 ## เปิดดู
 
-**https://qinkkung.github.io/HD-Clinic-UI/hd-login-prototype.html**
+**https://qinkkung.github.io/HD-Clinic-UI/hd-today-prototype.html**
+
+เข้าใช้งานได้เลยไม่ต้องเข้าสู่ระบบ ขอบัญชีแอดมินเฉพาะข้อมูลบุคลากรและการแก้ตั้งค่า
 
 เปิดได้ทุกเครื่อง ทั้งคอมพิวเตอร์ แท็บเล็ต และมือถือ ไม่ต้องติดตั้งอะไร
 
@@ -22,7 +24,6 @@
 
 | หน้า | ไฟล์ |
 |---|---|
-| เข้าสู่ระบบ | `hd-login-prototype.html` |
 | ตรวจเบิก · รายงาน | `hd-report-prototype.html` |
 | บันทึกการฟอก | `hd-today-prototype.html` |
 | เวชระเบียน | `hd-patients-prototype.html` |
@@ -37,4 +38,4 @@
 python3 -m http.server 8765
 ```
 
-แล้วเข้า http://localhost:8765/hd-login-prototype.html
+แล้วเข้า http://localhost:8765/hd-today-prototype.html
