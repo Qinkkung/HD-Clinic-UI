@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>เวชระเบียน</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=120"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -719,7 +719,7 @@ document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('det
         <div class="cardrow"><button type="button" class="btn" id="pCard"><svg class="ic"><use href="#i-card"/></svg>อ่านบัตรประชาชน</button><span>เติมคำนำหน้า ชื่อ เลขบัตร และวันเกิดให้</span></div>
         <label class="f s1 half">รหัส รพ.<input name="hcode" inputmode="numeric" maxlength="9" autocomplete="off"></label>
         <label class="f s2 half"><span>HN <b class="req">*</b></span><input name="hn" inputmode="numeric" autocomplete="off"><span class="em">ใส่ HN</span></label>
-        <label class="f s3c">เลขบัตรประชาชน<input name="cid" inputmode="numeric" maxlength="17" placeholder="13 หลัก" autocomplete="off"></label>
+        <label class="f s3c">เลขบัตรประชาชน<input name="cid" inputmode="numeric" maxlength="17" placeholder="13 หลัก" autocomplete="off"><span class="em">ใส่ตัวเลขให้ครบ 13 หลัก หรือเว้นว่างไว้ก่อน</span></label>
         <label class="f s2 half">คำนำหน้า<input name="prefix" list="dlPrefix" autocomplete="off"></label>
         <label class="f s2"><span>ชื่อ <b class="req">*</b></span><input name="fname" autocomplete="off"><span class="em">ใส่ชื่อ</span></label>
         <label class="f s2">นามสกุล<input name="lname" autocomplete="off"></label>
@@ -815,7 +815,7 @@ const DATA={"P":[{"id":1,"hn":"043120009","cid":"","prefix":"นาย","fname":
 const SCHEMES={SOCD:{n:'ปกส.',c:'#1E4F7E'},COCD:{n:'ขรก.',c:'#2E74B5'},UC:{n:'สปสช.',c:'#6FA3D6'},CASH:{n:'เงินสด',c:'#A9C8E8'},OTHER:{n:'อื่นๆ',c:'#7A6F9B'}};
 const DRUGS=DATA.DRUGS,DOCS=DATA.DOCS,TODAY=new Date(...DATA.ref),MON=DATA.monLabel;
 const pad=(n,l=2)=>String(n).padStart(l,'0');
-let P=DATA.P;
+/*pt120*/const N0=DATA.P.length;let P=DATA.P.slice();{const s=hdPt.read();Object.keys(s.u).map(Number).sort((a,b)=>a-b).forEach(id=>{const o=P.find(p=>p.id===id);if(o)Object.assign(o,s.u[id]);else P.unshift({lastDays:null,month:0,total:0,...s.u[id],id})});P=P.filter(p=>!s.x.includes(p.id))}
 const missing=p=>{const m=[];if(!p.cid)m.push(['เลขบัตร','s-main']);if(!p.phone)m.push(['เบอร์คนไข้','s-contact']);if(!p.ec1Name||!p.ec1Phone)m.push(['ผู้ติดต่อฉุกเฉิน','s-ec']);return m};
 const age=dob=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dob||'');if(!m)return '';const y=+m[3]-543;let a=TODAY.getFullYear()-y;if(TODAY.getMonth()+1<+m[2]||(TODAY.getMonth()+1==+m[2]&&TODAY.getDate()<+m[1]))a--;return a>0&&a<130?a:''};
 const MONS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -1088,20 +1088,25 @@ function save(){
   let bad=null;
   [['hn'],['fname']].forEach(([k])=>{const f=form[k].closest('.f');const miss=!form[k].value.trim();f.classList.toggle('err',miss);if(miss&&!bad)bad=form[k]});
   if(!bad&&P.some(p=>p.hn===form.hn.value.trim()&&p.id!==cur.id)){const f=form.hn.closest('.f');f.querySelector('.em').textContent='HN นี้มีในระบบแล้ว';f.classList.add('err');bad=form.hn}
+  {const v=form.cid.value.replace(/[\s-]/g,''),miss=!!v&&!/^\d{13}$/.test(v);form.cid.closest('.f').classList.toggle('err',miss);if(miss&&!bad)bad=form.cid;else if(!miss)form.cid.value=v}
   if(bad){goSec('s-main');bad.focus({preventScroll:true});return}
   form.hn.closest('.f').querySelector('.em').textContent='ใส่ HN';
-  FIELDS.forEach(k=>cur[k]=['drug','doc'].includes(k)?+form[k].value:form[k].value.trim());
-  cur.status=form.querySelector('input[name=status]:checked').value;
-  if(!cur.id){cur.id=Math.max(0,...P.map(p=>p.id))+1;P.unshift(cur)}
+  const o={};FIELDS.forEach(k=>o[k]=['drug','doc'].includes(k)?+form[k].value:form[k].value.trim());
+  o.status=form.querySelector('input[name=status]:checked').value;
+  const id=cur.id||hdPt.nextId(N0);
+  try{hdPt.put(id,o);if(cur.id)hdPt.rename(cur.hn,o.hn)}catch(e){toast('บันทึกไม่สำเร็จ ข้อมูลยังไม่ถูกเก็บ ลองอีกครั้ง',true);return}
+  if(cur.id&&cur.hn!==o.hn)RF.r.forEach(x=>{if(x.hn===cur.hn)x.hn=o.hn});
+  Object.assign(cur,o);
+  if(!cur.id){cur.id=id;P.unshift(cur)}
   setDirty(false);render();closeDrawer(true);toast('บันทึกแล้ว');
 }
 $('#dSave').addEventListener('click',save);
 $('#dDelete').addEventListener('click',async()=>{closeMenus();if(!cur||!cur.id)return;if(!hdNeedAdmin('ลบคนไข้',toast))return;
   const nm=esc((cur.prefix+cur.fname+' '+cur.lname).trim()),nRef=RF.r.filter(x=>x.hn===cur.hn).length;let nRec=0;try{nRec=Object.keys((JSON.parse(localStorage.getItem('hdRec')||'null')||{}).r||{}).filter(k=>k.split('|')[1]===cur.hn).length}catch(e){}
-  if(cur.total>0||nRec||nRef){const r=await hdAsk('ลบคนไข้นี้ไม่ได้',`<p><b>${nm}</b> มีประวัติอยู่ในระบบ${cur.total?` · ฟอก ${cur.total} ครั้ง`:''}${nRec?` · บันทึกการฟอก ${nRec} วัน`:''}${nRef?` · ใบส่งตัว ${nRef} ใบ`:''}</p><p>ลบแล้วประวัติจะตามหาไม่ได้ ให้ตั้งสถานะเป็น "ปิดใช้งาน" แทน</p>`,[{label:'ปิด',value:false},{label:'ตั้งเป็นปิดใช้งาน',value:true,cls:'primary'}]);
+  const us=hdPt.used(cur.hn);if(cur.total>0||nRec||nRef||us.queue||us.qi){const r=await hdAsk('ลบคนไข้นี้ไม่ได้',`<p><b>${nm}</b> มีประวัติอยู่ในระบบ${cur.total?` · ฟอก ${cur.total} ครั้ง`:''}${nRec?` · บันทึกการฟอก ${nRec} วัน`:''}${nRef?` · ใบส่งตัว ${nRef} ใบ`:''}${us.queue?` · อยู่ในคิว ${us.queue} วัน`:''}${us.qi?` · บันทึกตัวชี้วัด ${us.qi} รายการ`:''}</p><p>ลบแล้วประวัติจะตามหาไม่ได้ ให้ตั้งสถานะเป็น "ปิดใช้งาน" แทน</p>`,[{label:'ปิด',value:false},{label:'ตั้งเป็นปิดใช้งาน',value:true,cls:'primary'}]);
     if(r){form.querySelector('input[name=status][value=inactive]').checked=true;syncDeath();sums();setDirty(true);$('#s-status').open=true;goSec('s-status');toast('ตั้งเป็นปิดใช้งานแล้ว กดบันทึกเพื่อยืนยัน',true)}return}
   if(!(await hdConfirm('ลบคนไข้',`<p>ลบ <b>${nm}</b> (HN ${esc(cur.hn)}) ออกจากเวชระเบียน?</p><p class="hw">ลบแล้วกู้คืนไม่ได้</p>`,'ลบคนไข้')))return;
-  const gone=cur.fname||'คนไข้';P=P.filter(p=>p!==cur);setDirty(false);render();closeDrawer(true);toast(`ลบ ${gone} แล้ว`,true)});
+  const gone=cur.fname||'คนไข้';try{hdPt.del(cur.id)}catch(e){toast('ลบไม่สำเร็จ ลองอีกครั้ง',true);return}P=P.filter(p=>p!==cur);setDirty(false);render();closeDrawer(true);toast(`ลบ ${gone} แล้ว`,true)});
 /* อ่านบัตรประชาชนตอนลงทะเบียน — ต้นแบบ: ยังไม่ได้ต่อเครื่องอ่านบัตร */
 $('#pCard').addEventListener('click',async()=>{
   const r=await hdAsk('อ่านบัตรประชาชน',`<div class="cdslot">${ic('card')}</div><p style="text-align:center"><b>เสียบบัตรประชาชนที่เครื่องอ่านบัตร</b><br>ระบบจะเติมคำนำหน้า ชื่อ นามสกุล เลขบัตร และวันเกิดให้</p>`,[{label:'ปิด',value:false}]);

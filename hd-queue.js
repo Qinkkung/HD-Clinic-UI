@@ -30,3 +30,28 @@ window.hdQ=(()=>{
     d.real.forEach(e=>{if(!e.b)x[0]++;if((R[d.i+'|'+e.h]||{}).drN!=null)return;add(e.g,e.q);if(e.b)add(e.b[1],-e.b[2])})})};
   return {read,save,row,sessions,counts,skip,stock};
 })();
+
+/* เวชระเบียนที่เพิ่ม/แก้ไข เก็บใน localStorage 'hdPts' แล้ววางทับข้อมูลจาก Backup ให้ทุกหน้าเห็นตรงกัน
+   u[id] = ข้อมูลคนไข้ทั้งคน (id ไม่เกินจำนวนใน Backup = แก้ของเดิม มากกว่านั้น = คนใหม่ต่อท้าย), x = id ที่ลบ, n = id สูงสุดที่เคยใช้ */
+window.hdPt=(()=>{
+  const K='hdPts',J=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  const read=()=>{const s=J(K);return s&&s.v===1&&s.u?{x:[],n:0,...s}:{v:1,u:{},x:[],n:0}};
+  const write=s=>localStorage.setItem(K,JSON.stringify(s));
+  const put=(id,p)=>{const s=read();s.u[id]=p;s.n=Math.max(s.n,id);write(s)};
+  const del=id=>{const s=read();delete s.u[id];if(!s.x.includes(id))s.x.push(id);s.n=Math.max(s.n,id);write(s)};
+  const nextId=n=>Math.max(n,read().n)+1;
+  const name=p=>(p.prefix||'')+(p.fname||'')+' '+(p.lname||'');
+  /* P = รายชื่อในหน้า, row(p,ชื่อเต็ม) = แปลงเป็นแถวแบบของหน้านั้น (สถานะอยู่ช่องสุดท้าย) ลำดับเดิมต้องไม่ขยับ */
+  const apply=(P,row)=>{const s=read(),n=P.length;Object.keys(s.u).map(Number).sort((a,b)=>a-b).forEach(id=>{const r=row(s.u[id],name(s.u[id]).trim());if(id<=n)P[id-1]=r;else P.push(r)});
+    s.x.forEach(id=>{if(id<=n)P[id-1][P[id-1].length-1]='inactive'})};
+  /* เปลี่ยน HN: ย้ายบันทึกที่อ้าง HN เดิมตามไปด้วย */
+  const rename=(a,b)=>{if(!a||a===b)return;const S=(k,o)=>localStorage.setItem(k,JSON.stringify(o));let o;
+    if((o=J('hdRec'))&&o.r){let c=0;Object.keys(o.r).forEach(k=>{const[d,h]=k.split('|');if(h===a){o.r[d+'|'+b]=o.r[k];delete o.r[k];c++}});if(c)S('hdRec',o)}
+    if((o=J('hdQueue'))&&o.d){Object.values(o.d).forEach(d=>(d.l||[]).concat(d.x||[]).forEach(e=>{if(e.h===a)e.h=b}));S('hdQueue',o)}
+    if((o=J('hdRefer'))&&o.r){o.r.forEach(e=>{if(e.hn===a)e.hn=b});S('hdRefer',o)}
+    if((o=J('hdPtHd'))&&o.p&&o.p[a]){o.p[b]=o.p[a];delete o.p[a];S('hdPtHd',o)}
+    if((o=J('hdQi'))&&o.r){o.r.forEach(e=>{if(e.hn===a)e.hn=b});S('hdQi',o)}};
+  /* จำนวนรายการที่อ้าง HN นี้ ใช้กันไม่ให้ลบคนที่มีประวัติ */
+  const used=h=>{const q=J('hdQueue'),i=J('hdQi');return {queue:q&&q.d?Object.values(q.d).filter(d=>(d.l||[]).some(e=>e.h===h)).length:0,qi:i&&i.r?i.r.filter(e=>e.hn===h).length:0}};
+  return {read,put,del,nextId,apply,rename,used};
+})();

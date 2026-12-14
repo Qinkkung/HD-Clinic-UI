@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แอดมิน</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=120"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -866,6 +866,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 .phd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}.phd h2{margin:0!important;display:flex;align-items:center;gap:8px}.pcy{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--olive-50);border-radius:12px}.pcy button{height:40px;padding:0 20px;border:0;border-radius:9px;background:none;font:inherit;font-weight:700;color:var(--ink-2);cursor:pointer}.pcy button[aria-checked="true"]{background:#fff;color:var(--olive);box-shadow:0 1px 2px rgba(31,41,51,.14)}.pcy button:focus-visible{outline:3px solid var(--lime)}
 .tier.on{border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}.tier .btn{justify-content:center;width:100%;margin-top:8px}
 @media(max-width:767px){.pcur{grid-template-columns:1fr}.pcur dl{grid-row:auto;gap:8px 24px}.pact2{justify-content:stretch}.pact2 .btn{flex:1 1 100%;justify-content:center}.pcy{width:100%}}
+/*dis120*/.btn.icon:disabled{opacity:.38;cursor:not-allowed}
 </style>
 <link rel="stylesheet" href="hd-base.css?v=119">
 </head>
@@ -1206,7 +1207,7 @@ function renderPay(){
   </ol></section>`}
   $('#pane-pay').innerHTML=h;
   const step=k=>{const i=M.indexOf(pm)+k;if(i>=0&&i<M.length){pm=M[i];openRow=null;renderPay()}};
-  $$('#pane-pay [data-pm]').forEach(b=>b.onclick=()=>step(+b.dataset.pm));
+  $$('#pane-pay [data-pm]').forEach(b=>{b.disabled=!M[M.indexOf(pm)+ +b.dataset.pm];b.onclick=()=>step(+b.dataset.pm)});
   $$('#pane-pay [data-kgo]').forEach(k=>{const g=()=>{const t=k.dataset.kgo;if(t[0]==='#'){location.hash=t;return}const el=$('#'+t);if(el){el.classList.remove('folded');el.scrollIntoView({behavior:'smooth',block:'start'})}};k.onclick=g;k.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g()}}});
   $('#pmSel').onchange=e=>{pm=e.target.value;openRow=null;renderPay()};
   $$('#pane-pay [data-goday]').forEach(a=>a.onclick=()=>{day=a.dataset.goday});
@@ -1249,7 +1250,7 @@ function renderStaff(){
     </section>
     <section class="card" id="sForm">${sEdit?staffForm(sEdit==='new'?null:staffBy(sEdit)):`<div class="empty">${ic('user')}<br>เลือกพนักงานทางซ้ายเพื่อดูหรือแก้ไข</div>`}</section></div>`;
   $('#pane-staff').innerHTML=h;
-  $('#sQ').oninput=e=>{sQ=e.target.value;const p=e.target.selectionStart;renderStaff();const q=$('#sQ');q.focus();q.setSelectionRange(p,p)};
+  $('#sQ').oninput=e=>{sQ=e.target.value;const p=e.target.selectionStart,k=stDirty()?stVals():null,s0=stSnap;renderStaff();if(k){stFill(k);stSnap=s0}const q=$('#sQ');q.focus();q.setSelectionRange(p,p)};
   $$('#pane-staff [data-sid]').forEach(b=>b.onclick=()=>{sEdit=b.dataset.sid;renderStaff()});
   $('#sAdd').onclick=()=>{sEdit='new';renderStaff();$('#sForm input')?.focus()};
   if(sEdit)wireStaffForm();
@@ -1261,7 +1262,7 @@ const SNARROW=()=>matchMedia('(max-width:900px)').matches;
 function sModal(){const on=!!sEdit&&SNARROW()&&!!document.querySelector('#pane-staff #stF')&&!document.getElementById('pane-staff').hidden;document.body.classList.toggle('smodal',on);document.body.style.overflow=on?'hidden':'';
   let sc=document.getElementById('sScrim');if(on&&!sc){sc=document.createElement('div');sc.id='sScrim';sc.onclick=()=>{sEdit=null;renderStaff()};document.body.appendChild(sc)}if(sc)sc.hidden=!on;
   const h=document.querySelector('#sForm>h2');if(on&&h&&!h.querySelector('.sX')){const b=document.createElement('button');b.type='button';b.className='btn icon ghost sX';b.setAttribute('aria-label','ปิด');b.innerHTML=ic('x');b.onclick=()=>{sEdit=null;renderStaff()};h.appendChild(b)}}
-addEventListener('hashchange',()=>setTimeout(sModal,0));addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('smodal')){sEdit=null;renderStaff()}});
+addEventListener('hashchange',()=>setTimeout(sModal,0));addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('smodal')&&!document.querySelector('dialog[open]')){const x=document.querySelector('.sX');if(x)x.click()}});
 function staffForm(s){
   const x=s||{name:'',role:'nurse',empType:'PT',levelId:'',guarantee:'',active:true};
   const lvs=A.lv.filter(l=>l.role===x.role);
@@ -1284,7 +1285,16 @@ function staffForm(s){
     <p class="ferr full" id="fErr" hidden></p>
     <div class="acts full">${s?`<button class="btn danger" type="button" id="fDel">${ic('trash')}ลบ</button>`:''}<span class="grow"></span><button class="btn" type="button" id="fCancel">ยกเลิก</button><button class="btn primary" type="submit">${ic('check')}บันทึก</button></div></form>`;
 }
+/*st120 ฟอร์มพนักงานที่แก้ค้าง: ถามก่อนเปลี่ยนคน ปิด หรือไปเมนูอื่น และพิมพ์ค้นหาแล้วค่าที่กรอกไม่หาย*/
+var stSnap='';
+function stVals(){return $$('#stF input,#stF select').map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])}
+function stDirty(){return !!stSnap&&!!document.getElementById('stF')&&JSON.stringify(stVals())!==stSnap}
+function stFill(L){const go=()=>L.forEach(([id,v])=>{const e=document.getElementById(id);if(!e)return;if(e.type==='checkbox')e.checked=v;else e.value=v});go();['fRole','fType','fPm'].forEach(i=>{const e=document.getElementById(i);if(e&&e.onchange)e.onchange()});go()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sid],#sAdd,#sScrim,.sX,#fCancel,nav a[href],.mbar a[href],.msheet a[href]');if(!t||window.hdBypass||!stDirty())return;
+  e.preventDefault();e.stopImmediatePropagation();hdDrop().then(ok=>{if(!ok)return;stSnap='';if(t.isConnected)t.click()})},true);
+window.hdPage={dirty:()=>stDirty()};
 function wireStaffForm(){
+  stSnap=JSON.stringify(stVals());
   const s=sEdit==='new'?null:staffBy(sEdit);
   const bank=()=>{const m=$('#fPm').value;$$('#sForm [data-bank]').forEach(l=>l.hidden=m==='cash');$('#fBank').closest('label').hidden=m!=='transfer';$('#fAccL').textContent=m==='promptpay'?'เบอร์/เลขพร้อมเพย์':'เลขที่บัญชี'};bank();
   $('#fPm').onchange=bank;

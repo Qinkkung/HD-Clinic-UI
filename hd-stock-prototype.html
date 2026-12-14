@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>สต็อก</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=114"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=120"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -970,6 +970,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 .bkey{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink,#1F2933)}
 .bkey i{width:12px;height:12px;border-radius:3px;flex:none}
 /*clean95*/[data-demo],.ln .dm,#scDemo{display:none!important}
+/*dis120*/.btn.icon:disabled{opacity:.38;cursor:not-allowed}
 </style>
 <link rel="stylesheet" href="hd-base.css?v=119">
 </head>
@@ -1557,7 +1558,7 @@ async function moveDlg(t,itId,pre){
     <label class="f">${t==='adj'?'หมายเหตุ':'เหตุผล'}<select id="mWhy">${(t==='in'?IN_WHY:t==='out'?OUT_WHY:['นับประจำเดือน','นับประจำสัปดาห์','พบของเสียหาย','อื่น ๆ']).map(x=>`<option>${x}</option>`).join('')}</select></label>`;
   const ok=await modal(T,body,[{label:'ยกเลิก',value:false},{label:'บันทึก',value:true,cls:'primary',check:()=>{const it=itemBy($('#mItem').value),q=+$('#mQ').value;
       if(!it.start&&t!=='adj')return 'รายการนี้ยังไม่ตั้งยอดยกมา ตั้งยอดก่อนที่หน้าคงเหลือ';
-      if(!(q>0)&&t!=='adj')return 'ใส่จำนวนมากกว่า 0';if(t==='adj'&&!(q>=0))return 'ใส่จำนวนที่นับได้';
+      if(!(q>0)&&t!=='adj')return 'ใส่จำนวนมากกว่า 0';if(t==='adj'&&($('#mQ').value.trim()===''||!(q>=0)))return 'ใส่จำนวนที่นับได้ ถ้าไม่เหลือเลยให้ใส่ 0';
       if(it.start&&$('#mDate').dataset.v<it.start.date)return 'วันที่ต้องไม่ก่อนวันที่ตั้งยอดยกมา ('+dNice(it.start.date)+')';
       if(t==='out'){const b=calc(it).bal;if(q>b)return `ตัดเกินยอดคงเหลือ (${fmt(b)} ${it.unit})`}
       if(t==='in'&&it.kind==='drug'){if(!$('#mLot').value.trim())return 'ยาต้องใส่เลขล็อต';if(!$('#mExp').dataset.v)return 'ยาต้องใส่วันหมดอายุ';if($('#mExp').dataset.v<=$('#mDate').dataset.v)return 'วันหมดอายุต้องอยู่หลังวันที่รับเข้า'}
@@ -1625,7 +1626,7 @@ function renderHist(){
   ${rows.length?`<div class="tblwrap"><table class="at"><thead><tr><th>วันที่</th><th>รายการ</th><th>ประเภท</th><th class="n">จำนวน</th><th>ล็อต / หมดอายุ</th><th>เหตุผล</th><th>โดย</th>${adm?'<th></th>':''}</tr></thead><tbody>${rows.map(m=>{const it=itemBy(m.item)||{name:'(ลบแล้ว)',unit:''};return `<tr><td>${dNice(m.date)}</td><td>${esc(it.name)}</td><td><span class="mt ${m.t}">${({in:'รับเข้า',out:'ตัดยอด',adj:'ตรวจนับ'})[m.t]}</span></td><td class="n">${m.t==='out'?'−':m.q>=0?'+':'−'}${fmt(Math.abs(m.q))} ${esc(it.unit)}</td><td>${m.lot?esc(m.lot):''}${m.exp?` · ${dNice(m.exp)}`:''}</td><td>${esc(m.why||'')}</td><td>${esc(m.by||'')}</td>${adm?`<td><button class="btn icon ghost sm" type="button" data-del="${m.id}" aria-label="ลบรายการ">${ic('trash')}</button></td>`:''}</tr>`}).join('')}</tbody></table></div>`:'<div class="empty">ยังไม่มีรายการในเดือนนี้</div>'}
   ${adm?'':`<p class="pnote">${ic('lock')}ลบรายการได้เฉพาะแอดมิน <a href="${loginUrl('hist')}">เข้าสู่ระบบ</a></p>`}</section>`;
   const step=k=>{const i=M.indexOf(hm)+k;if(i>=0&&i<M.length){hm=M[i];renderHist()}};
-  $$('#pane-hist [data-hm]').forEach(b=>b.onclick=()=>step(+b.dataset.hm));$('#hmSel').onchange=e=>{hm=e.target.value;renderHist()};$('#hItSel').onchange=e=>{hIt=e.target.value;renderHist()};
+  $$('#pane-hist [data-hm]').forEach(b=>{b.disabled=!M[M.indexOf(hm)+ +b.dataset.hm];b.onclick=()=>step(+b.dataset.hm)});$('#hmSel').onchange=e=>{hm=e.target.value;renderHist()};$('#hItSel').onchange=e=>{hIt=e.target.value;renderHist()};
   $$('#pane-hist [data-del]').forEach(b=>b.onclick=async()=>{if(!adminOk())return route();if(await confirmBox('ลบรายการ','<p>ลบรายการนี้? ยอดคงเหลือจะคำนวณใหม่</p>','ลบ',true)){ST.mv=ST.mv.filter(m=>m.id!==b.dataset.del);save();renderHist();toast('ลบแล้ว')}});
   $('#hX').onclick=()=>{const H=[['วันที่','รายการ','ประเภท','จำนวน','หน่วย','ล็อต','วันหมดอายุ','เหตุผล','โดย']];
     rows.slice().reverse().forEach(m=>{const it=itemBy(m.item)||{name:'',unit:''};H.push([dNice(m.date),it.name,({in:'รับเข้า',out:'ตัดยอด',adj:'ตรวจนับ'})[m.t],m.t==='out'?-m.q:m.q,it.unit,m.lot||'',m.exp?dNice(m.exp):'',m.why||'',m.by||''])});
