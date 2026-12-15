@@ -30,6 +30,20 @@ dialog.hdx::backdrop,dialog#dlg::backdrop{background:rgba(20,32,45,.5)}
   let q=new Set(),raf=0;const flush=()=>{raf=0;const a=[...q];q.clear();a.forEach(n=>n.isConnected&&star(n))};
   const go=()=>{star(document.body);new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData'){if(m.target.parentElement)q.add(m.target.parentElement)}else m.addedNodes.forEach(n=>q.add(n.nodeType===3?n.parentElement:n))});if(q.size&&!raf)raf=requestAnimationFrame(flush)}).observe(document.body,{childList:true,subtree:true,characterData:true})};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+  /*pill124 แท็บย่อยใต้ชื่อหน้า: แถบสีเลื่อนไปที่แท็บที่เลือก (sliding pill) เมนูหลักด้านบนไม่ใช้
+    วาดด้วย ::before ของ nav ไม่เพิ่มลูกใน nav เพราะเมนูนับลำดับลูกของ nav เป็นลำดับแท็บ*/
+  const ps=document.createElement('style');ps.textContent='nav.gnav.hasp{position:relative;isolation:isolate}nav.gnav.hasp>a{position:relative;z-index:1;transition:color .2s}nav.gnav.hasp>a[aria-current]{background:transparent!important;box-shadow:none!important}nav.gnav.hasp::before{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--pw);height:var(--ph);transform:translate(var(--px),var(--py));border-radius:10px;background:#2E74B5;box-shadow:0 1px 3px rgba(31,41,51,.12);pointer-events:none;transition:transform .28s cubic-bezier(.3,.7,.2,1),width .28s cubic-bezier(.3,.7,.2,1)}nav.gnav.pno::before{transition:none}nav.gnav.poff::before{opacity:0}@media(prefers-reduced-motion:reduce){nav.gnav.hasp::before{transition:none}}';document.head.appendChild(ps);
+  const pill=nav=>{if(nav.__p)return;nav.__p=1;let first=true,last='';
+    const put=()=>{const a=nav.querySelector(':scope>a[aria-current]');if(!a||!a.offsetWidth){if(!nav.classList.contains('poff'))nav.classList.add('poff');return}
+      const v=[a.offsetWidth,a.offsetHeight,a.offsetLeft,a.offsetTop].join();if(v===last&&nav.classList.contains('hasp')&&!nav.classList.contains('poff'))return;
+      if(first)nav.classList.add('pno');if(!nav.classList.contains('hasp'))nav.classList.add('hasp');
+      const [w,h,x,y]=[a.offsetWidth,a.offsetHeight,a.offsetLeft,a.offsetTop];last=[w,h,x,y].join();
+      nav.style.setProperty('--pw',w+'px');nav.style.setProperty('--ph',h+'px');nav.style.setProperty('--px',x+'px');nav.style.setProperty('--py',y+'px');nav.classList.remove('poff');
+      if(first){first=false;nav.offsetWidth;setTimeout(()=>nav.classList.remove('pno'),50)}};
+    new MutationObserver(put).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});
+    if(window.ResizeObserver)new ResizeObserver(put).observe(nav);addEventListener('resize',put);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(put);put()};
+  const pfind=()=>document.querySelectorAll('nav.gnav').forEach(pill);
+  if(document.body){pfind();new MutationObserver(pfind).observe(document.body,{childList:true,subtree:true})}else document.addEventListener('DOMContentLoaded',()=>{pfind();new MutationObserver(pfind).observe(document.body,{childList:true,subtree:true})});
   const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   window.hdAsk=(title,html,btns)=>new Promise(res=>{
     if(document.querySelector('dialog.hdx[open]')){res(false);return}
