@@ -21,6 +21,15 @@ dialog.hdx::backdrop,dialog#dlg::backdrop{background:rgba(20,32,45,.5)}
 .hdx .ha button:focus-visible,dialog#dlg .dacts .btn:focus-visible{outline:3px solid #8FB4DC;outline-offset:2px}
 @media(max-width:520px){.hdx .ha button,dialog#dlg .dacts .btn{flex:1 1 0;min-width:0;padding:0 10px}.hdx .ha:has(button:nth-child(3)){flex-direction:column-reverse}.hdx .ha:has(button:nth-child(3)) button{flex:none;width:100%}}`;
   document.head.appendChild(st);
+  /*req123 เครื่องหมาย * หลังชื่อช่องที่ต้องกรอก: สีแดงเดียวกันทุกหน้า ทั้งที่เขียนเป็น class และที่พิมพ์ * ไว้เฉยๆ*/
+  const rs=document.createElement('style');rs.textContent='.req,.rq,.hdreq{color:#B93B2E!important;font-weight:700}';document.head.appendChild(rs);
+  const SKIP=/^(SCRIPT|STYLE|TEXTAREA|OPTION|CODE|PRE|INPUT|SELECT)$/,TAIL=/(^|\s)\*(?=\s|$)/,ONLY=/^\s*\*\s*$/;
+  const star=root=>{if(!root||root.nodeType!==1&&root.nodeType!==9)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>{const p=t.parentElement;if(!p||SKIP.test(p.tagName)||p.closest('.req,.rq,.hdreq,.hdrq,[contenteditable]'))return 2;return TAIL.test(t.nodeValue)||ONLY.test(t.nodeValue)&&p.childNodes.length===1?1:2}}),L=[];
+    while(w.nextNode())L.push(w.currentNode);
+    L.forEach(t=>{const p=t.parentElement;if(ONLY.test(t.nodeValue)){p.classList.add('hdreq');return}const v=t.nodeValue,m=TAIL.exec(v),i=m.index+m[1].length,g=document.createElement('span'),s=document.createElement('span');g.className='hdrq';s.className='hdreq';s.textContent='*';s.setAttribute('aria-hidden','true');g.append(v.slice(0,i),s,v.slice(i+1));p.replaceChild(g,t)})};
+  let q=new Set(),raf=0;const flush=()=>{raf=0;const a=[...q];q.clear();a.forEach(n=>n.isConnected&&star(n))};
+  const go=()=>{star(document.body);new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData'){if(m.target.parentElement)q.add(m.target.parentElement)}else m.addedNodes.forEach(n=>q.add(n.nodeType===3?n.parentElement:n))});if(q.size&&!raf)raf=requestAnimationFrame(flush)}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
   const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   window.hdAsk=(title,html,btns)=>new Promise(res=>{
     if(document.querySelector('dialog.hdx[open]')){res(false);return}

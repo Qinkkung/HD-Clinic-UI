@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>รายงาน</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=116"></script><script src="hd-queue.js?v=120"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=123"></script><script src="hd-queue.js?v=120"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1321,7 +1321,9 @@ function renderDaily(){
   $('#dmSel').onchange=e=>{DY.m=+e.target.value;DY.day=null;renderDaily()};
   if($('#dfx'))$('#dfx').onclick=()=>{DY.f=null;renderDaily()};
   $$('#pane-daily [data-dd]').forEach(r=>{r.onclick=()=>{DY.day=+r.dataset.dd;try{sessionStorage.setItem('hdDaily',JSON.stringify(DY))}catch(e){}renderDaily();$('#dDay').scrollIntoView({behavior:'smooth',block:'start'})};r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();r.click()}}});
-  if($('#dSendAll'))$('#dSendAll').onclick=()=>{const ds=days.filter(d=>C.get(d).send&&!C.get(d).miss),at=new Date().toISOString(),by=meName();ds.forEach(d=>SENT[d]={at,by});saveSent();toast(`บันทึกว่าส่งแล้ว ${ds.length} วัน`);renderDaily()};
+  if($('#dSendAll'))$('#dSendAll').onclick=async()=>{const ds=days.filter(d=>C.get(d).send&&!C.get(d).miss);if(!ds.length)return;/*send123*/
+  const ok=await hdAsk(`บันทึกว่าส่งเบิกแล้ว ${ds.length} วัน?`,`<p>วันที่กรอกครบและรอส่ง:</p><ul style="margin:4px 0 10px;padding-left:20px">${ds.map(d=>`<li>${dLong(d)} · ${fmt(C.get(d).send)} ครั้ง</li>`).join('')}</ul><p class="hw">ระบบไม่ได้ส่งไฟล์ให้ เป็นการจดว่าส่งเบิกเองแล้ว สถานะจะเปลี่ยนเป็น ส่งแล้ว รอตอบ ถ้ากดผิดยกเลิกได้ในหน้าของแต่ละวัน</p>`,[{label:'ยกเลิก',value:false},{label:`บันทึก ${ds.length} วัน`,value:true,cls:'primary'}]);
+  if(!ok)return;const at=new Date().toISOString(),by=meName();ds.forEach(d=>SENT[d]={at,by});saveSent();toast(`บันทึกว่าส่งแล้ว ${ds.length} วัน`);renderDaily()};
   wireDay(L);
 }
 function dayHtml(d,list){const c=dayCount(list),lv=dayLv(c),sent=SENT[d],ord={bad:0,miss:1,send:2,wait:3,ok:4,na:5};
