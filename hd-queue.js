@@ -55,3 +55,13 @@ window.hdPt=(()=>{
   const used=h=>{const q=J('hdQueue'),i=J('hdQi');return {queue:q&&q.d?Object.values(q.d).filter(d=>(d.l||[]).some(e=>e.h===h)).length:0,qi:i&&i.r?i.r.filter(e=>e.hn===h).length:0}};
   return {read,put,del,nextId,apply,rename,used};
 })();
+
+/*fee127 อัตราเบิกแยกสิทธิ์ ตั้งในหน้าตั้งค่า (localStorage hdFee) ค่า null = ยังไม่ได้ตั้ง ระบบไม่คิดยอดให้
+  fee = ค่าบริการต่อครั้ง, drug = ค่ายาต่อการฉีด 1 ครั้ง, gain = กำไรยาต่อการฉีด 1 ครั้ง
+  ค่าเริ่มต้น ปกส. ขรก. สปสช. ตามที่หน่วยแจ้ง (ธ.ค. 2569) เงินสดและอื่นๆ เว้นว่างให้แต่ละ รพ. ตั้งเอง*/
+window.hdFee=(()=>{const K='hdFee',SK=['SOCD','COCD','UC','CASH','OTHER'],F=['fee','drug','gain'];
+  const DEF={SOCD:{fee:1500,drug:560,gain:435},COCD:{fee:2000,drug:0,gain:0},UC:{fee:0,drug:180,gain:0},CASH:{fee:null,drug:null,gain:null},OTHER:{fee:null,drug:null,gain:null}};
+  const num=v=>{if(v==null)return null;const s=String(v).trim().replace(/,/g,'').replace(/[\u0E50-\u0E59]/g,c=>c.charCodeAt(0)-0x0E50);if(s==='')return null;const n=+s;return isFinite(n)&&n>=0?n:null};
+  const read=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(K))}catch(e){}const r={};SK.forEach(k=>{r[k]={};F.forEach(f=>{r[k][f]=o&&o[k]&&(f in o[k])?num(o[k][f]):DEF[k][f]})});return r};
+  const save=r=>{const o={};SK.forEach(k=>{o[k]={};F.forEach(f=>{o[k][f]=num(r&&r[k]?r[k][f]:null)})});localStorage.setItem(K,JSON.stringify(o));return o};
+  return {read,save,num,SK,F,DEF}})();

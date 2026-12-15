@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ตั้งค่า</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=126"></script><script src="hd-queue.js?v=120"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=126"></script><script src="hd-queue.js?v=127"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -589,6 +589,20 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
 @media(min-width:768px) and (max-height:799px){.ugrid{grid-template-columns:minmax(380px,440px) minmax(0,1fr)}.unav{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(10,auto);grid-auto-flow:column;gap:0 6px}.unav .prog{grid-column:1/-1}.unav .ut{height:clamp(32px,calc((100dvh - 296px)/10),46px);gap:8px}.unav .ut span.tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.8125rem;line-height:1.2}}
 @media(min-width:768px) and (max-width:1023px){.ugrid{grid-template-columns:1fr}.unav{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:2px 8px}.unav .prog{grid-column:1/-1}.unav .ut{height:40px}}
 @media(min-width:1024px) and (max-height:559px){.ugrid{grid-template-columns:1fr}.unav{position:static;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row}.unav .ut{height:36px}}
+
+/*fee127 อัตราเบิก*/
+.rhint{margin:0 0 12px;color:var(--ink-2);font-size:.875rem}
+.rrow{border:1px solid var(--line);border-radius:12px;padding:10px 14px 14px;margin:0 0 10px;min-width:0}
+.rrow legend{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:0 6px}
+.rrow legend small{color:var(--muted);font-size:.875rem}
+.rno{font-size:.8125rem;font-weight:600;color:var(--warn-ink);background:var(--warn-bg);border-radius:99px;padding:1px 9px}
+.rfl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+@media(max-width:519px){.rfl{grid-template-columns:1fr}}
+.rfl label.f{display:flex;flex-direction:column;gap:4px;font-size:.875rem;color:var(--ink-2);min-width:0}
+.rfl input{width:100%;box-sizing:border-box}
+.racts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}.racts .grow{flex:1}
+.rmsg{color:#B93B2E;font-size:.875rem}
+#pane-rate input[aria-invalid=true]{border-color:#B93B2E}
 </style>
 <link rel="stylesheet" href="hd-base.css?v=119">
 </head>
@@ -650,7 +664,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
     <h1>ตั้งค่า</h1>
     <nav class="seg" aria-label="หน้าย่อย">
       <a href="#unit" data-pane="unit">ข้อมูลหน่วย</a>
-      <a href="#docs" data-pane="docs">แพทย์และยา</a>
+      <a href="#docs" data-pane="docs">แพทย์และยา</a> <a href="#rate" data-pane="rate">อัตราเบิก</a>
       <a href="#backup" data-pane="backup">สำรองข้อมูล</a>
     </nav>
     <div class="grow"></div>
@@ -661,7 +675,7 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
   <main>
     <nav class="seg phone-seg" aria-label="หน้าย่อย">
       <a href="#unit" data-pane="unit">ข้อมูลหน่วย</a>
-      <a href="#docs" data-pane="docs">แพทย์และยา</a>
+      <a href="#docs" data-pane="docs">แพทย์และยา</a> <a href="#rate" data-pane="rate">อัตราเบิก</a>
       <a href="#backup" data-pane="backup">สำรองข้อมูล</a>
     </nav>
 
@@ -683,14 +697,14 @@ table.rsp-md>*>tr>.rsp-t{grid-column:1/-1;order:-1;font-weight:700}
       <p class="pnote"><svg class="ic"><use href="#i-lock"/></svg>ระบบไม่เก็บเลขบัตรประชาชนและอัตรา DF ของแพทย์ · แพทย์และยาที่มีประวัติการใช้ ลบไม่ได้ ให้ตั้งเป็น “ไม่ใช้งาน” แทน</p>
     </section>
 
-    <section class="pane" id="pane-backup" hidden>
+    <section class="pane" id="pane-rate" hidden> <section class="card"><h2><svg class="ic"><use href="#i-note"/></svg>อัตราเบิกแยกตามสิทธิ์</h2> <p class="rhint">ใช้คิดยอดเบิกโดยประมาณในหน้ารายงานและ Statement · เว้นว่าง = ยังไม่ได้ตั้ง ระบบจะไม่คิดยอดของสิทธิ์นั้น · ใส่ 0 = ไม่เก็บ</p> <form id="rateForm" novalidate><div id="rateRows"></div> <div class="racts"><span class="rmsg" id="rateMsg" role="alert"></span><div class="grow"></div><button class="btn" type="button" id="rateUndo">ยกเลิก</button><button class="btn primary" type="submit" id="rateSave">บันทึก</button></div></form></section> <p class="pnote"><svg class="ic"><use href="#i-info"/></svg>อัตราของแต่ละกองทุนเปลี่ยนได้ ตรวจกับประกาศล่าสุดของกองทุนก่อนใช้ · ยอดที่ส่งเบิกจริงยึดตามที่กองทุนตอบกลับ</p> </section> <section class="pane" id="pane-backup" hidden>
       <section class="card"><h2><svg class="ic"><use href="#i-db"/></svg>ข้อมูลตอนนี้</h2>
         <div class="last" id="lastBk"></div>
         <div class="stats" id="stats" style="margin-top:14px"></div>
       </section>
       <div class="bk">
         <section class="card"><h2><svg class="ic"><use href="#i-dl"/></svg>ดาวน์โหลดการตั้งค่า</h2>
-          <p>ไฟล์ .xlsx มีข้อมูลหน่วย (A–S) แพทย์ และยา ใช้กู้คืนในหน้านี้ได้ เก็บสำเนาไว้นอกเครื่องด้วย เช่น แฟลชไดรฟ์</p>
+          <p>ไฟล์ .xlsx มีข้อมูลหน่วย (A–S) แพทย์ ยา และอัตราเบิก ใช้กู้คืนในหน้านี้ได้ เก็บสำเนาไว้นอกเครื่องด้วย เช่น แฟลชไดรฟ์</p>
           <div class="warnbox"><svg class="ic"><use href="#i-info"/></svg><span>ไฟล์นี้เก็บเฉพาะการตั้งค่า ใช้แทน Backup ของโปรแกรมเดิมไม่ได้</span></div>
           <button class="btn" type="button" id="dlSettings"><svg class="ic"><use href="#i-dl"/></svg>ดาวน์โหลด (.xlsx)</button>
         </section>
@@ -773,11 +787,11 @@ function persist(){ST.local=true;ST.savedAt=new Date().toISOString();
   $('#localTag').hidden=false;$('#resetCard').hidden=false;return true}
 
 /* ===== panes ===== */
-function showPane(p){if(!['unit','docs','backup'].includes(p))p='unit';
+function showPane(p){if(!['unit','docs','rate','backup'].includes(p))p='unit';
   $$('.pane').forEach(x=>x.hidden=x.id!=='pane-'+p);
   $$('[data-pane]').forEach(a=>a.dataset.pane===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function route(){const h=location.hash.slice(1);if(/^[A-S]$/.test(h)){const i=U.findIndex(t=>t[0]===h);if(i>=0){ti=i;editing=false;draft=null}showPane('unit')}else showPane(h)}
-addEventListener('hashchange',()=>{if(dirty()){const to=location.hash;history.replaceState(null,'','#unit');confirmLeave().then(ok=>{if(ok){stopEdit();render();location.hash=to}});return}route();render()});
+addEventListener('hashchange',()=>{if(window.hdFeeUI&&hdFeeUI.dirty()&&location.hash!=='#rate'){const to=location.hash;history.replaceState(null,'','#rate');hdLeave(hdFeeUI.save).then(ok=>{if(ok){hdFeeUI.draw();location.hash=to}});return}if(dirty()){const to=location.hash;history.replaceState(null,'','#unit');confirmLeave().then(ok=>{if(ok){stopEdit();render();location.hash=to}});return}route();render()});
 
 /* ===== ข้อมูลหน่วย ===== */
 let ti=0,editing=false,draft=null,GE=null,ERR={};
@@ -989,6 +1003,7 @@ function settingsSheets(){
   return [{name:'ข้อมูลหน่วย (อ่าน)',rows:unit},
     {name:'แพทย์',rows:[['id','ชื่อ','นามสกุล','เลข ว.','สถานะ','คนไข้ประจำ','ครั้งฟอก'],...ST.DOCS.map(d=>[d[0],d[1],d[2],d[3],d[4],d[5]||0,d[6]||0])]},
     {name:'รายการยา',rows:[['id','ชื่อยา','ใช้กับสิทธิ์','สถานะ'],...ST.DRUGS.map(r=>[r[0],r[1],r[2],r[3]])]},
+    {name:'อัตราเบิก',rows:(F=>[['รหัส','สิทธิ์','ค่าบริการต่อครั้ง','ค่ายาต่อการฉีด','กำไรยาต่อการฉีด'],...hdFee.SK.map(k=>[k,FEENM[k][0],...hdFee.F.map(x=>F[k][x]??'')])])(hdFee.read())},
     {name:'ข้อมูลระบบ',rows:[['key','value'],['app','HD-PROTOTYPE-SETTINGS'],['exportedAt',new Date().toISOString()],['sourceBackupAt',ST.SYS.backupAt||''],...['patients','sessions','stmLog','qi'].map(k=>[k,ST.SYS[k]??''])]}]}
 $('#dlSettings').addEventListener('click',()=>{download(makeXlsx(settingsSheets()),`ตั้งค่าหน่วยไตเทียม_${stamp()}.xlsx`);ST.lastExport=new Date().toISOString();persist();renderBackup();toast('ดาวน์โหลดไฟล์ตั้งค่าแล้ว')});
 const T=DATA.T,beDate=n=>{const d=new Date(Date.UTC(1899,11,30)+n*864e5);return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth()+1)}/${d.getUTCFullYear()+543}`};
@@ -1040,7 +1055,8 @@ function fromBook(B){
   const sys={};(B['ข้อมูลระบบ']||[]).slice(1).forEach(r=>{if(r&&r[0])sys[r[0]]=r[1]});
   const own=sys.app==='HD-PROTOTYPE-SETTINGS';
   const SYS={backupAt:own?(sys.sourceBackupAt||sys.exportedAt):(sys.backupAt||''),patients:+(sys.patients??pts.length)||pts.length,sessions:+(sys.sessions??ses.length)||ses.length,doctors:DOCS.length,drugs:DRUGS.length,stmLog:+(sys.stmLog??((B['ประวัติ STM']||[[]]).length-1))||0,qi:+(sys.qi??((B['ตัวชี้วัดคุณภาพ']||[[]]).length-1))||0};
-  return {U:NU,DOCS,DRUGS,SYS,own,fileDate:own?sys.exportedAt:sys.backupAt}}
+  let FEE=null;if(B['อัตราเบิก']){FEE={};B['อัตราเบิก'].slice(1).forEach(r=>{if(r&&hdFee.SK.includes(String(r[0]).trim()))FEE[String(r[0]).trim()]={fee:r[2],drug:r[3],gain:r[4]}});if(!Object.keys(FEE).length)FEE=null}
+  return {U:NU,DOCS,DRUGS,SYS,FEE,own,fileDate:own?sys.exportedAt:sys.backupAt}}
 let pending=null;
 const niceIso=s=>{const d=new Date(s);return isNaN(d)?'ไม่ทราบวันที่':`${d.getDate()} ${MONS[d.getMonth()]} ${d.getFullYear()+543} · ${pad(d.getHours())}:${pad(d.getMinutes())} น.`};
 $('#pickFile').addEventListener('click',()=>{if(!hdNeedAdmin('กู้คืนข้อมูล',toast))return;$('#fileIn').click()});
@@ -1048,12 +1064,12 @@ $('#fileIn').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
   $('#restoreBox').innerHTML=`<p style="color:var(--muted)">กำลังอ่าน ${esc(f.name)}…</p>`;
   try{if(!/\.xlsx$/i.test(f.name))throw new Error('เลือกได้เฉพาะไฟล์ .xlsx');
     pending=fromBook(await readXlsx(await f.arrayBuffer()));const n=pending.U.reduce((a,t)=>a+t[2].length,0);
-    $('#restoreBox').innerHTML=`<div class="prev"><b>${esc(f.name)}</b><ul><li>${pending.own?'ไฟล์ตั้งค่าจากหน้านี้':'Backup ของโปรแกรมเดิม'} · ${esc(niceIso(pending.fileDate))}</li><li>ข้อมูลหน่วย ${pending.U.length} หัวข้อ ${n} รายการ</li><li>แพทย์ ${pending.DOCS.length} คน · ยา ${pending.DRUGS.length} รายการ</li>${pending.own?'':`<li>คนไข้ ${fmt(pending.SYS.patients)} · การฟอก ${fmt(pending.SYS.sessions)} ครั้ง (ใช้นับสถิติเท่านั้น)</li>`}</ul><div class="warnbox"><svg class="ic"><use href="#i-warn"/></svg><span>ข้อมูลหน่วย แพทย์ และยาในหน้านี้จะถูกแทนที่ทั้งหมด</span></div><div class="acts"><button class="btn primary" type="button" id="doRestore">${ic('check')}แทนที่ข้อมูล</button><button class="btn ghost" type="button" id="noRestore">ยกเลิก</button></div></div>`;
+    $('#restoreBox').innerHTML=`<div class="prev"><b>${esc(f.name)}</b><ul><li>${pending.own?'ไฟล์ตั้งค่าจากหน้านี้':'Backup ของโปรแกรมเดิม'} · ${esc(niceIso(pending.fileDate))}</li><li>ข้อมูลหน่วย ${pending.U.length} หัวข้อ ${n} รายการ</li><li>แพทย์ ${pending.DOCS.length} คน · ยา ${pending.DRUGS.length} รายการ${pending.FEE?` · อัตราเบิก ${Object.keys(pending.FEE).length} สิทธิ์`:''}</li>${pending.own?'':`<li>คนไข้ ${fmt(pending.SYS.patients)} · การฟอก ${fmt(pending.SYS.sessions)} ครั้ง (ใช้นับสถิติเท่านั้น)</li>`}</ul><div class="warnbox"><svg class="ic"><use href="#i-warn"/></svg><span>ข้อมูลหน่วย แพทย์ และยาในหน้านี้จะถูกแทนที่ทั้งหมด</span></div><div class="acts"><button class="btn primary" type="button" id="doRestore">${ic('check')}แทนที่ข้อมูล</button><button class="btn ghost" type="button" id="noRestore">ยกเลิก</button></div></div>`;
     $('#doRestore').focus();
   }catch(err){pending=null;$('#restoreBox').innerHTML=`<div class="errbox">อ่านไฟล์ไม่ได้: ${esc(err.message||err)}</div>`}});
 $('#restoreBox').addEventListener('click',async e=>{
   if(e.target.closest('#noRestore')){pending=null;$('#restoreBox').innerHTML='';return}
-  if(e.target.closest('#doRestore')&&pending){const pd=pending;if(!(await hdConfirm('แทนที่ด้วยข้อมูลจากไฟล์นี้?','<p>ข้อมูลหน่วย แพทย์ และยาที่ใช้อยู่ตอนนี้จะถูกแทนที่ทั้งหมด</p>','กู้คืนข้อมูล'))||pending!==pd)return;stopEdit();DE=RE=null;ST={U:pending.U,DOCS:pending.DOCS,DRUGS:pending.DRUGS,SYS:pending.SYS,local:true,restoredFrom:new Date().toISOString()};U=ST.U;ti=Math.min(ti,U.length-1);pending=null;
+  if(e.target.closest('#doRestore')&&pending){const pd=pending;if(!(await hdConfirm('แทนที่ด้วยข้อมูลจากไฟล์นี้?','<p>ข้อมูลหน่วย แพทย์ และยาที่ใช้อยู่ตอนนี้จะถูกแทนที่ทั้งหมด</p>','กู้คืนข้อมูล'))||pending!==pd)return;stopEdit();DE=RE=null;ST={U:pending.U,DOCS:pending.DOCS,DRUGS:pending.DRUGS,SYS:pending.SYS,local:true,restoredFrom:new Date().toISOString()};U=ST.U;ti=Math.min(ti,U.length-1);pending=null;if(pd.FEE){try{hdFee.save(pd.FEE)}catch(e){}if(window.hdFeeUI)hdFeeUI.draw()}
     persist();$('#restoreBox').innerHTML='';render();renderDocs();renderBackup();toast('กู้คืนข้อมูลตั้งค่าแล้ว · เก็บในเครื่องนี้')}});
 $('#resetLocal').addEventListener('click',async()=>{if(!hdNeedAdmin('ล้างข้อมูล',toast))return;if(!(await hdConfirm('ล้างการแก้ไขทั้งหมด?','<p>ข้อมูลหน่วย เวลาทำการ แพทย์ และยาที่แก้ไว้ในเครื่องนี้จะกลับไปเป็นข้อมูลตั้งต้น</p><p class="hw">ล้างแล้วกู้คืนไม่ได้ ควรดาวน์โหลดข้อมูลสำรองก่อน</p>','ล้างการแก้ไข')))return;
   try{localStorage.removeItem(LS);localStorage.removeItem('hdHours')}catch(e){}
@@ -1084,6 +1100,22 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('beforeunload',e=>{if(!window.hdBypass&&(dirty()||formDirty())){e.preventDefault();e.returnValue=''}});
 let tt;function toast(msg,info){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('use').setAttribute('href',info?'#i-warn':'#i-check');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/*fee127 อัตราเบิกแยกสิทธิ์ (เก็บผ่าน hdFee ใน hd-queue.js) */
+const FEENM={SOCD:['ปกส.','ประกันสังคม'],COCD:['ขรก.','สวัสดิการข้าราชการ (กรมบัญชีกลาง)'],UC:['สปสช.','บัตรทอง'],CASH:['เงินสด','ชำระเอง'],OTHER:['อื่น ๆ','สิทธิ์อื่น']};
+window.hdFeeUI=(()=>{const FL=[['fee','ค่าบริการต่อครั้ง'],['drug','ค่ายาต่อการฉีด 1 ครั้ง'],['gain','กำไรยาต่อการฉีด 1 ครั้ง']];let R0='';
+  const ins=()=>[...document.querySelectorAll('#rateRows input')],snap=()=>ins().map(i=>i.value.trim()).join('|');
+  function draw(){const r=hdFee.read();$('#rateRows').innerHTML=hdFee.SK.map(k=>`<fieldset class="rrow"><legend><b>${FEENM[k][0]}</b><small>${FEENM[k][1]}</small>${r[k].fee==null?'<span class="rno">ยังไม่ตั้ง</span>':''}</legend><div class="rfl">${FL.map(([f,t])=>`<label class="f">${t} (บาท)<input class="uin" inputmode="decimal" autocomplete="off" data-k="${k}" data-f="${f}" value="${r[k][f]==null?'':r[k][f]}" placeholder="ยังไม่ตั้ง"></label>`).join('')}</div></fieldset>`).join('');R0=snap();$('#rateMsg').textContent=''}
+  const dirty=()=>ins().length>0&&snap()!==R0;
+  function save(){const o={},bad=[];ins().forEach(i=>{const t=i.value.trim(),n=hdFee.num(t);if(t!==''&&n==null){bad.push(i);i.setAttribute('aria-invalid','true')}else i.removeAttribute('aria-invalid');(o[i.dataset.k]=o[i.dataset.k]||{})[i.dataset.f]=n});
+    if(bad.length){$('#rateMsg').textContent='ใส่ได้เฉพาะตัวเลข 0 ขึ้นไป';bad[0].focus();return false}
+    try{hdFee.save(o)}catch(e){toast('บันทึกในเครื่องไม่ได้ เบราว์เซอร์อาจปิดการเก็บข้อมูลไว้',true);return false}
+    draw();toast('บันทึกอัตราเบิกแล้ว');return true}
+  $('#rateForm').addEventListener('submit',e=>{e.preventDefault();save()});
+  $('#rateRows').addEventListener('input',()=>{$('#rateMsg').textContent=''});
+  $('#rateUndo').addEventListener('click',async()=>{if(dirty()&&!(await hdDrop()))return;draw()});
+  const P=window.hdPage;window.hdPage={dirty:()=>!!(P&&P.dirty())||dirty(),save:()=>(!P||!P.dirty()||P.save())&&(!dirty()||save())};
+  draw();return {draw,dirty,save}})();
 $('#protoBadge').textContent='เก็บในเครื่องนี้';
 route();render();renderDocs();renderBackup();
 
@@ -1153,7 +1185,7 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
     {k:'rp',t:'รายงาน',s:'รายงาน',ic:sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>'),
       it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
-      it:[[T,'unit','ข้อมูลหน่วย',1,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',1,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',1,'สำรองและกู้คืนข้อมูล']]}];
+      it:[[T,'unit','ข้อมูลหน่วย',1,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',1,'รายชื่อแพทย์และรายการยา EPO'],[T,'rate','อัตราเบิก',1,'ค่าบริการและค่ายาที่เบิกได้ของแต่ละสิทธิ์'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',1,'สำรองและกู้คืนข้อมูล']]}];
   const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};

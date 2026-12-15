@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" href="meya-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>รายงาน</title>
-<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=126"></script><script src="hd-queue.js?v=120"></script>
+<script src="hd-demo-seed.js?v=114"></script><script src="hd-role.js?v=119"></script><script src="hd-dialog.js?v=126"></script><script src="hd-queue.js?v=127"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -706,6 +706,8 @@ html.embed,html.embed body{overflow:hidden!important}html.embed main{padding:2px
 /*drw101 แผงด้านข้างที่ปิดอยู่: ไม่ให้เงาโผล่ที่ขอบจอ*/.drawer:not(.on){box-shadow:none!important}
 /*kb102 ปุ่มลัดคีย์บอร์ด: อยู่มุมล่างซ้ายในจอ (เดิมอิงแถบเมนูด้านซ้ายที่เลิกใช้แล้ว) และซ่อนบนจอสัมผัส*/.keys{left:16px!important;bottom:16px!important}.keys>.btn{background:#fff!important;border-color:var(--line)!important;color:var(--ink-2)!important;box-shadow:0 2px 8px rgba(31,41,51,.12)}.keys>.btn:hover{background:var(--olive-50)!important}.keys .menu{left:0!important;bottom:calc(100% + 8px)!important}@media(max-width:1399px){.keys{display:none!important}}
 /*claim116*/#sumClaim>h2 .btn{margin-left:auto;color:var(--ink);text-decoration:none}#sumClaim>h2{flex-wrap:wrap}#sumClaim .rt td:first-child,#sumClaim .rt th:first-child{text-align:left}
+
+/*fee127*/ .unset{font-size:.8125rem;font-weight:600;color:var(--warn-ink);background:var(--warn-bg);border-radius:99px;padding:1px 9px;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="hd-base.css?v=119">
 </head>
@@ -1252,23 +1254,22 @@ function zipStore(files){
   const size=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));
   z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,size,true);z.setUint32(16,off,true);
   return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
-/* อัตราเบิกต่อครั้งแยกตามสิทธิ์ ตามที่หน่วยแจ้ง (ธ.ค. 2569): fee = ค่าบริการฟอก, drug = ค่ายาที่เบิกได้ต่อการฉีด 1 ครั้ง, gain = กำไรยาต่อการฉีด 1 ครั้ง
-   demo:1 = ตัวเลขสาธิต เพราะแต่ละ รพ. ตั้งเอง · ยังไม่ได้ยืนยันกับเอกสารของกองทุน */
-const FEE={SOCD:{fee:1500,drug:560,gain:435},COCD:{fee:2000,drug:0,gain:0},UC:{fee:0,drug:180,gain:0},CASH:{fee:2000,drug:0,gain:0,demo:1},OTHER:{fee:1500,drug:0,gain:0,demo:1}};
+/*fee127 อัตราเบิกแยกตามสิทธิ์ อ่านจากหน้าตั้งค่า › อัตราเบิก (hdFee ใน hd-queue.js) ค่า null = ยังไม่ได้ตั้ง*/
+const FEE=hdFee.read(),FEELNK='<a href="hd-settings-prototype.html#rate" target="_top">ตั้งค่า › อัตราเบิก</a>',bC=v=>v==null?'<span class="unset">ยังไม่ตั้งอัตรา</span>':baht(v);
 /*dx94 ยาที่บวกเพิ่มในหน้าบันทึกการฟอก (hdRec dx) นับรวมในค่ายาที่เบิก ใช้อัตราต่อการฉีดเดียวกัน*/
 const dxOf=s=>{const r=RECS[isoOf(s.day)+'|'+PTS[s.p].hn];return (r&&Array.isArray(r.dx))?r.dx.map(e=>{let d=e.nm?DRUGS.indexOf(e.nm):+e.d;if(d<1&&e.nm){DRUGS.push(e.nm);d=DRUGS.length-1}return {d,q:+e.q||1}}).filter(e=>e.d>0):[]};
 const dxQ=s=>dxOf(s).reduce((a,e)=>a+e.q,0),dxTxt=s=>dxOf(s).map(e=>DRUGS[e.d]+' × '+e.q).join(', ');
-const inj=l=>l.reduce((a,s)=>a+(s.drug?(+s.qty||1):0)+dxQ(s),0),claim=(k,l)=>l.length*FEE[k].fee+inj(l)*FEE[k].drug;
+const inj=l=>l.reduce((a,s)=>a+(s.drug?(+s.qty||1):0)+dxQ(s),0),claim=(k,l)=>FEE[k].fee==null?null:l.length*FEE[k].fee+inj(l)*(FEE[k].drug||0);
 
 /* ===== ยอดเบิกโดยประมาณของเดือนล่าสุด (ในหน้าสรุปรายเดือน) ===== */
 function renderClaim(){
   const maxDay=S.reduce((a,s)=>Math.max(a,s.day),0),ld=s2d(maxDay),y=ld.getFullYear(),m=ld.getMonth(),part=new Date(y,m+1,0).getDate()!==ld.getDate();
-  const L=S.filter(s=>s.y===y&&s.m===m),by=SK.map(k=>[k,L.filter(s=>s.sch===k)]).filter(x=>x[1].length),tot=by.reduce((a,[k,l])=>a+claim(k,l),0),gain=by.reduce((a,[k,l])=>a+inj(l)*FEE[k].gain,0);
+  const L=S.filter(s=>s.y===y&&s.m===m),by=SK.map(k=>[k,L.filter(s=>s.sch===k)]).filter(x=>x[1].length),tot=by.reduce((a,[k,l])=>a+(claim(k,l)||0),0),gain=by.reduce((a,[k,l])=>a+inj(l)*(FEE[k].gain||0),0),noSet=by.filter(([k])=>FEE[k].fee==null).map(([k])=>SCH[k]);
   $('#sumClaim').innerHTML=`<h2>${ic('note')}ยอดเบิกโดยประมาณ ${MONF[m]} ${y+543}<a class="btn" href="#st15">ดู Statement${ic('right')}</a></h2>
       <div class="tblwrap"><table class="rt"><thead><tr><th>สิทธิ์</th><th>ครั้งฟอก</th><th>ค่าบริการต่อครั้ง</th><th>ฉีดยา</th><th>ค่ายาต่อครั้ง</th><th>รวมเบิก (บาท)</th></tr></thead><tbody>
-      ${by.map(([k,l])=>`<tr><td>${SCH[k]}</td><td>${fmt(l.length)}</td><td>${FEE[k].fee?baht(FEE[k].fee):'ไม่เก็บ'}</td><td>${fmt(inj(l))}</td><td>${FEE[k].drug?baht(FEE[k].drug):'–'}</td><td><b>${baht(claim(k,l))}</b></td></tr>`).join('')}</tbody>
+      ${by.map(([k,l])=>`<tr><td>${SCH[k]}</td><td>${fmt(l.length)}</td><td>${FEE[k].fee==null?bC(null):FEE[k].fee?baht(FEE[k].fee):'ไม่เก็บ'}</td><td>${fmt(inj(l))}</td><td>${FEE[k].drug?baht(FEE[k].drug):'–'}</td><td><b>${bC(claim(k,l))}</b></td></tr>`).join('')}</tbody>
       <tfoot><tr><td>รวม</td><td>${fmt(L.length)}</td><td></td><td>${fmt(inj(L))}</td><td></td><td>${baht(tot)}</td></tr></tfoot></table></div>
-      <p class="hnote">${gain?`กำไรยาประกันสังคมโดยประมาณ ${baht(gain)} บาท (${baht(FEE.SOCD.gain)} บาทต่อการฉีด 1 ครั้ง) · `:''}อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · เงินสดและอื่นๆ แต่ละ รพ. ตั้งเอง${part?` · ข้อมูลถึง ${dShort(maxDay)}`:''}</p>`;
+      <p class="hnote">${gain?`กำไรยาประกันสังคมโดยประมาณ ${baht(gain)} บาท (${baht(FEE.SOCD.gain)} บาทต่อการฉีด 1 ครั้ง) · `:''}อัตราตามที่ตั้งไว้ใน ${FEELNK}${noSet.length?` · ยอดรวมไม่นับ${noSet.join(' ')} เพราะยังไม่ได้ตั้งอัตรา`:''}${part?` · ข้อมูลถึง ${dShort(maxDay)}`:''}</p>`;
 }
 
 /* ===== บันทึกรวมรายวัน ===== */
@@ -1386,9 +1387,9 @@ function renderSt15(){
     
     <section class="card" id="s15L"><h2>${ic('note')}รายการตามคนไข้ <span class="note">${fmt(rows.length)} คน · ${fmt(L.length)} ครั้ง</span>${rows.length?`<button class="btn sm" type="button" id="s15p">${ic('print')}พิมพ์รายการนี้</button>`:''}</h2>
     ${rows.length?`<div data-hs="st15" data-ph="ค้นหา HN หรือชื่อ" data-rows="#pane-st15 table.st15 tbody tr"></div><div class="tblwrap"><table class="rt st15"><thead><tr><th>HN</th><th>ชื่อ - สกุล</th><th class="n">ครั้ง</th><th class="n">ยอดเบิก (บาท)</th><th>วันที่ฟอก</th><th>ยา</th><th>แพทย์</th><th>สถานะ</th></tr></thead>
-      <tbody>${rows.map(r=>`<tr><td class="mono">${PTS[r.p].hn}</td><td><b>${esc(PTS[r.p].name)}</b></td><td class="n">${r.l.length}</td><td class="n">${baht(claim(P15.sch,r.l))}</td><td class="dd">${r.days.join(', ')}</td><td>${esc(r.drugs)||'<small>–</small>'}</td><td>${esc(r.doc)||'<small>–</small>'}</td><td>${st15St(r)}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td colspan="2">รวม</td><td class="n">${fmt(L.length)}</td><td class="n">${baht(claim(P15.sch,L))}</td><td></td><td>${Object.entries(tot).map(([d,q])=>`${DRUGS[d]} × ${fmt(q)}`).join(', ')}</td><td></td><td></td></tr></tfoot></table></div>`:'<p class="muted">ช่วงนี้ไม่มีการฟอกของสิทธิ์นี้</p>'}</section>
-    <p class="pnote">${ic('info')}<span>ยอดเบิกของ${SCH[P15.sch]} = ${FEE[P15.sch].fee?`ค่าบริการ ${baht(FEE[P15.sch].fee)} บาทต่อครั้ง`:'ไม่เก็บค่าบริการ'}${FEE[P15.sch].drug?` + ค่ายา ${baht(FEE[P15.sch].drug)} บาทต่อการฉีด 1 ครั้ง (นับยาที่เพิ่มในบันทึกการฟอกด้วย)`:''} · อัตราตามที่หน่วยแจ้ง ยังไม่ได้เทียบกับเอกสารของกองทุน · คอลัมน์และรูปแบบจะปรับตามแบบฟอร์มส่งเบิกจริงของแต่ละสิทธิ์</span></p>`;
+      <tbody>${rows.map(r=>`<tr><td class="mono">${PTS[r.p].hn}</td><td><b>${esc(PTS[r.p].name)}</b></td><td class="n">${r.l.length}</td><td class="n">${bC(claim(P15.sch,r.l))}</td><td class="dd">${r.days.join(', ')}</td><td>${esc(r.drugs)||'<small>–</small>'}</td><td>${esc(r.doc)||'<small>–</small>'}</td><td>${st15St(r)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="2">รวม</td><td class="n">${fmt(L.length)}</td><td class="n">${bC(claim(P15.sch,L))}</td><td></td><td>${Object.entries(tot).map(([d,q])=>`${DRUGS[d]} × ${fmt(q)}`).join(', ')}</td><td></td><td></td></tr></tfoot></table></div>`:'<p class="muted">ช่วงนี้ไม่มีการฟอกของสิทธิ์นี้</p>'}</section>
+    <p class="pnote">${ic('info')}<span>ยอดเบิกของ${SCH[P15.sch]} = ${FEE[P15.sch].fee==null?'ยังไม่ได้ตั้งอัตรา':FEE[P15.sch].fee?`ค่าบริการ ${baht(FEE[P15.sch].fee)} บาทต่อครั้ง`:'ไม่เก็บค่าบริการ'}${FEE[P15.sch].drug?` + ค่ายา ${baht(FEE[P15.sch].drug)} บาทต่อการฉีด 1 ครั้ง (นับยาที่เพิ่มในบันทึกการฟอกด้วย)`:''} · อัตราตามที่ตั้งไว้ใน ${FEELNK} · คอลัมน์และรูปแบบจะปรับตามแบบฟอร์มส่งเบิกจริงของแต่ละสิทธิ์</span></p>`;
   $$('#pane-st15 [data-pk]').forEach(b=>b.onclick=()=>{const dir=+b.dataset.pk;
     if(i>=0){const j=i+dir;if(j>=0&&j<ks.length)[P15.a,P15.b]=pkR(ks[j]);else return toast('ไม่มีข้อมูลช่วงนั้น',true)}
     else{const A=s2d(P15.a),B=s2d(P15.b),full=A.getDate()===1&&B.getMonth()===A.getMonth()&&B.getFullYear()===A.getFullYear()&&s2d(P15.b+1).getDate()===1;
@@ -1405,8 +1406,8 @@ function printSt15(){
   const now=new Date(),un=unitName();let pd=$('#prdoc');if(!pd){pd=document.createElement('div');pd.id='prdoc';document.body.appendChild(pd)}
   pd.innerHTML=`<div class="ph"><div><h1>รายการเบิกค่าฟอกเลือด สิทธิ์${SCH[P15.sch]}</h1><p>${un?esc(un)+' · ':''}ช่วงวันที่ ${rTxt(D)}</p></div><p>พิมพ์เมื่อ ${now.getDate()} ${MONF[now.getMonth()]} ${now.getFullYear()+543}<br>${fmt(rows.length)} คน · ${fmt(L.length)} ครั้ง</p></div>
     <table><thead><tr><th class="n">ที่</th><th>HN</th><th>ชื่อ - สกุล</th><th class="n">ครั้ง</th><th class="n">ยอดเบิก (บาท)</th><th>วันที่ฟอก</th><th>ยา</th><th>แพทย์</th></tr></thead>
-    <tbody>${rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${PTS[r.p].hn}</td><td>${esc(PTS[r.p].name)}</td><td class="n">${r.l.length}</td><td class="n">${baht(claim(P15.sch,r.l))}</td><td>${r.days.join(', ')}</td><td>${esc(r.drugs)||'–'}</td><td>${esc(r.doc)||'–'}</td></tr>`).join('')}</tbody>
-    <tfoot><tr><td colspan="3">รวม</td><td class="n">${fmt(L.length)}</td><td class="n">${baht(claim(P15.sch,L))}</td><td></td><td>${Object.entries(tot).map(([d,q])=>`${DRUGS[d]} × ${fmt(q)}`).join(', ')}</td><td></td></tr></tfoot></table>
+    <tbody>${rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${PTS[r.p].hn}</td><td>${esc(PTS[r.p].name)}</td><td class="n">${r.l.length}</td><td class="n">${bC(claim(P15.sch,r.l))}</td><td>${r.days.join(', ')}</td><td>${esc(r.drugs)||'–'}</td><td>${esc(r.doc)||'–'}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="3">รวม</td><td class="n">${fmt(L.length)}</td><td class="n">${bC(claim(P15.sch,L))}</td><td></td><td>${Object.entries(tot).map(([d,q])=>`${DRUGS[d]} × ${fmt(q)}`).join(', ')}</td><td></td></tr></tfoot></table>
     <div class="sig"><div>ผู้จัดทำ</div><div>ผู้ตรวจสอบ</div></div>
     <p class="pf">พิมพ์จากระบบบันทึกฟอกเลือด</p>`;
   document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
@@ -1414,7 +1415,7 @@ function printSt15(){
 function exportSt15(){
   const {L,rows}=st15Data(),st=s=>NEEDS(s)?ST_TXT[s.st]:'';
   if(!L.length){toast('งวดนี้ไม่มีข้อมูล',true);return}
-  const sum=[['HN','ชื่อ - สกุล','สิทธิ์','จำนวนครั้ง','ยอดเบิก (บาท)','วันที่ฟอก','ยา','แพทย์','ต้องแก้'],...rows.map(r=>[PTS[r.p].hn,PTS[r.p].name,SCH[P15.sch],r.l.length,claim(P15.sch,r.l),r.days.join(', '),r.drugs,r.doc,r.bad||''])];
+  const sum=[['HN','ชื่อ - สกุล','สิทธิ์','จำนวนครั้ง','ยอดเบิก (บาท)','วันที่ฟอก','ยา','แพทย์','ต้องแก้'],...rows.map(r=>[PTS[r.p].hn,PTS[r.p].name,SCH[P15.sch],r.l.length,claim(P15.sch,r.l)??'',r.days.join(', '),r.drugs,r.doc,r.bad||''])];
   const det=[['วันที่','รอบ-เตียง','HN','ชื่อ - สกุล','ยา','จำนวน','ยาเพิ่ม','แพทย์','ผลเทียบ STM','หมายเหตุ'],...L.map(s=>[dLong(s.day),`${s.r}-${s.seat}`,PTS[s.p].hn,pName(s.p),s.drug?DRUGS[s.drug]:'',s.drug?+s.qty:'',dxTxt(s),s.doc?DOCN[s.doc]:'',st(s),s.parts.join(' | ')])];
   const name=`Statement_${SCH[P15.sch].replace(/\./g,'')}_${rTxt(st15Data()).replace(/\s+/g,'')}.xlsx`;
   download(makeXlsx([{name:'สรุปรายคน',rows:sum},{name:'รายครั้ง',rows:det}]),name);toast('ดาวน์โหลด Statement แล้ว')}
@@ -1527,7 +1528,7 @@ const rail=document.querySelector('.rail .spacer');if(rail&&!inF){const v=docume
     {k:'rp',t:'รายงาน',s:'รายงาน',ic:sv('<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>'),
       it:[[R,'sum','สรุปรายเดือน',0,'จำนวนครั้งฟอกและสิทธิ์ของแต่ละเดือน'],[R,'visits','รายคน',0,'จำนวนครั้งที่คนไข้แต่ละคนมาฟอก']]},
     {k:'set',t:'ตั้งค่า',s:'ตั้งค่า',ic:sv('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
-      it:[[T,'unit','ข้อมูลหน่วย',1,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',1,'รายชื่อแพทย์และรายการยา EPO'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',1,'สำรองและกู้คืนข้อมูล']]}];
+      it:[[T,'unit','ข้อมูลหน่วย',1,'ข้อมูลหน่วยไตเทียมและเวลาทำการ'],[T,'docs','แพทย์และยา',1,'รายชื่อแพทย์และรายการยา EPO'],[T,'rate','อัตราเบิก',1,'ค่าบริการและค่ายาที่เบิกได้ของแต่ละสิทธิ์'],[A,'users','ผู้ใช้',1,'บัญชีผู้ใช้และสิทธิ์ของแต่ละระดับ'],[A,'set','ตั้งค่าค่าแรง',1,'อัตราและกติกาค่าแรง'],[A,'pkg','แพ็คเกจ',1,'การใช้งานและแพ็คเกจ'],[T,'backup','สำรองข้อมูล',1,'สำรองและกู้คืนข้อมูล']]}];
   const BOT=['rec','pt','claim','st']; /* แถบล่างบนมือถือ */
   const I_MENU=sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),I_X=sv('<path d="M6 6l12 12M18 6 6 18"/>'),I_BACK=sv('<path d="m15 5-7 7 7 7"/>');
   const DEF={[S]:'dash',[R]:'sum',[T]:'unit',[A]:'roster'};
