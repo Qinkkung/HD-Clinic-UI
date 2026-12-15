@@ -1339,12 +1339,13 @@ function status(v){const s=nk(v);if(!s)return '';if(/เสียชีวิต
 const nameKey=s=>nk(s).replace(/^(นพ|พญ|ศนพ|รศนพ|ผศนพ|ศพญ|รศพญ|ผศพญ|ดร|น\.?พ|พ\.?ญ)/,'');
 function idxOf(list,v){const s=nameKey(v);if(!s)return 0;const i=list.findIndex((d,j)=>j>0&&(nameKey(d)===s||nameKey(d).includes(s)||s.includes(nameKey(d))));return i<0?-1:i}
 /* ---- ตรวจไฟล์ ---- */
-function plan(book){const b=pickSheet(book);if(!b)throw new Error('ไม่พบคอลัมน์ HN และชื่อในไฟล์ ใช้ไฟล์แม่แบบ หรือให้แถวแรกเป็นหัวคอลัมน์ HN และ ชื่อ');
+function plan(book){const b=pickSheet(book);if(!b){const s0=book.find(s=>s.rows.some(r=>r&&r.some(c=>raw(c).trim())));const hd=s0?(s0.rows.find(r=>r&&r.some(c=>raw(c).trim()))||[]).map(c=>raw(c).trim()).filter(Boolean):[];
+    const er=new Error('ไม่พบคอลัมน์ HN และ ชื่อ');er.html=`<p>ไฟล์นี้ไม่มีคอลัมน์ <b>HN</b> และ <b>ชื่อ</b> จึงอาจไม่ใช่รายชื่อคนไข้</p>${hd.length?`<p class="impc">แถวแรกของไฟล์${book.length>1&&s0?` (ชีต ${E(s0.name)})`:''}: ${E(hd.slice(0,10).join(', '))}${hd.length>10?' …':''}</p>`:'<p class="impc">ไฟล์ว่าง ไม่มีข้อมูล</p>'}<p>ใช้ไฟล์แม่แบบ หรือแก้แถวแรกของไฟล์ให้มีหัวคอลัมน์ HN และ ชื่อ</p>`;throw er}
   const {sheet,h,map}=b,docName={};
   const ds=book.find(s=>s.name==='แพทย์');if(ds&&map.docId!=null){const hd=(ds.rows[0]||[]).map(raw);const ii=hd.indexOf('id'),fi=hd.indexOf('ชื่อ'),li=hd.indexOf('นามสกุล');if(ii>=0&&fi>=0)ds.rows.slice(1).forEach(r=>{if(r&&r[ii]!=null)docName[raw(r[ii])]=(raw(r[fi])+' '+(li>=0?raw(r[li]):'')).trim()})}
   const have=new Map(P.map(p=>[p.hn,p])),strip=new Map(P.map(p=>[p.hn.replace(/^0+/,''),p.hn])),seen=new Set(),R={add:[],upd:[],same:0,bad:[],note:{}};
   const nt=k=>R.note[k]=(R.note[k]||0)+1;
-  sheet.rows.slice(h+1).forEach((r,ri)=>{if(!r||!r.some(c=>raw(c).trim()))return;const row=h+2+ri,g=k=>map[k]==null?'':txt(r[map[k]]);
+  R.rows=0;sheet.rows.slice(h+1).forEach((r,ri)=>{if(!r||!r.some(c=>raw(c).trim()))return;R.rows++;const row=h+2+ri,g=k=>map[k]==null?'':txt(r[map[k]]);
     let hn=g('hn').replace(/\s/g,'');if(!hn){R.bad.push([row,'ไม่มี HN']);return}
     if(r[map.hn]&&typeof r[map.hn]==='object'&&!have.has(hn)&&strip.has(hn)){hn=strip.get(hn);nt('hn0')}
     if(seen.has(hn)){R.bad.push([row,`HN ${hn} ซ้ำกับแถวก่อนหน้าในไฟล์`]);return}seen.add(hn);
@@ -1385,17 +1386,18 @@ async function start(){const v=await hdAsk('นำเข้ารายชื่
   if(v==='tpl')template();else if(v==='pick'){fi.value='';fi.click()}}
 fi.addEventListener('change',async()=>{const f=fi.files[0];if(!f)return;let R;
   try{if(f.size>15e6)throw new Error('ไฟล์ใหญ่เกิน 15 MB');const buf=await f.arrayBuffer();const book=/\.csv$/i.test(f.name)?readCsv(buf):await readXlsx(buf);R=plan(book)}
-  catch(e){await hdAsk('อ่านไฟล์ไม่ได้',`<p><b>${E(f.name)}</b></p><p>${E(e.message||e)}</p>`,[{label:'ปิด',value:false},{label:'ไฟล์แม่แบบ',value:'tpl',cls:'primary'}]).then(v=>{if(v==='tpl')template()});return}
+  catch(e){await hdAsk('อ่านไฟล์ไม่ได้',`<p><b>${E(f.name)}</b></p>${e.html||`<p>${E(e.message||e)}</p>`}`,[{label:'ปิด',value:false},{label:'ไฟล์แม่แบบ',value:'tpl',cls:'primary'}]).then(v=>{if(v==='tpl')template()});return}
   const NT={hn0:'HN ที่เป็นตัวเลขแล้วเลข 0 หน้าหาย จับคู่กับ HN เดิมให้แล้ว',cid:'เลขบัตรไม่ครบ 13 หลัก ข้ามช่องนี้',dob:'วันเกิดอ่านไม่ออก ข้ามช่องนี้',sch:'สิทธิ์ไม่ตรงกับ 5 แบบ ตั้งเป็น อื่นๆ',doc:'ไม่พบชื่อแพทย์ในรายชื่อ ข้ามช่องนี้',drug:'ไม่พบชื่อยาในรายการ ข้ามช่องนี้'};
   const notes=Object.entries(R.note).map(([k,n])=>`<li>${NT[k]} · ${n} คน</li>`).join('')+R.bad.slice(0,6).map(([r,m])=>`<li>แถว ${r}: ${E(m)} · ไม่นำเข้า</li>`).join('')+(R.bad.length>6?`<li>และอีก ${R.bad.length-6} แถวที่ไม่นำเข้า</li>`:'');
   const tot=R.add.length+R.upd.length;
+  if(!R.rows){await hdAsk('ไฟล์ยังไม่มีรายชื่อคนไข้',`<p><b>${E(f.name)}</b></p><p>มีแต่แถวหัวคอลัมน์ ให้กรอกคนไข้ 1 คนต่อ 1 แถวใต้หัวคอลัมน์ (อย่างน้อย HN และ ชื่อ) บันทึกไฟล์ แล้วกด <b>นำเข้า Excel</b> อีกครั้ง</p>`,[{label:'ปิด',value:false}]);return}
   upd=false;
   const html=`<p><b>${E(f.name)}</b>${R.sheet&&R.sheet!=='csv'?` · ชีต ${E(R.sheet)}`:''}</p>
-    <ul class="imps"><li><b>${R.add.length}</b> คนใหม่</li>${R.upd.length?`<li><b>${R.upd.length}</b> คนที่มี HN อยู่แล้วและข้อมูลต่างจากเดิม</li>`:''}${R.same?`<li><b>${R.same}</b> คนที่ตรงกับในระบบแล้ว ไม่ต้องทำอะไร</li>`:''}${R.bad.length?`<li><b>${R.bad.length}</b> แถวที่นำเข้าไม่ได้</li>`:''}</ul>
+    <ul class="imps">${R.add.length?`<li><b>${R.add.length}</b> คนใหม่</li>`:''}${R.upd.length?`<li><b>${R.upd.length}</b> คนที่มี HN อยู่แล้วและข้อมูลต่างจากเดิม</li>`:''}${R.same?`<li><b>${R.same}</b> คนที่ตรงกับในระบบแล้ว ไม่ต้องทำอะไร</li>`:''}${R.bad.length?`<li><b>${R.bad.length}</b> แถวที่นำเข้าไม่ได้</li>`:''}</ul>
     <p class="impc">อ่านคอลัมน์: ${E(R.cols.join(', '))}${R.extra.length?`<br>ไม่ได้ใช้: ${E(R.extra.slice(0,12).join(', '))}${R.extra.length>12?' …':''}`:''}</p>
     ${notes?`<ul class="impn">${notes}</ul>`:''}
     ${R.upd.length?`<label class="impu"><input type="checkbox" id="impUpd"> อัปเดตคนที่มี HN อยู่แล้ว (เฉพาะช่องที่กรอกในไฟล์)</label>`:''}`;
-  if(!tot){await hdAsk('ไม่มีคนไข้ให้นำเข้า',html,[{label:'ปิด',value:false}]);return}
+  if(!tot){await hdAsk(R.same&&!R.bad.length?'คนไข้ในไฟล์มีในระบบครบแล้ว':'ไม่มีคนไข้ที่นำเข้าได้',html,[{label:'ปิด',value:false}]);return}
   const ok=await hdAsk('ตรวจก่อนนำเข้า',html,[{label:'ยกเลิก',value:false},{label:R.add.length?`นำเข้า ${R.add.length} คน`:'อัปเดต',value:true,cls:'primary'}]);
   if(!ok)return;if(!R.add.length&&!upd){say('ไม่ได้เลือกอัปเดต จึงไม่มีอะไรเปลี่ยน',true);return}
   let n,u;try{[n,u]=apply(R,upd)}catch(e){say('บันทึกไม่สำเร็จ พื้นที่ในเบราว์เซอร์อาจเต็ม',true);return}
