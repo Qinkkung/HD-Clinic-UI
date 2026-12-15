@@ -599,9 +599,7 @@ document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('det
     <div class="menuwrap">
       <button class="btn icon ghost" type="button" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-label="เมนูเพิ่มเติม"><svg class="ic"><use href="#i-more"/></svg></button>
       <div class="menu" id="moreMenu" role="menu" hidden>
-        <button role="menuitem" data-soon><svg class="ic"><use href="#i-up"/></svg><span>นำเข้า Excel<small>เพิ่มคนไข้หลายคนพร้อมกัน</small></span></button>
-        <button role="menuitem" data-soon><svg class="ic"><use href="#i-file"/></svg><span>ไฟล์แม่แบบ (Template)</span></button>
-        <button role="menuitem" data-soon><svg class="ic"><use href="#i-dl"/></svg><span>ส่งออก Excel</span></button>
+                        <button role="menuitem" data-soon><svg class="ic"><use href="#i-dl"/></svg><span>ส่งออก Excel</span></button>
         <hr>
         <button role="menuitem" data-soon><svg class="ic"><use href="#i-pill"/></svg><span>รายการยา EPO<small>ย้ายไปอยู่ใน ตั้งค่า</small></span></button>
         <button role="menuitem" data-soon><svg class="ic"><use href="#i-steth"/></svg><span>รายชื่อแพทย์<small>ย้ายไปอยู่ใน ตั้งค่า</small></span></button>
@@ -1251,6 +1249,7 @@ function makeXlsx(sheets){
     ...sheets.map((s,i)=>F(`xl/worksheets/sheet${i+1}.xml`,sheetXml(s.rows)))])}
 
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+window.hdXlsx={makeXlsx,download};
 
 const stamp=()=>{const d=new Date();return `${d.getFullYear()+543}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
 const nm=(a,i)=>{const v=a&&a[i];return typeof v==='string'?v:(v&&(v.name||v.n||v[0]))||''};
@@ -1265,6 +1264,150 @@ const top=document.querySelector('header.top');if(!top)return;
 const b=document.createElement('button');b.type='button';b.id='expBtn';b.className='btn';b.setAttribute('aria-label','ส่งออก Excel');
 b.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span class="newtxt">ส่งออก Excel</span>';
 b.onclick=run;const nb=top.querySelector('#newBtn');if(nb)top.insertBefore(b,nb);else top.appendChild(b);
+})();
+</script>
+<script>/*imp121 นำเข้ารายชื่อคนไข้จาก Excel/CSV: อ่านในเครื่อง ไม่ส่งไฟล์ไปไหน แสดงผลก่อนยืนยัน แล้วเก็บผ่าน hdPt*/
+(()=>{
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=(m,bad)=>{try{toast(m,bad)}catch(e){}};
+/* ---- อ่าน xlsx ---- */
+async function unzip(buf){
+  const u=new Uint8Array(buf),v=new DataView(buf);let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-65558);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('ไฟล์นี้ไม่ใช่ .xlsx');
+  const n=v.getUint16(e+10,true),files={},dec=new TextDecoder();let p=v.getUint32(e+16,true);
+  for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)throw new Error('ไฟล์เสียหาย อ่านไม่ได้');
+    const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+    const name=dec.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);files[name]={m,raw:u.subarray(ds,ds+cs)}}
+  return async name=>{const f=files[name];if(!f)return null;let b=f.raw;
+    if(f.m===8)b=new Uint8Array(await new Response(new Blob([f.raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    else if(f.m!==0)throw new Error('รูปแบบการบีบอัดไฟล์ไม่รองรับ');return dec.decode(b)}}
+async function readXlsx(buf){
+  const get=await unzip(buf),D=new DOMParser(),X=s=>D.parseFromString(s,'application/xml');
+  const wbx=await get('xl/workbook.xml');if(!wbx)throw new Error('ไม่พบข้อมูลสมุดงานในไฟล์');
+  const wb=X(wbx),rels=X(await get('xl/_rels/workbook.xml.rels')||'<r/>'),rmap={};
+  [...rels.getElementsByTagName('Relationship')].forEach(r=>rmap[r.getAttribute('Id')]=r.getAttribute('Target'));
+  const ssx=await get('xl/sharedStrings.xml'),ss=ssx?[...X(ssx).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  const out=[];
+  for(const s of [...wb.getElementsByTagName('sheet')]){
+    const rid=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');let tg=rmap[rid];if(!tg)continue;
+    tg=tg.replace(/^\//,'');if(!tg.startsWith('xl/'))tg='xl/'+tg;const xml=await get(tg);if(!xml)continue;
+    const rows=[];for(const r of [...X(xml).getElementsByTagName('row')]){const row=[];
+      for(const c of [...r.getElementsByTagName('c')]){const L=(c.getAttribute('r')||'').replace(/\d+/g,'');let ci=0;for(const ch of L)ci=ci*26+ch.charCodeAt(0)-64;ci=L?ci-1:row.length;
+        const ty=c.getAttribute('t'),vv=c.getElementsByTagName('v')[0];
+        row[ci]=ty==='s'?(vv?ss[+vv.textContent]:''):ty==='inlineStr'?[...c.getElementsByTagName('t')].map(t=>t.textContent).join(''):ty==='str'||ty==='b'||ty==='e'?(vv?vv.textContent:''):(vv?{n:vv.textContent}:null)}
+      rows.push(row)}
+    out.push({name:s.getAttribute('name')||'',rows})}
+  return out}
+/* ---- อ่าน csv (UTF-8 หรือภาษาไทยแบบ Windows) ---- */
+function readCsv(buf){let t=new TextDecoder('utf-8').decode(buf);if(t.includes('�'))try{t=new TextDecoder('windows-874').decode(buf)}catch(e){}
+  t=t.replace(/^﻿/,'');const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return [{name:'csv',rows}]}
+/* ---- จับหัวคอลัมน์ ---- */
+const nk=s=>String(s??'').toLowerCase().replace(/[\s\-_.()*:/]/g,'');
+const COLS={hn:['hn','เลขhn','hnผู้ป่วย','รหัสผู้ป่วย','เลขที่ผู้ป่วย','เลขทะเบียนผู้ป่วย'],hcode:['รหัสรพ','รหัสโรงพยาบาล','hcode','รหัสสถานพยาบาล'],
+  cid:['เลขบัตรประชาชน','เลขประจำตัวประชาชน','บัตรประชาชน','เลขบัตร','cid','pid'],prefix:['คำนำหน้า','คำนำหน้าชื่อ','prefix','title'],
+  fname:['ชื่อ','ชื่อจริง','fname','firstname','name'],lname:['นามสกุล','สกุล','lname','lastname','surname'],full:['ชื่อสกุล','ชื่อนามสกุล','ชื่อผู้ป่วย','ชื่อคนไข้','fullname'],
+  dob:['วันเกิด','วันเดือนปีเกิด','dob','birthdate','dateofbirth'],scheme:['สิทธิ์','สิทธิ','สิทธิ์การรักษา','สิทธิการรักษา','สิทธิ์เบิก','scheme'],
+  doc:['แพทย์','แพทย์ประจำ','แพทย์ประจำตัว','แพทย์เจ้าของไข้'],docId:['รหัสแพทย์ประจำตัว','รหัสแพทย์'],drug:['ยาepo','ยา','esa'],
+  phone:['เบอร์โทร','เบอร์โทรศัพท์','โทรศัพท์','เบอร์คนไข้','โทร','phone','tel','mobile'],ec1Name:['ผู้ติดต่อฉุกเฉิน','ผู้ติดต่อ','ชื่อผู้ติดต่อ','ญาติ'],
+  ec1Rel:['ความสัมพันธ์','เกี่ยวข้องเป็น'],ec1Phone:['เบอร์ผู้ติดต่อ','เบอร์ผู้ติดต่อฉุกเฉิน','เบอร์ญาติ','โทรผู้ติดต่อ'],status:['สถานะ','status'],note:['หมายเหตุ','note']};
+const LBL={hn:'HN',hcode:'รหัส รพ.',cid:'เลขบัตรประชาชน',prefix:'คำนำหน้า',fname:'ชื่อ',lname:'นามสกุล',full:'ชื่อ-สกุล',dob:'วันเกิด',scheme:'สิทธิ์',doc:'แพทย์ประจำ',docId:'รหัสแพทย์',drug:'ยา EPO',phone:'เบอร์โทร',ec1Name:'ผู้ติดต่อฉุกเฉิน',ec1Rel:'ความสัมพันธ์',ec1Phone:'เบอร์ผู้ติดต่อ',status:'สถานะ',note:'หมายเหตุ'};
+const KEY=new Map();Object.entries(COLS).forEach(([k,a])=>a.forEach(x=>KEY.set(nk(x),k)));
+function pickSheet(book){let best=null;
+  for(const s of book)for(let h=0;h<Math.min(6,s.rows.length);h++){const map={},extra=[];(s.rows[h]||[]).forEach((c,i)=>{const v=c&&typeof c==='object'?c.n:c,k=KEY.get(nk(v));if(k&&map[k]==null)map[k]=i;else if(v!=null&&String(v).trim())extra.push(String(v).trim())});
+    if(map.hn!=null&&(map.fname!=null||map.full!=null)){const sc=(/ทะเบียนคนไข้|เวชระเบียน|คนไข้|ผู้ป่วย/.test(s.name)?100:0)+Object.keys(map).length;if(!best||sc>best.sc)best={sc,sheet:s,h,map,extra}}}
+  return best}
+/* ---- แปลงค่า ---- */
+const raw=c=>c==null?'':typeof c==='object'?c.n:String(c);
+const txt=c=>{let v=raw(c).trim();if(c&&typeof c==='object'&&/e\+?\d+$/i.test(v)){const n=Number(v);if(isFinite(n))v=n.toFixed(0)}return v};
+const PFX=['นางสาว','น.ส.','นาย','นาง','ด.ช.','ด.ญ.','เด็กชาย','เด็กหญิง','พระ','ร.ต.อ.','พ.ต.ท.','ว่าที่ร.ต.'];
+function splitFull(s){s=s.trim().replace(/\s+/g,' ');let p='';for(const x of PFX)if(s.startsWith(x)){p=x;s=s.slice(x.length).trim();break}const i=s.indexOf(' ');return i<0?[p,s,'']:[p,s.slice(0,i),s.slice(i+1)]}
+function dob(c){const v=raw(c).trim();if(!v)return '';const p2=n=>String(n).padStart(2,'0');
+  if(c&&typeof c==='object'&&/^\d+(\.\d+)?$/.test(v)&&+v>1000&&+v<80000){const d=new Date(Date.UTC(1899,11,30)+Math.floor(+v)*864e5);return `${p2(d.getUTCDate())}/${p2(d.getUTCMonth()+1)}/${d.getUTCFullYear()+543}`}
+  let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v);if(m){let y=+m[1];if(y<2400)y+=543;return `${p2(+m[3])}/${p2(+m[2])}/${y}`}
+  m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/.exec(v);if(m){let y=+m[3];if(y<100)y+=y>40?2400:2500;else if(y<2400)y+=543;if(+m[2]<1||+m[2]>12||+m[1]<1||+m[1]>31)return null;return `${p2(+m[1])}/${p2(+m[2])}/${y}`}
+  return null}
+function scheme(v){const s=nk(v);if(!s)return '';
+  if(/socd|ปกส|ประกันสังคม/.test(s))return 'SOCD';if(/cocd|ขรก|ข้าราชการ|บัญชีกลาง|กรมบัญชีกลาง|เบิกได้/.test(s))return 'COCD';
+  if(/^uc$|สปสช|บัตรทอง|30บาท|หลักประกันสุขภาพ/.test(s))return 'UC';if(/cash|เงินสด|ชำระเอง|จ่ายเอง/.test(s))return 'CASH';return 'OTHER'}
+function status(v){const s=nk(v);if(!s)return '';if(/เสียชีวิต|ตาย|dead|death/.test(s))return 'dead';if(/ปิด|ไม่ใช้|inactive|ย้าย|ส่งต่อ|จำหน่าย/.test(s))return 'inactive';return 'active'}
+const nameKey=s=>nk(s).replace(/^(นพ|พญ|ศนพ|รศนพ|ผศนพ|ศพญ|รศพญ|ผศพญ|ดร|น\.?พ|พ\.?ญ)/,'');
+function idxOf(list,v){const s=nameKey(v);if(!s)return 0;const i=list.findIndex((d,j)=>j>0&&(nameKey(d)===s||nameKey(d).includes(s)||s.includes(nameKey(d))));return i<0?-1:i}
+/* ---- ตรวจไฟล์ ---- */
+function plan(book){const b=pickSheet(book);if(!b)throw new Error('ไม่พบคอลัมน์ HN และชื่อในไฟล์ ใช้ไฟล์แม่แบบ หรือให้แถวแรกเป็นหัวคอลัมน์ HN และ ชื่อ');
+  const {sheet,h,map}=b,docName={};
+  const ds=book.find(s=>s.name==='แพทย์');if(ds&&map.docId!=null){const hd=(ds.rows[0]||[]).map(raw);const ii=hd.indexOf('id'),fi=hd.indexOf('ชื่อ'),li=hd.indexOf('นามสกุล');if(ii>=0&&fi>=0)ds.rows.slice(1).forEach(r=>{if(r&&r[ii]!=null)docName[raw(r[ii])]=(raw(r[fi])+' '+(li>=0?raw(r[li]):'')).trim()})}
+  const have=new Map(P.map(p=>[p.hn,p])),strip=new Map(P.map(p=>[p.hn.replace(/^0+/,''),p.hn])),seen=new Set(),R={add:[],upd:[],same:0,bad:[],note:{}};
+  const nt=k=>R.note[k]=(R.note[k]||0)+1;
+  sheet.rows.slice(h+1).forEach((r,ri)=>{if(!r||!r.some(c=>raw(c).trim()))return;const row=h+2+ri,g=k=>map[k]==null?'':txt(r[map[k]]);
+    let hn=g('hn').replace(/\s/g,'');if(!hn){R.bad.push([row,'ไม่มี HN']);return}
+    if(r[map.hn]&&typeof r[map.hn]==='object'&&!have.has(hn)&&strip.has(hn)){hn=strip.get(hn);nt('hn0')}
+    if(seen.has(hn)){R.bad.push([row,`HN ${hn} ซ้ำกับแถวก่อนหน้าในไฟล์`]);return}seen.add(hn);
+    let [pf,fn,ln]=[g('prefix'),g('fname'),g('lname')];if(!fn&&map.full!=null){const s=splitFull(g('full'));pf=pf||s[0];fn=s[1];ln=ln||s[2]}
+    else if(fn&&!ln&&!pf&&fn.includes(' ')){const s=splitFull(fn);pf=s[0];fn=s[1];ln=s[2]}
+    if(!fn){R.bad.push([row,`HN ${hn} ไม่มีชื่อ`]);return}
+    const o={hn,prefix:pf,fname:fn,lname:ln};
+    if(map.hcode!=null)o.hcode=g('hcode');
+    if(map.cid!=null){const c=g('cid').replace(/[\s-]/g,'');if(c&&!/^\d{13}$/.test(c)){nt('cid')}else if(c)o.cid=c}
+    if(map.dob!=null){const d=dob(r[map.dob]);if(d===null)nt('dob');else if(d)o.dob=d}
+    if(map.scheme!=null){const s=scheme(g('scheme'));if(s)o.scheme=s;if(s==='OTHER')nt('sch')}
+    const dv=map.doc!=null?g('doc'):map.docId!=null?(docName[g('docId')]||''):'';if(dv){const i=idxOf(DOCS,dv);if(i>0)o.doc=i;else nt('doc')}
+    if(map.drug!=null&&g('drug')){const v=g('drug');const i=/ไม่ใช้|ไม่ฉีด|^-$/.test(v)?0:idxOf(DRUGS,v);if(i>=0)o.drug=i;else nt('drug')}
+    ['phone','ec1Name','ec1Rel','ec1Phone','note'].forEach(k=>{if(map[k]!=null&&g(k))o[k]=g(k)});
+    if(map.status!=null){const s=status(g('status'));if(s)o.status=s}
+    const p=have.get(hn);if(!p){R.add.push(o);return}
+    const ch=Object.keys(o).filter(k=>o[k]!==''&&String(p[k]??'')!==String(o[k]));if(ch.length)R.upd.push([p,o,ch]);else R.same++});
+  R.sheet=sheet.name;R.cols=Object.keys(map).map(k=>LBL[k]);R.extra=b.extra;return R}
+/* ---- บันทึก ---- */
+const BLANK={hcode:'',hn:'',cid:'',prefix:'',fname:'',lname:'',dob:'',scheme:'OTHER',drug:0,doc:0,phone:'',ec1Name:'',ec1Rel:'',ec1Phone:'',ec2Name:'',ec2Rel:'',ec2Phone:'',status:'active',note:'',deathDate:'',deathPlace:'',deathCause:''};
+const pick=p=>{const o={};FIELDS.forEach(k=>o[k]=p[k]??BLANK[k]);o.status=p.status||'active';return o};
+function apply(R,upd){let id=hdPt.nextId(N0)-1,n=0,u=0;
+  R.add.forEach(o=>{const rec=pick({...BLANK,...o});id++;hdPt.put(id,rec);P.unshift({lastDays:null,month:0,total:0,...rec,id});n++});
+  if(upd)R.upd.forEach(([p,o,ch])=>{ch.forEach(k=>p[k]=o[k]);hdPt.put(p.id,pick(p));u++});
+  return [n,u]}
+/* ---- ไฟล์แม่แบบ ---- */
+const HEAD=['HN','รหัส รพ.','เลขบัตรประชาชน','คำนำหน้า','ชื่อ','นามสกุล','วันเกิด','สิทธิ์','แพทย์ประจำ','ยา EPO','เบอร์โทร','ผู้ติดต่อฉุกเฉิน','ความสัมพันธ์','เบอร์ผู้ติดต่อ','สถานะ','หมายเหตุ'];
+const HOW=[['คอลัมน์','วิธีกรอก'],['HN','ต้องมี ถ้า HN ขึ้นต้นด้วย 0 ให้ตั้งรูปแบบคอลัมน์เป็นข้อความก่อนกรอก'],['ชื่อ','ต้องมี ใส่ชื่อ-สกุลรวมในช่องเดียวก็ได้ ระบบแยกคำนำหน้าและนามสกุลให้'],
+  ['เลขบัตรประชาชน','ตัวเลข 13 หลัก ตั้งรูปแบบคอลัมน์เป็นข้อความ'],['วันเกิด','วว/ดด/ปปปป เป็น พ.ศ. หรือ ค.ศ. ก็ได้'],['สิทธิ์','ปกส. / ขรก. / สปสช. / เงินสด / อื่นๆ'],
+  ['แพทย์ประจำ','ชื่อแพทย์ตามที่ตั้งไว้ในหน้าตั้งค่า'],['ยา EPO','ชื่อยาตามรายการยา หรือ ไม่ใช้'],['สถานะ','ใช้งาน / ปิดใช้งาน / เสียชีวิต เว้นว่าง = ใช้งาน'],
+  ['คนที่มี HN อยู่แล้ว','ระบบข้ามให้ หรือเลือกอัปเดตเฉพาะช่องที่กรอกในไฟล์ได้ตอนนำเข้า'],['ไฟล์ที่ใช้ได้','ไฟล์นี้, ไฟล์ส่งออก Excel จากหน้าเวชระเบียน, Backup ที่มีชีตทะเบียนคนไข้ หรือ .csv ที่แถวแรกเป็นหัวคอลัมน์']];
+function template(){const X=window.hdXlsx;if(!X){say('ดาวน์โหลดไฟล์แม่แบบไม่สำเร็จ',true);return}X.download(X.makeXlsx([{name:'คนไข้',rows:[HEAD]},{name:'วิธีกรอก',rows:HOW}]),'แม่แบบนำเข้าคนไข้.xlsx');say('ดาวน์โหลดไฟล์แม่แบบแล้ว')}
+/* ---- หน้าจอ ---- */
+const fi=document.createElement('input');fi.type='file';fi.accept='.xlsx,.csv';fi.hidden=true;fi.id='impFile';document.body.appendChild(fi);
+let upd=false;document.addEventListener('change',e=>{if(e.target&&e.target.id==='impUpd')upd=e.target.checked});
+async function start(){const v=await hdAsk('นำเข้ารายชื่อคนไข้',`<p>เพิ่มคนไข้ทีละหลายคนจากไฟล์ Excel (.xlsx) หรือ .csv ระบบจะแสดงสิ่งที่พบให้ตรวจก่อน ยังไม่บันทึกจนกว่าจะกดยืนยัน</p><p class="hw">ต้องมีคอลัมน์ HN และ ชื่อ ใช้ไฟล์แม่แบบ ไฟล์ส่งออกจากหน้านี้ หรือ Backup ของโปรแกรมเดิมได้ ไฟล์อ่านในเครื่องนี้เท่านั้น</p>`,
+  [{label:'ปิด',value:false},{label:'ไฟล์แม่แบบ',value:'tpl'},{label:'เลือกไฟล์',value:'pick',cls:'primary'}]);
+  if(v==='tpl')template();else if(v==='pick'){fi.value='';fi.click()}}
+fi.addEventListener('change',async()=>{const f=fi.files[0];if(!f)return;let R;
+  try{if(f.size>15e6)throw new Error('ไฟล์ใหญ่เกิน 15 MB');const buf=await f.arrayBuffer();const book=/\.csv$/i.test(f.name)?readCsv(buf):await readXlsx(buf);R=plan(book)}
+  catch(e){await hdAsk('อ่านไฟล์ไม่ได้',`<p><b>${E(f.name)}</b></p><p>${E(e.message||e)}</p>`,[{label:'ปิด',value:false},{label:'ไฟล์แม่แบบ',value:'tpl',cls:'primary'}]).then(v=>{if(v==='tpl')template()});return}
+  const NT={hn0:'HN ที่เป็นตัวเลขแล้วเลข 0 หน้าหาย จับคู่กับ HN เดิมให้แล้ว',cid:'เลขบัตรไม่ครบ 13 หลัก ข้ามช่องนี้',dob:'วันเกิดอ่านไม่ออก ข้ามช่องนี้',sch:'สิทธิ์ไม่ตรงกับ 5 แบบ ตั้งเป็น อื่นๆ',doc:'ไม่พบชื่อแพทย์ในรายชื่อ ข้ามช่องนี้',drug:'ไม่พบชื่อยาในรายการ ข้ามช่องนี้'};
+  const notes=Object.entries(R.note).map(([k,n])=>`<li>${NT[k]} · ${n} คน</li>`).join('')+R.bad.slice(0,6).map(([r,m])=>`<li>แถว ${r}: ${E(m)} · ไม่นำเข้า</li>`).join('')+(R.bad.length>6?`<li>และอีก ${R.bad.length-6} แถวที่ไม่นำเข้า</li>`:'');
+  const tot=R.add.length+R.upd.length;
+  upd=false;
+  const html=`<p><b>${E(f.name)}</b>${R.sheet&&R.sheet!=='csv'?` · ชีต ${E(R.sheet)}`:''}</p>
+    <ul class="imps"><li><b>${R.add.length}</b> คนใหม่</li>${R.upd.length?`<li><b>${R.upd.length}</b> คนที่มี HN อยู่แล้วและข้อมูลต่างจากเดิม</li>`:''}${R.same?`<li><b>${R.same}</b> คนที่ตรงกับในระบบแล้ว ไม่ต้องทำอะไร</li>`:''}${R.bad.length?`<li><b>${R.bad.length}</b> แถวที่นำเข้าไม่ได้</li>`:''}</ul>
+    <p class="impc">อ่านคอลัมน์: ${E(R.cols.join(', '))}${R.extra.length?`<br>ไม่ได้ใช้: ${E(R.extra.slice(0,12).join(', '))}${R.extra.length>12?' …':''}`:''}</p>
+    ${notes?`<ul class="impn">${notes}</ul>`:''}
+    ${R.upd.length?`<label class="impu"><input type="checkbox" id="impUpd"> อัปเดตคนที่มี HN อยู่แล้ว (เฉพาะช่องที่กรอกในไฟล์)</label>`:''}`;
+  if(!tot){await hdAsk('ไม่มีคนไข้ให้นำเข้า',html,[{label:'ปิด',value:false}]);return}
+  const ok=await hdAsk('ตรวจก่อนนำเข้า',html,[{label:'ยกเลิก',value:false},{label:R.add.length?`นำเข้า ${R.add.length} คน`:'อัปเดต',value:true,cls:'primary'}]);
+  if(!ok)return;if(!R.add.length&&!upd){say('ไม่ได้เลือกอัปเดต จึงไม่มีอะไรเปลี่ยน',true);return}
+  let n,u;try{[n,u]=apply(R,upd)}catch(e){say('บันทึกไม่สำเร็จ พื้นที่ในเบราว์เซอร์อาจเต็ม',true);return}
+  render();say(`นำเข้าแล้ว ${n} คน${u?` · อัปเดต ${u} คน`:''}`)});
+const st=document.createElement('style');st.textContent='.hdx ul.imps{margin:10px 0;padding-left:20px}.hdx ul.imps li{margin:2px 0}.hdx .impc{font-size:.875rem;color:var(--muted,#6B7480);margin:8px 0}.hdx ul.impn{margin:8px 0;padding:10px 12px 10px 30px;background:#FFF7E6;border-radius:10px;font-size:.875rem;color:#7A4A00}.hdx .impu{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:600}.hdx .impu input{width:20px;height:20px}#impBtn{gap:8px}@media(max-width:1099px){#impBtn .newtxt{font-size:0}#impBtn .newtxt::before{content:"นำเข้า";font-size:.875rem;font-weight:600}}@media print{#impBtn{display:none!important}}';document.head.appendChild(st);
+const mount=()=>{if(document.getElementById('impBtn'))return true;const ex=document.getElementById('expBtn');if(!ex)return false;
+  const b=document.createElement('button');b.type='button';b.id='impBtn';b.className='btn';b.setAttribute('aria-label','นำเข้า Excel');
+  b.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span class="newtxt">นำเข้า Excel</span>';
+  b.onclick=start;ex.parentNode.insertBefore(b,ex);return true};
+if(!mount()){let k=0;const t=setInterval(()=>{if(mount()||++k>40)clearInterval(t)},100)}
+new MutationObserver(()=>mount()).observe(document.body,{childList:true,subtree:true});
+window.hdImport={plan,readCsv,readXlsx};
 })();
 </script>
 <script>/*gnav*/
