@@ -30,19 +30,27 @@ dialog.hdx::backdrop,dialog#dlg::backdrop{background:rgba(20,32,45,.5)}
   let q=new Set(),raf=0;const flush=()=>{raf=0;const a=[...q];q.clear();a.forEach(n=>n.isConnected&&star(n))};
   const go=()=>{star(document.body);new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData'){if(m.target.parentElement)q.add(m.target.parentElement)}else m.addedNodes.forEach(n=>q.add(n.nodeType===3?n.parentElement:n))});if(q.size&&!raf)raf=requestAnimationFrame(flush)}).observe(document.body,{childList:true,subtree:true,characterData:true})};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
-  /*pill124 แท็บย่อยใต้ชื่อหน้า: แถบสีเลื่อนไปที่แท็บที่เลือก (sliding pill) เฉพาะจอ 768px ขึ้นไป มือถือและเมนูหลักด้านบนไม่ใช้
-    วาดด้วย ::before ของ nav ไม่เพิ่มลูกใน nav เพราะเมนูนับลำดับลูกของ nav เป็นลำดับแท็บ*/
-  const ps=document.createElement('style');ps.textContent='@media(min-width:768px){nav.gnav.hasp{position:relative;isolation:isolate}nav.gnav.hasp>a{position:relative;z-index:1;transition:color .2s}nav.gnav.hasp>a[aria-current]{background:transparent!important;box-shadow:none!important}nav.gnav.hasp::before{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--pw);height:var(--ph);transform:translate(var(--px),var(--py));border-radius:10px;background:#2E74B5;box-shadow:0 1px 3px rgba(31,41,51,.12);pointer-events:none;transition:transform .28s cubic-bezier(.3,.7,.2,1),width .28s cubic-bezier(.3,.7,.2,1)}nav.gnav.pno::before{transition:none}nav.gnav.poff::before{opacity:0}@media(prefers-reduced-motion:reduce){nav.gnav.hasp::before{transition:none}}}';document.head.appendChild(ps);
-  const pill=nav=>{if(nav.__p)return;nav.__p=1;let first=true,last='';
+  /*pill124 แถบเมนูหลักด้านบน (.mlinks) และแท็บย่อยใต้ชื่อหน้า (nav.gnav): แถบสีเลื่อนไปที่รายการที่เลือก (sliding pill)
+    เฉพาะจอ 768px ขึ้นไป มือถือไม่ใช้ · เปลี่ยนไปอีกไฟล์ก็เลื่อนต่อจากตำแหน่งเดิม (จำไว้ใน sessionStorage hdPill)
+    วาดด้วย ::before ไม่เพิ่มลูกในแถบ เพราะสคริปต์เมนูนับลำดับลูกเป็นลำดับแท็บ*/
+  const PK=[['nav.gnav','sub','#2E74B5','10px','0 1px 3px rgba(31,41,51,.12)'],['.mbar .mlinks','main','var(--olive,#2E74B5)','10px','none']];
+  const ps=document.createElement('style');ps.textContent='@media(min-width:768px){'+PK.map(([q,,bg,r,sh])=>`${q}.hasp{position:relative;isolation:isolate}${q}.hasp>a{position:relative;z-index:1;transition:color .2s}${q}.hasp>a[aria-current]{background:transparent!important;box-shadow:none!important}${q}.hasp::before{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--pw);height:var(--ph);transform:translate(var(--px),var(--py));border-radius:${r};background:${bg};box-shadow:${sh};pointer-events:none;transition:transform .3s cubic-bezier(.3,.7,.2,1),width .3s cubic-bezier(.3,.7,.2,1)}${q}.pno::before{transition:none}${q}.poff::before{opacity:0}`).join('')+'@media(prefers-reduced-motion:reduce){.hasp::before{transition:none!important}}}';document.head.appendChild(ps);
+  const SK='hdPill',rd=()=>{try{return JSON.parse(sessionStorage.getItem(SK)||'{}')}catch(e){return {}}};
+  const pill=(nav,kind)=>{if(nav.__p)return;nav.__p=1;let first=true,last='';
+    const sig=()=>[...nav.querySelectorAll(':scope>a')].map(a=>a.textContent.trim()).join('|');
+    const setv=v=>{nav.style.setProperty('--pw',v[0]+'px');nav.style.setProperty('--ph',v[1]+'px');nav.style.setProperty('--px',v[2]+'px');nav.style.setProperty('--py',v[3]+'px')};
     const put=()=>{const a=nav.querySelector(':scope>a[aria-current]');if(!a||!a.offsetWidth){if(!nav.classList.contains('poff'))nav.classList.add('poff');return}
-      const v=[a.offsetWidth,a.offsetHeight,a.offsetLeft,a.offsetTop].join();if(v===last&&nav.classList.contains('hasp')&&!nav.classList.contains('poff'))return;
-      if(first)nav.classList.add('pno');if(!nav.classList.contains('hasp'))nav.classList.add('hasp');
-      const [w,h,x,y]=[a.offsetWidth,a.offsetHeight,a.offsetLeft,a.offsetTop];last=[w,h,x,y].join();
-      nav.style.setProperty('--pw',w+'px');nav.style.setProperty('--ph',h+'px');nav.style.setProperty('--px',x+'px');nav.style.setProperty('--py',y+'px');nav.classList.remove('poff');
-      if(first){first=false;nav.offsetWidth;setTimeout(()=>nav.classList.remove('pno'),50)}};
+      if(!nav.classList.contains('hasp'))nav.classList.add('hasp');/*ต้องมี hasp ก่อนวัด: แถบเป็น position:relative ตำแหน่งจึงนับจากแถบ*/
+      const v=[a.offsetWidth,a.offsetHeight,a.offsetLeft,a.offsetTop],k=v.join();if(k===last&&!nav.classList.contains('poff'))return;last=k;nav.classList.remove('poff');
+      if(first){first=false;nav.classList.add('pno');const o=rd()[kind];
+        if(o&&o.s===sig()&&o.v&&o.v.join()!==k&&matchMedia('(min-width:768px)').matches){setv(o.v);nav.offsetWidth;setTimeout(()=>{nav.classList.remove('pno');setv(v)},40)}
+        else{setv(v);nav.offsetWidth;setTimeout(()=>nav.classList.remove('pno'),50)}}
+      else setv(v)};
+    const keep=()=>{const a=nav.querySelector(':scope>a[aria-current]');if(!a||!a.offsetWidth)return;const m=rd();m[kind]={s:sig(),v:[a.offsetWidth,a.offsetHeight,a.offsetLeft,a.offsetTop]};try{sessionStorage.setItem(SK,JSON.stringify(m))}catch(e){}};
+    nav.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))keep()},true);addEventListener('pagehide',keep);
     new MutationObserver(put).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});
     if(window.ResizeObserver)new ResizeObserver(put).observe(nav);addEventListener('resize',put);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(put);put()};
-  const pfind=()=>document.querySelectorAll('nav.gnav').forEach(pill);
+  const pfind=()=>PK.forEach(([q,k])=>document.querySelectorAll(q).forEach(n=>pill(n,k)));
   if(document.body){pfind();new MutationObserver(pfind).observe(document.body,{childList:true,subtree:true})}else document.addEventListener('DOMContentLoaded',()=>{pfind();new MutationObserver(pfind).observe(document.body,{childList:true,subtree:true})});
   const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   window.hdAsk=(title,html,btns)=>new Promise(res=>{
