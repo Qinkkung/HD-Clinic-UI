@@ -43,9 +43,9 @@ dialog.hdx::backdrop,dialog#dlg::backdrop{background:rgba(20,32,45,.5)}
       if(!nav.classList.contains('hasp'))nav.classList.add('hasp');/*ต้องมี hasp ก่อนวัด: แถบเป็น position:relative ตำแหน่งจึงนับจากแถบ*/
       const v=[a.offsetWidth,a.offsetHeight,a.offsetLeft,a.offsetTop],k=v.join();if(k===last&&!nav.classList.contains('poff'))return;last=k;nav.classList.remove('poff');
       if(first){first=false;nav.classList.add('pno');const o=rd()[kind];
-        if(o&&o.s===sig()&&o.v&&o.v.join()!==k&&matchMedia('(min-width:768px)').matches){setv(o.v);nav.offsetWidth;setTimeout(()=>{nav.classList.remove('pno');setv(v)},40)}
+        if(o&&o.s===sig()&&o.v&&o.v.join()!==k&&matchMedia('(min-width:768px)').matches){nav.__wait=1;setv(o.v);nav.offsetWidth;/*เริ่มเลื่อนหลังหน้าแสดงจริงแล้ว ไม่งั้นเลื่อนเสร็จก่อนจอวาด*/const mv=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{nav.__wait=0;nav.classList.remove('pno');last='';put()}));if(document.readyState==='complete')mv();else addEventListener('load',mv,{once:true})}
         else{setv(v);nav.offsetWidth;setTimeout(()=>nav.classList.remove('pno'),50)}}
-      else setv(v)};
+      else if(!nav.classList.contains('pno')||!nav.__wait)setv(v)};
     const keep=()=>{const a=nav.querySelector(':scope>a[aria-current]');if(!a||!a.offsetWidth)return;const m=rd();m[kind]={s:sig(),v:[a.offsetWidth,a.offsetHeight,a.offsetLeft,a.offsetTop]};try{sessionStorage.setItem(SK,JSON.stringify(m))}catch(e){}};
     nav.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a'))keep()},true);addEventListener('pagehide',keep);
     new MutationObserver(put).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});
